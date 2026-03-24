@@ -1,0 +1,562 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#F8FAFC">
+
+    <!-- 1. Header Background (Like Mentor Dashboard) -->
+    <View
+        android:id="@+id/headerBg"
+        android:layout_width="match_parent"
+        android:layout_height="220dp"
+        android:background="@drawable/bg_student_header_gradient"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- 2. Top Action Bar -->
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:id="@+id/topBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="24dp"
+        android:paddingTop="32dp"
+        android:paddingBottom="32dp"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toStartOf="@id/cardProfile"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <TextView
+                android:id="@+id/tvWelcomeUser"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Welcome"
+                android:textColor="@color/white"
+                android:textSize="22sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="Your next milestone awaits"
+                android:textColor="#CCFFFFFF"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <androidx.cardview.widget.CardView
+            android:id="@+id/cardProfile"
+            android:layout_width="44dp"
+            android:layout_height="44dp"
+            app:cardCornerRadius="22dp"
+            app:cardElevation="2dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
+            <ImageView
+                android:id="@+id/ivProfileHeader"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="#F8FAFC"
+                android:padding="8dp"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_nav_profile" />
+        </androidx.cardview.widget.CardView>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:clipToPadding="false"
+        android:clipChildren="false"
+        app:layout_constraintTop_toBottomOf="@id/topBar"
+        app:layout_constraintBottom_toBottomOf="parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="24dp"
+            android:paddingBottom="100dp"
+            android:clipChildren="false">
+
+            <!-- 2. Overall Progress Card -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="24dp"
+                app:cardElevation="6dp"
+                app:cardBackgroundColor="@color/white"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="24dp"
+                android:outlineSpotShadowColor="@color/premium_card_shadow">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:padding="24dp">
+
+                    <androidx.constraintlayout.widget.ConstraintLayout
+                        android:layout_width="72dp"
+                        android:layout_height="72dp">
+
+                        <ProgressBar
+                            android:id="@+id/progressBarOverallHome"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:indeterminateOnly="false"
+                            android:progress="0"
+                            android:progressDrawable="@drawable/circular_progress_bar"
+                            tools:layout_editor_absoluteX="0dp"
+                            tools:layout_editor_absoluteY="26dp" />
+
+                        <TextView
+                            android:id="@+id/tvOverallProgressHome"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="0%"
+                            android:textSize="16sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/premium_header_start"
+                            app:layout_constraintStart_toStartOf="parent"
+                            app:layout_constraintEnd_toEndOf="parent"
+                            app:layout_constraintTop_toTopOf="parent"
+                            app:layout_constraintBottom_toBottomOf="parent"/>
+                    </androidx.constraintlayout.widget.ConstraintLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:layout_marginStart="20dp">
+                        
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Track Your Progress"
+                            android:textSize="16sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/premium_header_start"/>
+                        
+                        <TextView
+                            android:id="@+id/tvTaskCountHome"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Building momentum..."
+                            android:textSize="13sp"
+                            android:textColor="@color/roadmap_text_secondary"
+                            android:layout_marginTop="4dp"/>
+
+                         <ProgressBar
+                            android:id="@+id/progressBarLinearHome"
+                            style="?android:attr/progressBarStyleHorizontal"
+                            android:layout_width="match_parent"
+                            android:layout_height="6dp"
+                            android:progress="0"
+                            android:progressTint="@color/premium_cyan_vibrant"
+                            android:progressBackgroundTint="#F1F5F9"
+                            android:layout_marginTop="12dp"/>
+                    </LinearLayout>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- 3. Phase Tracker Row (Static & Centered) -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center"
+                android:layout_marginBottom="24dp">
+
+                <!-- Phase 1: Inactive by default -->
+                <TextView
+                    android:id="@+id/tvPhase1"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Phase 1"
+                    android:textSize="10sp"
+                    android:textColor="#94A3B8"
+                    android:textStyle="bold"
+                    android:background="@drawable/bg_premium_card"
+                    android:paddingHorizontal="10dp"
+                    android:paddingVertical="6dp"
+                    android:gravity="center"
+                    android:layout_marginEnd="6dp"/>
+
+                <!-- Phase 2: Inactive by default -->
+                <TextView
+                    android:id="@+id/tvPhase2"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Phase 2"
+                    android:textSize="10sp"
+                    android:textColor="#94A3B8"
+                    android:textStyle="bold"
+                    android:background="@drawable/bg_premium_card"
+                    android:paddingHorizontal="10dp"
+                    android:paddingVertical="6dp"
+                    android:gravity="center"
+                    android:layout_marginEnd="6dp"/>
+
+                <!-- Phase 3: Locked -->
+                <TextView
+                    android:id="@+id/tvPhase3"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Phase 3"
+                    android:textSize="10sp"
+                    android:textStyle="bold"
+                    android:textColor="#94A3B8"
+                    android:background="@drawable/bg_premium_card"
+                    android:paddingHorizontal="10dp"
+                    android:paddingVertical="6dp"
+                    android:gravity="center"
+                    android:layout_marginEnd="6dp"/>
+
+                <!-- Phase 4: Locked -->
+                <TextView
+                    android:id="@+id/tvPhase4"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="Phase 4"
+                    android:textSize="10sp"
+                    android:textStyle="bold"
+                    android:textColor="#94A3B8"
+                    android:background="@drawable/bg_premium_card"
+                    android:paddingHorizontal="10dp"
+                    android:paddingVertical="6dp"
+                    android:gravity="center"/>
+            </LinearLayout>
+
+            <!-- 4. Summit Expedition Section (Habitat Card) - Moved Down -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="200dp"
+                app:cardCornerRadius="18dp"
+                app:cardElevation="4dp"
+                android:layout_marginBottom="16dp">
+
+                <androidx.constraintlayout.widget.ConstraintLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_growth_habitat">
+
+                    <!-- Altitude Badge -->
+                    <TextView
+                        android:id="@+id/tvLevelBadge"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Altitude: Camp 2"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/premium_header_start"
+                        android:background="@drawable/bg_glass_label"
+                        android:paddingHorizontal="16dp"
+                        android:paddingVertical="8dp"
+                        android:layout_marginTop="20dp"
+                        android:layout_marginStart="20dp"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        android:elevation="4dp"/>
+
+                    <!-- Summit Image -->
+                    <ImageView
+                        android:id="@+id/ivSummit"
+                        android:layout_width="160dp"
+                        android:layout_height="160dp"
+                        android:src="@drawable/ic_summit_stage_2"
+                        android:contentDescription="Summit Expedition"
+                        android:layout_marginBottom="16dp"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintTop_toTopOf="parent"
+                        app:layout_constraintVertical_bias="0.6"/>
+
+                    <!-- Caption -->
+                     <TextView
+                        android:id="@+id/tvSummitCaption"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0 of 4 Camps Reached"
+                        android:textSize="12sp"
+                        android:textColor="#1E3A8A"
+                        android:textStyle="bold"
+                        android:layout_marginBottom="12dp"
+                        app:layout_constraintBottom_toBottomOf="parent"
+                         app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintEnd_toEndOf="parent"/>
+
+                </androidx.constraintlayout.widget.ConstraintLayout>
+            </androidx.cardview.widget.CardView>
+
+
+            <!-- 6. Current Phase Preview -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/cardNextPhase"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="18dp"
+                app:cardElevation="4dp"
+                app:cardBackgroundColor="@color/white"
+                android:layout_marginBottom="16dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="CURRENT PHASE"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        android:textColor="#06B6D4"
+                        android:letterSpacing="0.05"/>
+
+                    <TextView
+                        android:id="@+id/tvNextPhaseTitle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Phase 1: Foundation"
+                        android:textSize="22sp"
+                        android:textStyle="bold"
+                        android:textColor="@color/premium_header_start"
+                        android:layout_marginTop="6dp"/>
+
+                    <TextView
+                        android:id="@+id/tvNextPhaseDesc"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="Loading phase overview..."
+                        android:textSize="14sp"
+                        android:textColor="#64748B"
+                        android:layout_marginTop="4dp"/>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- 7. Reminders Section -->
+             <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="18dp"
+                app:cardElevation="2dp"
+                app:cardBackgroundColor="@color/white"
+                android:layout_marginBottom="16dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+                    
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
+                        
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+                             <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Daily Preparation"
+                                android:textSize="18sp"
+                                android:textStyle="bold"
+                                android:textColor="@color/premium_header_start"/>
+                            
+                             <LinearLayout
+                                 android:id="@+id/layoutEditReminder"
+                                 android:layout_width="wrap_content"
+                                 android:layout_height="wrap_content"
+                                 android:orientation="horizontal"
+                                 android:gravity="center_vertical"
+                                 android:layout_marginTop="4dp"
+                                 android:clickable="true"
+                                 android:focusable="true">
+                                 <TextView
+                                    android:id="@+id/tvReminderTime"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="6:00 PM Daily"
+                                    android:textSize="14sp"
+                                    android:textColor="#06B6D4"
+                                    android:textStyle="bold"/>
+                                 <ImageView
+                                     android:layout_width="16dp"
+                                     android:layout_height="16dp"
+                                     android:src="@drawable/ic_edit"
+                                     app:tint="@color/premium_cyan_vibrant"
+                                     android:layout_marginStart="8dp"/>
+                             </LinearLayout>
+                        </LinearLayout>
+
+                        <Switch
+                            android:id="@+id/switchReminder"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"/>
+                    </LinearLayout>
+                    
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Consistency builds momentum."
+                        android:textSize="12sp"
+                        android:textColor="#64748B"
+                        android:layout_marginTop="8dp"/>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Session Reminders Quick Access -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/btnQuickSessionReminders"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="18dp"
+                app:cardElevation="2dp"
+                app:cardBackgroundColor="@color/white"
+                android:layout_marginBottom="24dp"
+                android:clickable="true"
+                android:focusable="true">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:padding="20dp">
+
+                    <ImageView
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:src="@drawable/ic_session_reminder_bell"
+                        android:background="@drawable/bg_card_rounded"
+                        android:backgroundTint="#F0FDF4"
+                        android:padding="12dp" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:layout_marginStart="16dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Session Reminders"
+                            android:textSize="18sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/premium_header_start"/>
+
+                        <TextView
+                            android:id="@+id/tvSessionReminderStatus"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="set reminder for your session"
+                            android:textSize="12sp"
+                            android:textColor="#64748B"
+                            android:layout_marginTop="4dp"/>
+                    </LinearLayout>
+
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:src="@drawable/ic_plus"
+                        app:tint="#94A3B8"/>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- 8. Quick Actions (Update Goal) -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/btnQuickUpdateGoal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardCornerRadius="18dp"
+                app:cardElevation="2dp"
+                app:cardBackgroundColor="@color/white"
+                android:layout_marginBottom="24dp"
+                android:clickable="true"
+                android:focusable="true">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:padding="20dp">
+
+                    <ImageView
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:src="@drawable/ic_quick_goal"
+                        android:background="@drawable/bg_card_rounded"
+                        android:backgroundTint="#F0F9FF"
+                        android:padding="12dp"
+                        app:tint="#0284C7"/>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical"
+                        android:layout_marginStart="16dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Update Your Goal"
+                            android:textSize="18sp"
+                            android:textStyle="bold"
+                            android:textColor="@color/premium_header_start"/>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Adjust your path or change career focus."
+                            android:textSize="12sp"
+                            android:textColor="#64748B"
+                            android:layout_marginTop="4dp"/>
+                    </LinearLayout>
+
+                    <ImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:src="@drawable/ic_arrow_forward"
+                        app:tint="#94A3B8"/>
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- 9. Bottom Navigation Footer -->
+    <include
+        layout="@layout/layout_bottom_navigation"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
+</androidx.constraintlayout.widget.ConstraintLayout>

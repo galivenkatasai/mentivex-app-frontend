@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="200dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+
+    <!-- Connection Lines -->
+    <!-- From Mentor 1 (Top Left) to Center -->
+    <path
+        android:strokeColor="#E0E0E0"
+        android:strokeWidth="1"
+        android:strokeLineCap="round"
+        android:pathData="M30,30 L50,70"/>
+
+    <!-- From Mentor 2 (Top Right) to Center -->
+    <path
+        android:strokeColor="#E0E0E0"
+        android:strokeWidth="1"
+        android:strokeLineCap="round"
+        android:pathData="M70,30 L50,70"/>
+        
+    <!-- From Insight (Top Center) to Center -->
+    <path
+        android:strokeColor="#E0E0E0"
+        android:strokeWidth="1"
+        android:strokeLineCap="round"
+        android:pathData="M50,20 L50,70"/>
+
+    <!-- Network Arc (Dashed) -->
+    <path
+        android:strokeColor="#E0E0E0"
+        android:strokeWidth="1"
+        android:pathData="M20,30 Q50,10 80,30"
+        android:fillColor="#00000000"/>
+
+    <!-- Nodes -->
+    <!-- Center Node (Progress/You) -->
+    <path
+        android:fillColor="#1A237E"
+        android:pathData="M50,70 m-8,0 a8,8 0 1,0 16,0 a8,8 0 1,0 -16,0"/>
+
+    <!-- Mentor Node 1 (Top Left) -->
+    <path
+        android:strokeColor="#1A237E"
+        android:strokeWidth="1.5"
+        android:fillColor="#FFFFFF"
+        android:pathData="M30,30 m-5,0 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0"/>
+
+    <!-- Mentor Node 2 (Top Right) -->
+    <path
+        android:strokeColor="#00BCD4"
+        android:strokeWidth="1.5"
+        android:fillColor="#FFFFFF"
+        android:pathData="M70,30 m-5,0 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0"/>
+        
+    <!-- Insight Node (Top Center) -->
+    <path
+        android:fillColor="#00BCD4"
+        android:pathData="M50,20 m-3,0 a3,3 0 1,0 6,0 a3,3 0 1,0 -6,0"/>
+
+</vector>

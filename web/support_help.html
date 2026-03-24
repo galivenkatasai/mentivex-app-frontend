@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support | Mentivex</title>
+    <!-- Tailwind CSS v3 CDN -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <!-- Material Symbols -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8FAFC;
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, #1e3a8a 0%, #312e81 100%);
+        }
+        #sidebar {
+            transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        #main-content {
+            transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .sidebar-collapsed {
+            width: 80px !important;
+        }
+        .sidebar-collapsed .nav-text, 
+        .sidebar-collapsed .logo-text,
+        .sidebar-collapsed .sidebar-footer-text {
+            display: none;
+        }
+        @media (max-width: 1024px) {
+            #sidebar {
+                transform: translateX(-100%);
+            }
+            #sidebar.mobile-open {
+                transform: translateX(0);
+                width: 280px !important;
+            }
+            #main-content {
+                margin-left: 0 !important;
+            }
+        }
+        .support-hero-section {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            margin: 4rem auto;
+            max-width: 600px;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .support-orb {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, var(--primary-indigo), #3B82F6);
+            border-radius: 35px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            margin-bottom: 2.5rem;
+            box-shadow: 0 20px 40px rgba(30, 58, 138, 0.2);
+            position: relative;
+        }
+
+        .support-orb::after {
+            content: '';
+            position: absolute;
+            inset: -10px;
+            border: 2px solid rgba(30, 58, 138, 0.1);
+            border-radius: 42px;
+            animation: pulse-ring 2s infinite;
+        }
+
+        @keyframes pulse-ring {
+            0% { transform: scale(1); opacity: 0.5; }
+            100% { transform: scale(1.1); opacity: 0; }
+        }
+
+        .support-title-big {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            letter-spacing: -0.05em;
+            margin-bottom: 1rem;
+        }
+
+        .support-text-lead {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 3rem;
+            line-height: 1.6;
+        }
+
+        .premium-contact-card {
+            width: 100%;
+            padding: 2.5rem;
+            border-radius: 32px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .contact-email-hero {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--primary-indigo);
+            text-decoration: none;
+            padding: 1.25rem 2.5rem;
+            background: rgba(30, 58, 138, 0.05);
+            border-radius: 20px;
+            transition: all 0.2s;
+            border: 2px solid transparent;
+        }
+
+        .contact-email-hero:hover {
+            background: white;
+            border-color: var(--primary-indigo);
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .faq-preview-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 2rem;
+            width: 100%;
+        }
+
+        .faq-mini-card {
+            padding: 1.5rem;
+            border-radius: 20px;
+            text-align: left;
+        }
+
+        .faq-mini-title {
+            font-size: 0.95rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .faq-mini-body {
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            line-height: 1.4;
+        }
+    </style>
+</head>
+
+<body style="background: #F8FAFC;">
+    <!-- Sidebar -->
+    <aside class="fixed inset-y-0 left-0 z-50 w-64 hero-gradient text-white flex flex-col transition-all duration-300" id="sidebar">
+        <div class="h-16 flex items-center px-6 border-b border-white/10 shrink-0">
+            <img src="assets/logo.png" alt="Mentivex Logo" class="w-8 h-8 object-contain shrink-0 filter brightness-0 invert">
+            <span class="ml-3 text-xl font-bold logo-text truncate">Mentivex</span>
+        </div>
+        <nav class="flex-1 px-4 py-6 space-y-2 overflow-y-auto" id="sidebarNav">
+            <!-- Dynamic links added by JS -->
+        </nav>
+        <div class="p-4 border-t border-white/10">
+            <button class="w-full flex items-center px-3 py-3 hover:bg-white/5 rounded-xl text-blue-100 hover:text-white transition-colors" id="sidebarToggle">
+                <span class="material-symbols-outlined text-white/70">menu_open</span>
+                <span class="ml-3 font-medium sidebar-footer-text">Collapse</span>
+            </button>
+        </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col ml-64 transition-all duration-300" id="main-content">
+        <main class="flex-1 overflow-y-auto">
+            <!-- Hero Section -->
+            <section class="hero-gradient text-white py-16">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex items-center mb-8">
+                        <button onclick="history.back()" class="w-11 h-11 bg-white/10 hover:bg-white/20 rounded-xl flex items-center justify-center transition-all mr-6">
+                            <span class="material-symbols-outlined text-white">arrow_back</span>
+                        </button>
+                        <div>
+                            <h1 class="text-4xl font-bold">Concierge Support</h1>
+                            <p class="text-blue-100 mt-1">Elevate your experience with our dedicated support nexus</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Support Content -->
+            <div class="max-w-6xl mx-auto px-4 -mt-16 pb-20">
+                <div class="bg-white rounded-[32px] shadow-xl p-10 mb-12 border border-gray-50 flex flex-col items-center text-center">
+                    <div class="w-16 h-16 bg-blue-50 rounded-2xl flex items-center justify-center mb-6">
+                        <span class="material-symbols-outlined text-3xl text-blue-600">mail</span>
+                    </div>
+                    <p class="text-sm font-bold text-gray-400 mt-4 mb-2 uppercase tracking-widest">Customer Success Operations</p>
+                    <a href="mailto:mentivex.admin@gmail.com?subject=Mentivex Support Case&body=Hello Mentivex team,%0D%0A%0D%0AI have a query regarding..." class="text-3xl font-extrabold text-blue-900 hover:text-blue-600 transition-colors mb-4 break-all">mentivex.admin@gmail.com</a>
+                    <p class="text-gray-500">Click to send your queries directly to our admin team.</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-20">
+                    <div class="glass-card faq-mini-card">
+                        <h4 class="faq-mini-title">Account Security</h4>
+                        <p class="faq-mini-body">Inquiries regarding identity verification and secure recovery protocols.</p>
+                    </div>
+                    <div class="glass-card faq-mini-card">
+                        <h4 class="faq-mini-title">AI Integration</h4>
+                        <p class="faq-mini-body">Feedback or troubleshooting regarding the Roadmap Generation Engine.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        const myRole = localStorage.getItem('mentivex_role');
+        document.addEventListener('DOMContentLoaded', () => {
+            renderDynamicNav();
+            initSidebarLogic();
+        });
+
+        function initSidebarLogic() {
+            const sidebar = document.getElementById('sidebar');
+            const mainContent = document.getElementById('main-content');
+            const sidebarToggle = document.getElementById('sidebarToggle');
+            const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+            const toggleIcon = sidebarToggle.querySelector('.material-symbols-outlined');
+            const toggleText = sidebarToggle.querySelector('.sidebar-footer-text');
+
+            if (sidebarToggle) {
+                sidebarToggle.addEventListener('click', () => {
+                    sidebar.classList.toggle('sidebar-collapsed');
+                    if (sidebar.classList.contains('sidebar-collapsed')) {
+                        mainContent.classList.remove('ml-64');
+                        mainContent.classList.add('ml-20');
+                        toggleIcon.innerText = 'menu';
+                        toggleText.innerText = 'Expand';
+                    } else {
+                        mainContent.classList.remove('ml-20');
+                        mainContent.classList.add('ml-64');
+                        toggleIcon.innerText = 'menu_open';
+                        toggleText.innerText = 'Collapse';
+                    }
+                });
+            }
+
+            if (mobileMenuToggle) {
+                mobileMenuToggle.addEventListener('click', () => {
+                    sidebar.classList.toggle('mobile-open');
+                });
+            }
+        }
+
+        function renderDynamicNav() {
+            const sideNav = document.getElementById('sidebarNav');
+            const isMentor = myRole === 'mentor';
+            
+            const mentorLinks = `
+                <a href="mentor_home.html" class="flex items-center px-3 py-3 hover:bg-white/5 rounded-xl text-blue-100 hover:text-white group transition-colors">
+                    <span class="material-symbols-outlined text-white/70 group-hover:text-white">home</span>
+                    <span class="ml-3 font-medium nav-text">Dashboard</span>
+                </a>
+                <a href="requests.html" class="flex items-center px-3 py-3 hover:bg-white/5 rounded-xl text-blue-100 hover:text-white group transition-colors">
+                    <span class="material-symbols-outlined text-white/70 group-hover:text-white">inbox</span>
+                    <span class="ml-3 font-medium nav-text">Requests</span>
+                </a>
+                <a href="mentor_chat.html" class="flex items-center px-3 py-3 hover:bg-white/5 rounded-xl text-blue-100 hover:text-white group transition-colors">
+                    <span class="material-symbols-outlined text-white/70 group-hover:text-white">chat_bubble</span>
+                    <span class="ml-3 font-medium nav-text">Messages</span>
+                </a>
+                <a href="mentor_profile.html" class="flex items-center px-3 py-3 hover:bg-white/5 rounded-xl text-blue-100 hover:text-white group transition-colors">
+                    <span class="material-symbols-outlined text-white/70 group-hover:text-white">person</span>
+                    <span class="ml-3 font-medium nav-text">Profile</span>
+                </a>
+            `;
+            
+            const studentLinks = `
+                <a href="home.html" class="flex items-center px-3 py-3 hover:bg-white/5 rounded-xl text-blue-100 hover:text-white group transition-colors">
+                    <span class="material-symbols-outlined text-white/70 group-hover:text-white">home</span>
+                    <span class="ml-3 font-medium nav-text">Home</span>
+                </a>
+                <a href="roadmap.html" class="flex items-center px-3 py-3 hover:bg-white/5 rounded-xl text-blue-100 hover:text-white group transition-colors">
+                    <span class="material-symbols-outlined text-white/70 group-hover:text-white">route</span>
+                    <span class="ml-3 font-medium nav-text">Roadmap</span>
+                </a>
+                <a href="mentors.html" class="flex items-center px-3 py-3 hover:bg-white/5 rounded-xl text-blue-100 hover:text-white group transition-colors">
+                    <span class="material-symbols-outlined text-white/70 group-hover:text-white">groups</span>
+                    <span class="ml-3 font-medium nav-text">Mentors</span>
+                </a>
+                <a href="chat.html" class="flex items-center px-3 py-3 hover:bg-white/5 rounded-xl text-blue-100 hover:text-white group transition-colors">
+                    <span class="material-symbols-outlined text-white/70 group-hover:text-white">chat_bubble</span>
+                    <span class="ml-3 font-medium nav-text">Chat</span>
+                </a>
+                <a href="profile.html" class="flex items-center px-3 py-3 hover:bg-white/5 rounded-xl text-blue-100 hover:text-white group transition-colors">
+                    <span class="material-symbols-outlined text-white/70 group-hover:text-white">person</span>
+                    <span class="ml-3 font-medium nav-text">Profile</span>
+                </a>
+            `;
+
+            sideNav.innerHTML = isMentor ? mentorLinks : studentLinks;
+        }
+    </script>
+
+    
+</body>
+
+</html>

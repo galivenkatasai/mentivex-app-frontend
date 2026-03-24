@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In | Mentivex</title>
+    <!-- We will rely totally on internal CSS here to avoid polluting or relying on global style.css for exact parity -->
+    <!-- Android uses system fonts, we'll stick to a clean sans-serif like Roboto or Inter to mimic Android default -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* CSS exact match for Android layout */
+        :root {
+            --signin-bg: #F9FAFB;
+            --signin-text-primary: #101828;
+            --signin-text-secondary: #667085;
+            --signin-input-bg: #FFFFFF;
+            --signin-input-stroke: #D0D5DD;
+            --signin-btn-bg: #1A237E;
+            --signin-btn-text: #FFFFFF;
+            --splash-bg-start: #1A237E;
+            --mentivex-cyan: #00BCD4;
+            --hint-color: #98A2B3;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--signin-bg);
+            font-family: 'Roboto', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center; /* Center everything like a ConstraintLayout would on a big screen */
+        }
+
+        .constraint-layout {
+            width: 100%;
+            max-width: 450px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding: 24px;
+            box-sizing: border-box;
+            background-color: var(--signin-bg);
+        }
+
+        /* Top LinearLayout */
+        .main-content {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .logo {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 24px auto;
+            display: block;
+            align-self: center;
+        }
+
+        .tv-welcome {
+            color: var(--signin-text-primary);
+            font-size: 28px;
+            font-weight: 700;
+            margin: 0;
+            line-height: 1.2;
+            text-align: center;
+        }
+
+        .tv-subtitle {
+            color: var(--signin-text-secondary);
+            font-size: 16px;
+            margin: 8px 0 0 0;
+            font-weight: 400;
+            text-align: center;
+        }
+
+        /* MaterialCardView */
+        .card-view {
+            background-color: #FFFFFF;
+            border-radius: 24px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.05);
+            margin-top: 32px;
+            margin-bottom: 16px;
+            overflow: hidden;
+            width: 100%;
+        }
+
+        /* Inner LinearLayout of Card */
+        .card-inner {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .input-label {
+            color: var(--signin-text-primary);
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            margin-top: 0;
+        }
+
+        .input-field {
+            width: 100%;
+            height: 56px;
+            background-color: var(--signin-input-bg);
+            border: 1px solid var(--signin-input-stroke);
+            border-radius: 12px;
+            padding: 0 16px;
+            box-sizing: border-box;
+            font-size: 16px;
+            color: var(--signin-text-primary);
+            font-family: 'Roboto', sans-serif;
+            outline: none;
+        }
+
+        .input-field::placeholder {
+            color: var(--hint-color);
+        }
+
+        .input-field:focus {
+            border-color: var(--signin-btn-bg);
+        }
+
+        /* Password Wrapper for Toggle */
+        .password-wrapper {
+            position: relative;
+            width: 100%;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .tv-forgot-password {
+            color: var(--mentivex-cyan);
+            font-size: 14px;
+            font-weight: 700;
+            text-align: right;
+            margin-top: 12px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .btn-login {
+            width: 100%;
+            background-color: var(--signin-btn-bg);
+            color: var(--signin-btn-text);
+            border: none;
+            border-radius: 12px;
+            padding: 14px 0;
+            font-size: 16px;
+            font-weight: 700;
+            margin-top: 24px;
+            cursor: pointer;
+            font-family: 'Roboto', sans-serif;
+            text-transform: none; /* textAllCaps="false" */
+        }
+        
+        .btn-login:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        /* Bottom SignUp Layout */
+        .layout-signup {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            margin-bottom: 32px;
+            margin-top: auto; /* Push to bottom */
+        }
+
+        .tv-no-account {
+            color: var(--signin-text-secondary);
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .tv-signup {
+            color: var(--splash-bg-start);
+            font-size: 14px;
+            font-weight: 700;
+            margin: 0 0 0 4px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        /* Alert styling matching app standards */
+        .alert {
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-size: 14px;
+            display: none;
+        }
+        .alert-error {
+            background-color: #fee2e2;
+            color: #b91c1c;
+            border: 1px solid #f87171;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="constraint-layout">
+        
+        <div class="main-content">
+            <!-- Cannot access @drawable/splash_logo directly, using standard asset -->
+            <img id="imgLogoSignIn" src="assets/logo.png" alt="Mentivex" class="logo">
+
+            <p id="tvWelcome" class="tv-welcome">Welcome Back!</p>
+            <p id="tvSubtitle" class="tv-subtitle">Sign in to continue</p>
+
+            <div class="card-view">
+                <form id="signin-form" class="card-inner">
+                    
+                    <div id="error-alert" class="alert alert-error"></div>
+
+                    <p id="tvEmailLabel" class="input-label">Email</p>
+                    <input type="email" id="etEmail" class="input-field" placeholder="Enter your email" required>
+
+                    <p id="tvPasswordLabel" class="input-label" style="margin-top: 20px;">Password</p>
+                    <div class="password-wrapper">
+                        <input type="password" id="etPassword" class="input-field" placeholder="Enter your password" required>
+                        <button type="button" id="password-toggle" class="password-toggle">
+                            <!-- Eye icon using SVG -->
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#667085" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <a href="forgot_password.html" id="tvForgotPassword" class="tv-forgot-password">Forgot Password?</a>
+
+                    <button type="submit" id="btnLogin" class="btn-login">Login</button>
+                </form>
+            </div>
+        </div>
+
+        <div id="layoutSignUp" class="layout-signup">
+            <p class="tv-no-account">Don't have an account?</p>
+            <a href="signup.html" id="tvSignUp" class="tv-signup">Sign up</a>
+        </div>
+
+        <div style="text-align: center; margin-bottom: 24px;">
+            <p style="font-size: 13px; color: var(--signin-text-secondary); margin: 0;">Powered by <strong style="color: var(--signin-btn-bg);">SIMATS Engineering</strong></p>
+        </div>
+
+    </div>
+
+    <script>
+        const API_BASE_URL = window.location.hostname ? `http://${window.location.hostname}:5000` : 'http://localhost:5000';
+        
+        const passwordToggle = document.getElementById('password-toggle');
+        const passwordInput = document.getElementById('etPassword');
+
+        passwordToggle.addEventListener('click', () => {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+            // Optional: change eye icon state if needed, but simple toggle is usually enough to start
+        });
+
+        document.getElementById('signin-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = document.getElementById('etEmail').value;
+            const password = document.getElementById('etPassword').value;
+            const errorAlert = document.getElementById('error-alert');
+            const submitBtn = document.getElementById('btnLogin');
+
+            errorAlert.style.display = 'none';
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Logging in...';
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/signin`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    localStorage.setItem('mentivex_email', data.user.email);
+                    localStorage.setItem('mentivex_name', data.user.name);
+                    localStorage.setItem('mentivex_role', data.user.role || 'ug');
+                    localStorage.setItem('mentivex_photo', data.user.profile_photo || '');
+                    localStorage.setItem('daily_prep_time', data.user.daily_prep_time || '06:00 PM');
+                    localStorage.setItem('daily_prep_enabled', data.user.daily_prep_enabled ? "true" : "false");
+                    
+                    if (data.user.role === 'mentor') {
+                        localStorage.setItem('mentivex_mentor_job_role', data.user.mentor_job_role || '');
+                        localStorage.setItem('mentivex_mentor_experience', data.user.mentor_experience || '');
+                        localStorage.setItem('mentivex_mentor_target_mentees', data.user.mentor_target_mentees || '');
+                    }
+
+                    window.location.href = data.user.role === 'mentor' ? 'mentor_home.html' : 'home.html';
+                } else {
+                    errorAlert.textContent = data.error || 'Invalid credentials';
+                    errorAlert.style.display = 'block';
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Login';
+                }
+            } catch (error) {
+                errorAlert.textContent = 'Network error. Please try again.';
+                errorAlert.style.display = 'block';
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Login';
+            }
+        });
+    </script>
+</body>
+
+</html>

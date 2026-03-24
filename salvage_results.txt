@@ -1,0 +1,77 @@
+--- Salvage by Import (v3) started ---
+Connected to MySQL.
+
+--- Salvaging Table: users ---
+  Attempting with ROW_FORMAT=DYNAMIC...
+    Failed with DYNAMIC: 1815 (HY000): Internal error: Drop all secondary indexes before importing table mentivex/users when .cfg file is missing.
+  Attempting with ROW_FORMAT=COMPACT...
+    Failed with COMPACT: 1709 (HY000): Index column size too large. The maximum column size is 767 bytes
+  Attempting with ROW_FORMAT=REDUNDANT...
+    Failed with REDUNDANT: 1709 (HY000): Index column size too large. The maximum column size is 767 bytes
+  CRITICAL: All formats failed for users.
+
+--- Salvaging Table: responses_12th ---
+  Attempting with ROW_FORMAT=DYNAMIC...
+    SUCCESS! Table responses_12th restored with ROW_FORMAT=DYNAMIC.
+    Data verification: 78 rows found.
+
+--- Salvaging Table: responses_ug ---
+  Attempting with ROW_FORMAT=DYNAMIC...
+    SUCCESS! Table responses_ug restored with ROW_FORMAT=DYNAMIC.
+    Data verification: 53 rows found.
+
+--- Salvaging Table: responses_startup ---
+  Attempting with ROW_FORMAT=DYNAMIC...
+    SUCCESS! Table responses_startup restored with ROW_FORMAT=DYNAMIC.
+    Data verification: 42 rows found.
+
+--- Salvaging Table: user_roadmaps ---
+  Attempting with ROW_FORMAT=DYNAMIC...
+    SUCCESS! Table user_roadmaps restored with ROW_FORMAT=DYNAMIC.
+    Data verification: 77 rows found.
+
+--- Salvaging Table: responses_mentor ---
+  Attempting with ROW_FORMAT=DYNAMIC...
+    SUCCESS! Table responses_mentor restored with ROW_FORMAT=DYNAMIC.
+    Data verification: 13 rows found.
+
+--- Salvaging Table: user_reviews ---
+  Attempting with ROW_FORMAT=DYNAMIC...
+    SUCCESS! Table user_reviews restored with ROW_FORMAT=DYNAMIC.
+    Data verification: 172 rows found.
+
+--- Salvaging Table: mentor_requests ---
+  Attempting with ROW_FORMAT=DYNAMIC...
+    SUCCESS! Table mentor_requests restored with ROW_FORMAT=DYNAMIC.
+    Data verification: 23 rows found.
+
+--- Salvaging Table: chat_messages ---
+  Attempting with ROW_FORMAT=DYNAMIC...
+    SUCCESS! Table chat_messages restored with ROW_FORMAT=DYNAMIC.
+    Data verification: 105 rows found.
+
+--- Salvaging Table: reminders ---
+  Attempting with ROW_FORMAT=DYNAMIC...
+    SUCCESS! Table reminders restored with ROW_FORMAT=DYNAMIC.
+    Data verification: 15 rows found.
+
+--- Salvaging Table: password_resets ---
+  Attempting with ROW_FORMAT=DYNAMIC...
+    SUCCESS! Table password_resets restored with ROW_FORMAT=DYNAMIC.
+    Data verification: 13 rows found.
+
+--- Salvaging Table: conversations ---
+  Attempting with ROW_FORMAT=DYNAMIC...
+    Failed with DYNAMIC: 1815 (HY000): Internal error: Drop all secondary indexes before importing table mentivex/conversations when .cfg file is missing.
+  Attempting with ROW_FORMAT=COMPACT...
+    Failed with COMPACT: 1709 (HY000): Index column size too large. The maximum column size is 767 bytes
+  Attempting with ROW_FORMAT=REDUNDANT...
+    Failed with REDUNDANT: 1709 (HY000): Index column size too large. The maximum column size is 767 bytes
+  CRITICAL: All formats failed for conversations.
+
+--- Salvaging Table: messages ---
+  Attempting with ROW_FORMAT=DYNAMIC...
+    SUCCESS! Table messages restored with ROW_FORMAT=DYNAMIC.
+    Data verification: 0 rows found.
+
+--- Salvage process complete ---

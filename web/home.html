@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Mentivex - Learning Dashboard</title>
+    <!-- Tailwind CSS v3 CDN -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <!-- Material Symbols for Sidebar Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+    <style data-purpose="custom-styles">
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8FAFC;
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, #1e3a8a 0%, #312e81 100%);
+        }
+        .progress-ring-circle {
+            transition: stroke-dashoffset 0.8s ease;
+            transform: rotate(-90deg);
+            transform-origin: 50% 50%;
+        }
+        .card-shadow {
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+        }
+        #sidebar {
+            transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        #main-content {
+            transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .sidebar-collapsed {
+            width: 80px !important;
+        }
+        .sidebar-collapsed .nav-text, 
+        .sidebar-collapsed .logo-text,
+        .sidebar-collapsed .sidebar-footer-text {
+            display: none;
+        }
+        @media (max-width: 1024px) {
+            #sidebar {
+                transform: translateX(-100%);
+            }
+            #sidebar.mobile-open {
+                transform: translateX(0);
+                width: 280px !important;
+            }
+            #main-content {
+                margin-left: 0 !important;
+            }
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex">
+    <!-- BEGIN: Sidebar -->
+    <aside class="fixed inset-y-0 left-0 z-50 w-64 hero-gradient text-white flex flex-col transition-all duration-300" id="sidebar">
+        <div class="h-16 flex items-center px-6 border-b border-white/10 shrink-0">
+            <img src="assets/logo.png" alt="Mentivex Logo" class="w-8 h-8 object-contain shrink-0 filter brightness-0 invert">
+            <span class="ml-3 text-xl font-bold logo-text truncate">Mentivex</span>
+        </div>
+        <nav class="flex-1 px-4 py-6 space-y-2 overflow-y-auto" data-purpose="sidebar-nav">
+            <a class="flex items-center px-3 py-3 bg-white/10 rounded-xl text-white group transition-colors" href="home.html" title="Home">
+                <span class="material-symbols-outlined text-white/70 group-hover:text-white">home</span>
+                <span class="ml-3 font-medium nav-text">Home</span>
+            </a>
+            <a class="flex items-center px-3 py-3 hover:bg-white/5 rounded-xl text-blue-100 hover:text-white group transition-colors" href="roadmap.html" title="Roadmap">
+                <span class="material-symbols-outlined text-white/70 group-hover:text-white">route</span>
+                <span class="ml-3 font-medium nav-text">Roadmap</span>
+            </a>
+            <a class="flex items-center px-3 py-3 hover:bg-white/5 rounded-xl text-blue-100 hover:text-white group transition-colors" href="mentors.html" title="Mentors">
+                <span class="material-symbols-outlined text-white/70 group-hover:text-white">groups</span>
+                <span class="ml-3 font-medium nav-text">Mentors</span>
+            </a>
+            <a class="flex items-center px-3 py-3 hover:bg-white/5 rounded-xl text-blue-100 hover:text-white group transition-colors" href="chat.html" title="Chat">
+                <span class="material-symbols-outlined text-white/70 group-hover:text-white">chat_bubble</span>
+                <span class="ml-3 font-medium nav-text">Chat</span>
+            </a>
+            <a class="flex items-center px-3 py-3 hover:bg-white/5 rounded-xl text-blue-100 hover:text-white group transition-colors" href="profile.html" title="Profile">
+                <span class="material-symbols-outlined text-white/70 group-hover:text-white">person</span>
+                <span class="ml-3 font-medium nav-text">Profile</span>
+            </a>
+        </nav>
+        <div class="p-4 border-t border-white/10">
+            <button class="w-full flex items-center px-3 py-3 hover:bg-white/5 rounded-xl text-blue-100 hover:text-white transition-colors" id="sidebarToggle">
+                <span class="material-symbols-outlined text-white/70">menu_open</span>
+                <span class="ml-3 font-medium sidebar-footer-text">Collapse</span>
+            </button>
+        </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col ml-64 transition-all duration-300" id="main-content">
+
+        <main class="flex-1 overflow-y-auto">
+            <section class="hero-gradient text-white py-16" data-purpose="hero-section">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <!-- Mobile Hamburger (Now in Hero since header is gone) -->
+                    <button class="lg:hidden mb-6 p-2 -ml-2 text-white/70 hover:text-white" id="mobileMenuToggle">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                    </button>
+                    
+                    <div class="flex flex-col md:flex-row md:items-center justify-between">
+                        <div>
+                            <h1 class="text-4xl font-bold mb-2" id="tvHeadingUser">Welcome, Explorer</h1>
+                            <p class="text-blue-100 text-lg">Your next milestone awaits</p>
+                        </div>
+                        <div class="mt-8 md:mt-0">
+                            <div class="w-24 h-24 rounded-full border-4 border-white/20 overflow-hidden bg-white/10 flex items-center justify-center">
+                                <img id="ivProfileHero" alt="" class="w-full h-full object-cover hidden" src="" onerror="this.src='assets/avatar_placeholder.png'"/>
+                                <span id="avatarIconHero" class="material-symbols-outlined text-5xl text-white/50">person</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 -mt-12 pb-20">
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <div class="lg:col-span-2 space-y-8">
+                        <div class="bg-white rounded-3xl p-8 card-shadow flex flex-col sm:flex-row items-center space-y-6 sm:space-y-0 sm:space-x-8" data-purpose="progress-tracker">
+                            <div class="relative w-32 h-32 flex items-center justify-center">
+                                <svg class="w-full h-full">
+                                    <circle class="text-gray-100" cx="64" cy="64" fill="transparent" r="54" stroke="currentColor" stroke-width="10"></circle>
+                                    <circle id="progressRingCircle" class="text-blue-600 progress-ring-circle" cx="64" cy="64" fill="transparent" r="54" stroke="currentColor" stroke-dasharray="339.292" stroke-dashoffset="339.292" stroke-linecap="round" stroke-width="10"></circle>
+                                </svg>
+                                <div class="absolute text-center">
+                                    <span id="tvOverallProgressHome" class="text-2xl font-bold text-gray-900">0%</span>
+                                </div>
+                            </div>
+                            <div class="text-center sm:text-left flex-1 w-full">
+                                <h2 class="text-2xl font-bold text-gray-900 mb-1">Track Your Progress</h2>
+                                <p id="tvTaskCountHome" class="text-gray-500 mb-4">0 of 0 tasks completed</p>
+                                <div class="h-1 w-full bg-gray-100 rounded-full overflow-hidden">
+                                    <div id="progressBarLinearHome" class="bg-blue-600 h-full w-0 transition-all duration-500"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="phaseTabsContainer" class="flex justify-between items-center px-8 py-2" data-purpose="phase-tabs">
+                            <button class="flex-1 max-w-[22%] whitespace-nowrap bg-white text-gray-400 border border-gray-100 px-2 py-2.5 rounded-full font-medium text-sm transition-all">Phase 1</button>
+                            <button class="flex-1 max-w-[22%] whitespace-nowrap bg-white text-gray-400 border border-gray-100 px-2 py-2.5 rounded-full font-medium text-sm transition-all">Phase 2</button>
+                            <button class="flex-1 max-w-[22%] whitespace-nowrap bg-white text-gray-400 border border-gray-100 px-2 py-2.5 rounded-full font-medium text-sm transition-all">Phase 3</button>
+                            <button class="flex-1 max-w-[22%] whitespace-nowrap bg-white text-gray-400 border border-gray-100 px-2 py-2.5 rounded-full font-medium text-sm transition-all">Phase 4</button>
+                        </div>
+
+                        <div id="btnNextPhase" class="bg-white rounded-3xl p-8 card-shadow border border-gray-50 cursor-pointer hover:shadow-lg transition-shadow" data-purpose="phase-details">
+                            <!-- Summit Visualization -->
+                            <div class="relative w-full h-80 flex items-center justify-center overflow-hidden rounded-3xl bg-blue-50/30 border border-blue-100/50 mb-8 p-4">
+                                <img id="imgMountainSummit" src="assets/mountain_stage_0.png" alt="Summit Progress" class="h-full object-contain transition-all duration-700 scale-110"/>
+                            </div>
+
+                            <span class="text-blue-600 font-bold text-xs uppercase tracking-widest mb-4 block">Current Phase</span>
+                            <h3 id="tvNextPhaseTitle" class="text-3xl font-bold text-blue-900 mb-6 leading-tight">Loading Phase...</h3>
+                            <p id="tvNextPhaseDesc" class="text-gray-600 text-lg leading-relaxed">
+                                Establishing your fundamental trajectory and skills.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-6">
+
+
+                        <div id="btnReminders" class="bg-white rounded-3xl p-6 card-shadow border border-gray-50 cursor-pointer hover:bg-gray-50 transition-colors">
+                            <div class="flex items-center justify-between pointer-events-none">
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-12 h-12 bg-emerald-50 rounded-2xl flex items-center justify-center text-emerald-600">
+                                        <svg class="w-6 h-6" fill="currentColor" viewbox="0 0 20 20"><path d="M10 2a6 6 0 00-6 6v3.586l-.707.707A1 1 0 004 14h12a1 1 0 00.707-1.707L16 11.586V8a6 6 0 00-6-6zM10 18a3 3 0 01-3-3h6a3 3 0 01-3 3z"></path></svg>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-blue-900">Session Reminders</h4>
+                                        <p id="tvReminderStatus" class="text-xs text-gray-500">Set reminder for your session</p>
+                                    </div>
+                                </div>
+                                <span class="material-symbols-outlined text-gray-300">chevron_right</span>
+                            </div>
+                        </div>
+
+                        <div id="btnUpdateGoal" class="bg-white rounded-3xl p-6 card-shadow border border-gray-50 cursor-pointer hover:bg-gray-50 transition-colors">
+                            <div class="flex items-center justify-between pointer-events-none">
+                                <div class="flex items-center space-x-4">
+                                    <div class="w-12 h-12 bg-blue-50 rounded-2xl flex items-center justify-center text-blue-600">
+                                        <svg class="w-6 h-6" fill="currentColor" viewbox="0 0 20 20"><path clip-rule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" fill-rule="evenodd"></path></svg>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-bold text-blue-900">Update Your Goal</h4>
+                                        <p class="text-xs text-gray-500">Adjust your path or career focus.</p>
+                                    </div>
+                                </div>
+                                <span class="material-symbols-outlined text-gray-300">chevron_right</span>
+                            </div>
+                        </div>
+
+                        <div class="bg-gradient-to-br from-blue-600 to-indigo-700 rounded-3xl p-6 text-white card-shadow">
+                            <h4 class="font-bold text-lg mb-2">Need Help?</h4>
+                            <p class="text-blue-100 text-sm mb-4">Connect with your mentor or join the community chat.</p>
+                            <button onclick="window.location.href='chat.html'" class="w-full bg-white text-blue-600 py-3 rounded-xl font-bold hover:bg-blue-50 transition-colors">Go to Community</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <footer class="bg-white border-t border-gray-100 py-8">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+                    <p class="text-gray-400 text-sm">© 2026 Mentivex Platform. All rights reserved.</p>
+                </div>
+            </footer>
+        </main>
+    </div>
+
+    <script>
+        // Core Sidebar Logic
+        const sidebar = document.getElementById('sidebar');
+        const mainContent = document.getElementById('main-content');
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+        const toggleIcon = sidebarToggle.querySelector('.material-symbols-outlined');
+        const toggleText = sidebarToggle.querySelector('.sidebar-footer-text');
+
+        sidebarToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('sidebar-collapsed');
+            if (sidebar.classList.contains('sidebar-collapsed')) {
+                mainContent.classList.remove('ml-64');
+                mainContent.classList.add('ml-20');
+                toggleIcon.innerText = 'menu';
+                toggleText.innerText = 'Expand';
+            } else {
+                mainContent.classList.remove('ml-20');
+                mainContent.classList.add('ml-64');
+                toggleIcon.innerText = 'menu_open';
+                toggleText.innerText = 'Collapse';
+            }
+        });
+
+        mobileMenuToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('mobile-open');
+        });
+
+        // Navigation Bindings
+        document.getElementById('btnNextPhase').onclick = () => { window.location.href = 'roadmap.html'; };
+        document.getElementById('btnReminders').onclick = () => { window.location.href = 'reminder.html'; };
+
+        document.getElementById('btnUpdateGoal').onclick = () => { 
+            if(confirm("Update Goal?\\nUpdating your goal will regenerate your roadmap and adjust your mountain expedition. Continue?")) {
+                window.location.href = 'role_selection.html'; 
+            }
+        };
+
+        // SYNC LOGIC
+        const email = localStorage.getItem('mentivex_email');
+        const name = localStorage.getItem('mentivex_name') || 'Explorer';
+        const photo = localStorage.getItem('mentivex_photo');
+        const API_BASE_URL = window.location.hostname ? `http://${window.location.hostname}:5000` : 'http://localhost:5000';
+
+        if (name) {
+            document.getElementById('tvHeadingUser').textContent = `Welcome, ${name.split(' ')[0]}`;
+        }
+        if (photo) {
+            const img = document.getElementById('ivProfileHero');
+            const icon = document.getElementById('avatarIconHero');
+            img.src = photo.startsWith('data:') ? photo : `data:image/png;base64,${photo}`;
+            img.classList.remove('hidden');
+            icon.classList.add('hidden');
+        }
+
+        if (email) {
+            // Fetch roadmap directly for progress sync
+            fetch(`${API_BASE_URL}/get-roadmap?email=${email}`)
+                .then(r => r.json())
+                .then(data => {
+                    if (data.roadmap && data.roadmap.phases) {
+                        updateDashboardUI(data.roadmap.phases);
+                    }
+                })
+                .catch(e => console.error("Sync Error:", e));
+        }
+
+        function updateDashboardUI(roadmapPhases) {
+            let totalTasks = 0;
+            let completedTasks = 0;
+            let lastCompletedIndex = -1;
+
+            roadmapPhases.forEach((phase, index) => {
+                const isPhaseDone = phase.tasks && phase.tasks.length > 0 && phase.tasks.every(t => t.isCompleted === true);
+                const phaseTasks = phase.tasks || [];
+                
+                if (isPhaseDone) {
+                    completedTasks += phaseTasks.length;
+                    lastCompletedIndex = index;
+                }
+                totalTasks += phaseTasks.length;
+            });
+
+            let currentPhaseIndex = lastCompletedIndex + 1;
+            if (currentPhaseIndex >= roadmapPhases.length) currentPhaseIndex = roadmapPhases.length - 1;
+
+            const progressPercent = totalTasks === 0 ? 0 : Math.round((completedTasks / totalTasks) * 100);
+            
+            // Textual Progress
+            document.getElementById('tvOverallProgressHome').textContent = progressPercent + '%';
+            document.getElementById('tvTaskCountHome').textContent = `${completedTasks} of ${totalTasks} tasks completed`;
+            document.getElementById('progressBarLinearHome').style.width = progressPercent + '%';
+
+            // Progress Ring Circle Math
+            const ring = document.getElementById('progressRingCircle');
+            const circumference = 339.292; // 2 * PI * 54
+            const offset = circumference - (progressPercent / 100) * circumference;
+            ring.style.strokeDashoffset = offset;
+
+            // Phase Buttons
+            const phaseTabs = document.getElementById('phaseTabsContainer').querySelectorAll('button');
+            phaseTabs.forEach((btn, i) => {
+                const isComp = roadmapPhases[i] && roadmapPhases[i].tasks && roadmapPhases[i].tasks.length > 0 && roadmapPhases[i].tasks.every(t => t.isCompleted === true);
+                if (isComp) {
+                    btn.className = 'flex-1 max-w-[22%] whitespace-nowrap bg-emerald-600 text-white px-2 py-2.5 rounded-full font-medium text-sm shadow-lg shadow-emerald-200 transition-all';
+                } else if (i === currentPhaseIndex) {
+                    btn.className = 'flex-1 max-w-[22%] whitespace-nowrap bg-blue-600 text-white px-2 py-2.5 rounded-full font-medium text-sm shadow-lg shadow-blue-200 transition-all';
+                } else {
+                    btn.className = 'flex-1 max-w-[22%] whitespace-nowrap bg-white text-gray-400 border border-gray-100 px-2 py-2.5 rounded-full font-medium text-sm hover:bg-gray-50 transition-all';
+                }
+            });
+
+            // Milestone Badges & Summit Logic
+            const campsReached = lastCompletedIndex + 1;
+            const summitImg = document.getElementById('imgMountainSummit');
+            const levelBadge = document.getElementById('tvLevelBadge');
+            
+            // Update Mountain Image
+            if (summitImg) summitImg.src = `assets/mountain_stage_${campsReached}.png`;
+
+            // Phase Content & Completion State
+            if (campsReached === roadmapPhases.length && roadmapPhases.length > 0) {
+                document.getElementById('tvNextPhaseTitle').textContent = "All Phases Completed!";
+                document.getElementById('tvNextPhaseDesc').textContent = "Congratulations! You have successfully reached the summit and completed your personalized roadmap. Keep exploring new horizons!";
+                // Update label to indicate journey completion
+                const journeyLabel = document.querySelector('span.uppercase.tracking-widest.mb-4.block');
+                if (journeyLabel) journeyLabel.textContent = "Journey Status";
+            } else {
+                const currentPhase = roadmapPhases[currentPhaseIndex];
+                if (currentPhase) {
+                    document.getElementById('tvNextPhaseTitle').textContent = `Phase ${currentPhaseIndex + 1} - ${currentPhase.title}`;
+                    document.getElementById('tvNextPhaseDesc').textContent = currentPhase.description || "Continue your journey";
+                }
+            }
+        }
+
+        // Reminder State Reflection (Optional visual indication since exact time setting is in reminder.html now)
+
+    </script>
+    <script src="incoming_call.js"></script>
+</body>
+</html>

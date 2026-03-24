@@ -1,0 +1,31 @@
+﻿--------- beginning of main
+02-24 08:43:26.243  1764  1807 E HeatmapThread: ECT Thread time in milliseconds: 1771902806
+02-24 08:43:26.248  1764  1807 E HeatmapThread: !@ CAM New BSOH: 100
+02-24 08:43:27.244  1764  1807 E HeatmapThread: ECT Thread time in milliseconds: 1771902807
+02-24 08:43:27.250  1764  1807 E HeatmapThread: !@ CAM New BSOH: 100
+02-24 08:43:27.387  1017  1473 E newrelic: Failed to retrieve collector response: Unable to resolve host "mobile-collector.newrelic.com": No address associated with hostname
+02-24 08:43:27.387  1017  1473 E newrelic: HarvestConnection: Attempting to convert network exception java.net.UnknownHostException to error code.
+02-24 08:43:28.243  1764  1807 E HeatmapThread: ECT Thread time in milliseconds: 1771902808
+02-24 08:43:28.248  1764  1807 E HeatmapThread: !@ CAM New BSOH: 100
+02-24 08:43:29.245  1764  1807 E HeatmapThread: ECT Thread time in milliseconds: 1771902809
+02-24 08:43:29.251  1764  1807 E HeatmapThread: !@ CAM New BSOH: 100
+02-24 08:43:30.243  1764  1807 E HeatmapThread: ECT Thread time in milliseconds: 1771902810
+02-24 08:43:30.248  1764  1807 E HeatmapThread: !@ CAM New BSOH: 100
+02-24 08:43:30.921  2503  3127 E SQLiteLog: (10) POSIX Error : 11 SQLite Error : 3850
+02-24 08:43:30.921  2503  3127 E SQLiteLog: (10) LOCK : Getting pending lock for (1) failed due to (11). The current owner is (2793).
+02-24 08:43:30.923  2793  2999 E SQLiteLog: (10) POSIX Error : 11 SQLite Error : 3850
+02-24 08:43:30.923  2793  2999 E SQLiteLog: (10) LOCK : Getting lock (2) failed due to (11). The current owner is (2503).
+02-24 08:43:30.923  2503  3127 E SQLiteLog: (10) POSIX Error : 11 SQLite Error : 3850
+02-24 08:43:30.923  2503  3127 E SQLiteLog: (10) LOCK : Getting lock (4) failed due to (11). The current owner is (-1431655766).
+02-24 08:43:30.924  2793  2999 E SQLiteLog: (10) POSIX Error : 11 SQLite Error : 3850
+02-24 08:43:30.924  2793  2999 E SQLiteLog: (10) LOCK : Getting pending lock for (1) failed due to (11). The current owner is (2503).
+02-24 08:43:30.927  2793  2999 E SQLiteLog: (10) POSIX Error : 11 SQLite Error : 3850
+02-24 08:43:30.927  2793  2999 E SQLiteLog: (10) LOCK : Getting pending lock for (1) failed due to (11). The current owner is (-1431655766).
+02-24 08:43:31.243  1764  1807 E HeatmapThread: ECT Thread time in milliseconds: 1771902811
+02-24 08:43:31.247  1764  1807 E HeatmapThread: !@ CAM New BSOH: 100
+02-24 08:43:32.243  1764  1807 E HeatmapThread: ECT Thread time in milliseconds: 1771902812
+02-24 08:43:32.249  1764  1807 E HeatmapThread: !@ CAM New BSOH: 100
+--------- beginning of system
+02-24 08:43:32.567  2642  2981 E Watchdog: !@Sync: 3163 heap(MB): 175 / 202 FD: 1507 [2026-02-24 08:43:32.567]
+02-24 08:43:33.243  1764  1807 E HeatmapThread: ECT Thread time in milliseconds: 1771902813
+02-24 08:43:33.248  1764  1807 E HeatmapThread: !@ CAM New BSOH: 100

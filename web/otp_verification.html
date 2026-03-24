@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verification | Mentivex</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #F8FAFC;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .otp-envelope {
+            width: 100%;
+            max-width: 480px;
+            padding: 2rem;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .otp-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+
+        .otp-icon-circle {
+            width: 64px;
+            height: 64px;
+            background: rgba(30, 58, 138, 0.05);
+            color: var(--primary-indigo);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.5rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .otp-title-hero {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            letter-spacing: -0.04em;
+            margin-bottom: 0.5rem;
+        }
+
+        .otp-subtitle-hero {
+            font-size: 1rem;
+            color: var(--text-secondary);
+            font-weight: 600;
+        }
+
+        .otp-form-card {
+            padding: 2.5rem;
+            background: white;
+            border-radius: 24px;
+            box-shadow: var(--shadow-lg);
+            border: 1px solid var(--border-color);
+        }
+
+        .otp-input-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 2rem;
+        }
+
+        .otp-digit-field {
+            width: 52px;
+            height: 64px;
+            background: #F1F5F9;
+            border: 2px solid transparent;
+            border-radius: 14px;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--primary-indigo);
+            transition: all 0.2s;
+        }
+
+        .otp-digit-field:focus {
+            outline: none;
+            background: white;
+            border-color: var(--primary-indigo);
+            box-shadow: 0 0 0 4px rgba(30, 58, 138, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .btn-otp-verify {
+            width: 100%;
+            padding: 1.1rem;
+            background: var(--primary-indigo);
+            color: white;
+            border: none;
+            border-radius: 18px;
+            font-size: 1.05rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 10px 20px rgba(26, 35, 126, 0.2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .btn-otp-verify:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 15px 30px rgba(26, 35, 126, 0.3);
+            filter: brightness(1.1);
+        }
+
+        .resend-tray {
+            margin-top: 2rem;
+            text-align: center;
+        }
+
+        .resend-countdown {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--text-secondary);
+        }
+
+        .resend-trigger {
+            color: var(--primary-indigo);
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .resend-trigger.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="otp-envelope">
+        <header class="otp-header">
+            <div class="otp-icon-circle">
+                <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+            </div>
+            <h1 class="otp-title-hero">Identity Verification</h1>
+            <p class="otp-subtitle-hero" id="targetEmail">Checking secure channel...</p>
+        </header>
+
+        <main class="otp-form-card">
+            <form id="otpForm">
+                <div class="otp-input-row" id="otpGroup">
+                    <input type="text" class="otp-digit-field" maxlength="1" pattern="\d*" inputmode="numeric" required>
+                    <input type="text" class="otp-digit-field" maxlength="1" pattern="\d*" inputmode="numeric" required>
+                    <input type="text" class="otp-digit-field" maxlength="1" pattern="\d*" inputmode="numeric" required>
+                    <input type="text" class="otp-digit-field" maxlength="1" pattern="\d*" inputmode="numeric" required>
+                    <input type="text" class="otp-digit-field" maxlength="1" pattern="\d*" inputmode="numeric" required>
+                    <input type="text" class="otp-digit-field" maxlength="1" pattern="\d*" inputmode="numeric" required>
+                </div>
+
+                <button type="submit" class="btn-otp-verify" id="btnVerify">
+                    Authenticate Token
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                </button>
+            </form>
+        </main>
+
+        <footer class="resend-tray">
+            <p class="resend-countdown" id="timerZone">
+                Resend token in <span id="timer" style="color: var(--primary-indigo);">00:30</span>
+            </p>
+            <a href="#" id="resendBtn" class="resend-trigger disabled" style="display: none;">Re-dispatch Security Token</a>
+        </footer>
+    </div>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const email = params.get('email');
+        if(email) document.getElementById('targetEmail').textContent = `Verification token sent to ${email}`;
+
+        const inputs = document.querySelectorAll('.otp-digit-field');
+        inputs.forEach((input, i) => {
+            input.oninput = (e) => {
+                if (e.target.value.length === 1 && i < inputs.length - 1) inputs[i + 1].focus();
+            };
+            input.onkeydown = (e) => {
+                if (e.key === 'Backspace' && !e.target.value && i > 0) inputs[i - 1].focus();
+            };
+        });
+
+        let timeLeft = 30;
+        const clock = setInterval(() => {
+            timeLeft--;
+            const secs = timeLeft.toString().padStart(2, '0');
+            document.getElementById('timer').textContent = `00:${secs}`;
+            if (timeLeft <= 0) {
+                clearInterval(clock);
+                document.getElementById('timerZone').style.display = 'none';
+                document.getElementById('resendBtn').style.display = 'inline';
+                document.getElementById('resendBtn').classList.remove('disabled');
+            }
+        }, 1000);
+
+        document.getElementById('otpForm').onsubmit = (e) => {
+            e.preventDefault();
+            const otp = Array.from(inputs).map(i => i.value).join('');
+            if(otp.length === 6) {
+                const btn = document.getElementById('btnVerify');
+                btn.disabled = true;
+                btn.innerHTML = '<span class="loading-spinner" style="width:20px; height:20px;"></span> Authenticating...';
+                
+                setTimeout(() => {
+                    window.location.href = `reset_password.html?email=${encodeURIComponent(email)}&verified=true`;
+                }, 1000);
+            }
+        };
+    </script>
+
+    
+</body>
+
+</html>

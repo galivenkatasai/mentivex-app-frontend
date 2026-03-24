@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="purple_200">#FFBB86FC</color>
+    <color name="purple_500">#FF6200EE</color>
+    <color name="purple_700">#FF3700B3</color>
+    <color name="teal_200">#FF03DAC5</color>
+    <color name="teal_700">#FF018786</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    
+    <!-- Splash Screen Colors -->
+    <color name="splash_bg_start">#1A237E</color> <!-- Deep Indigo/Blue -->
+    <color name="splash_bg_end">#0D47A1</color>   <!-- Dark Blue -->
+    <color name="mentivex_cyan">#00BCD4</color>   <!-- Cyan/Teal for button -->
+    <color name="mentivex_text_secondary">#B3FFFFFF</color> <!-- 70% White -->
+    
+    <!-- Sign In Colors -->
+    <color name="signin_bg">#F9FAFB</color>
+    <color name="signin_text_primary">#101828</color>
+    <color name="signin_text_secondary">#667085</color>
+    <color name="signin_input_bg">#FFFFFF</color>
+    <color name="signin_input_stroke">#D0D5DD</color>
+    <color name="signin_btn_bg">#1A237E</color>
+    <color name="signin_btn_text">#FFFFFF</color>
+    <color name="bg_button_start">#1A237E</color>
+
+    <!-- Roadmap Colors -->
+    <color name="roadmap_primary">#1E3A8A</color>
+    <color name="roadmap_accent">#06B6D4</color>
+    <color name="roadmap_success">#22C55E</color>
+    <color name="roadmap_background">#F8FAFC</color>
+    <color name="roadmap_text_primary">#1E293B</color>
+    <color name="roadmap_text_secondary">#64748B</color>
+    <color name="roadmap_card_bg">#FFFFFF</color>
+    <color name="roadmap_warning">#F59E0B</color>
+    <color name="primary_blue">#1A237E</color>
+    <color name="colorPrimary">#1A237E</color>
+    
+    <!-- Premium UI Colors -->
+    <color name="premium_bg_start">#F8FAFC</color>
+    <color name="premium_bg_end">#EFF6FF</color>
+    <color name="premium_header_start">#1E3A8A</color>
+    <color name="premium_header_end">#312E81</color>
+    <color name="premium_cyan_soft">#CFFAFE</color>
+    <color name="premium_cyan_vibrant">#06B6D4</color>
+    <color name="premium_card_shadow">#1E293B</color>
+    <color name="premium_glass_white">#99FFFFFF</color>
+    <color name="premium_accent_glow">#4F46E5</color>
+</resources>

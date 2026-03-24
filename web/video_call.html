@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Call in Progress | Mentivex</title>
+    <!-- Tailwind CSS v3 CDN -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+    <style>
+        body { 
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: white; 
+            font-family: 'Inter', sans-serif; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center; 
+            min-height: 100vh; 
+            margin: 0; 
+        }
+        .hero-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            padding: 48px;
+            text-align: center;
+            max-width: 500px;
+            width: 90%;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+        .pulse-ring {
+            animation: pulse-ring 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+        }
+        @keyframes pulse-ring {
+            0% { transform: scale(0.8); box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 20px rgba(59, 130, 246, 0); }
+            100% { transform: scale(0.8); box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); }
+        }
+    </style>
+</head>
+<body>
+    <div class="hero-card">
+        <div class="mb-8 flex justify-center">
+            <div class="w-20 h-20 bg-blue-600 rounded-full flex items-center justify-center pulse-ring">
+                <span class="material-symbols-outlined text-4xl text-white">videocam</span>
+            </div>
+        </div>
+        <h1 class="text-3xl font-bold mb-3 tracking-tight">Call in Progress</h1>
+        <p class="text-gray-300 mb-8 leading-relaxed">Your secure video call has opened securely in a new tab.<br>Please return to this window when you are finished to submit feedback.</p>
+        
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <button id="reopenBtn" class="flex-1 flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 text-white font-semibold py-3 px-6 rounded-xl transition border border-white/20">
+                <span class="material-symbols-outlined text-xl">open_in_new</span>
+                Re-open Call
+            </button>
+            <button id="endCallBtn" class="flex-1 flex items-center justify-center gap-2 bg-red-600 hover:bg-red-700 text-white font-semibold py-3 px-6 rounded-xl transition shadow-lg shadow-red-600/30">
+                <span class="material-symbols-outlined text-xl">call_end</span>
+                End Call
+            </button>
+        </div>
+    </div>
+    
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const roomName = urlParams.get('roomName');
+        const userEmail = localStorage.getItem('mentivex_email') || 'User';
+
+        if (!roomName) {
+            alert("No room specified!");
+            window.history.back();
+        }
+
+        const meetUrl = `https://meet.ffmuc.net/${roomName}`;
+        
+        // Open the call initially
+        let meetWindow = window.open(meetUrl, "_blank");
+
+        document.getElementById('reopenBtn').addEventListener('click', () => {
+            meetWindow = window.open(meetUrl, "_blank");
+        });
+
+        document.getElementById('endCallBtn').addEventListener('click', () => {
+             updateCallStatusBackendAndClose();
+        });
+
+        let callEnded = false;
+        async function updateCallStatusBackendAndClose() {
+             if (callEnded) return;
+             callEnded = true;
+
+             if (meetWindow && !meetWindow.closed) {
+                 meetWindow.close();
+             }
+
+             document.getElementById('endCallBtn').innerHTML = `<span class="material-symbols-outlined animate-spin">sync</span> Ending...`;
+
+             const API_BASE_URL = window.location.hostname ? `http://${window.location.hostname}:5000` : 'http://localhost:5000';
+             try {
+                 await fetch(`${API_BASE_URL}/update-call-status`, {
+                     method: 'POST',
+                     headers: { 'Content-Type': 'application/json' },
+                     body: JSON.stringify({ room_name: roomName, status: "ended" })
+                 });
+             } catch(e) {
+                 console.error("Failed to update status", e);
+             }
+             window.location.href = 'feedback.html';
+        }
+    </script>
+</body>
+</html>

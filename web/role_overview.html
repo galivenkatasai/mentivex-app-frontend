@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Overview | Mentivex</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --indigo: #1A237E;
+            --bg: #F9FAFB;
+            --text-primary: #101828;
+            --text-secondary: #667085;
+            --white: #FFFFFF;
+            --border: #E5E7EB;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #F9FAFB;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(26, 35, 126, 0.05) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(6, 182, 212, 0.05) 0px, transparent 50%);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ─── TOP BAR ─── */
+        .top-bar {
+            padding: 20px 40px;
+            display: flex;
+            align-items: center;
+        }
+        .btn-back {
+            display: flex; align-items: center; gap: 8px;
+            background: var(--white); border: 1px solid var(--border);
+            border-radius: 12px; padding: 10px 20px;
+            cursor: pointer; font-size: 0.9rem; font-weight: 600;
+            color: var(--text-secondary); transition: all 0.2s;
+            font-family: inherit;
+        }
+        .btn-back:hover {
+            border-color: var(--indigo); color: var(--indigo);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+        .btn-back svg { width: 18px; height: 18px; }
+
+        /* ─── MAIN CONTENT ─── */
+        .main {
+            flex: 1;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            padding: 40px;
+            text-align: center;
+        }
+
+        .hero-img {
+            width: 80%;
+            aspect-ratio: 1;
+            max-width: 250px;
+            margin-bottom: 32px;
+            background: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 80px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .role-badge {
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: var(--indigo);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 12px;
+        }
+
+        .title {
+            font-size: clamp(1.5rem, 3vw, 2rem);
+            font-weight: 800;
+            margin-bottom: 16px;
+            line-height: 1.2;
+        }
+
+        .description {
+            font-size: 1.05rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 32px;
+            max-width: 500px;
+        }
+
+        .step-indicator {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 32px;
+        }
+
+        .btn-start {
+            width: 100%;
+            max-width: 400px;
+            background: var(--indigo);
+            color: white;
+            border: none;
+            border-radius: 16px;
+            padding: 16px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 8px 24px rgba(26, 35, 126, 0.2);
+        }
+
+        .btn-start:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(26, 35, 126, 0.3);
+            background: linear-gradient(135deg, var(--indigo), #312E81);
+        }
+
+        @media (max-width: 500px) {
+            .main { padding: 24px 20px; }
+            .top-bar { padding: 16px 20px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <button class="btn-back" onclick="window.history.back()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 18 9 12 15 6"/>
+            </svg>
+            Back
+        </button>
+    </div>
+
+    <div class="main">
+        <div class="hero-img" id="hero-img">🗺️</div>
+
+        <div class="role-badge" id="role-badge">FOR 12TH GRADUATES</div>
+        <h1 class="title" id="title">Let's Understand Your Goals</h1>
+        <p class="description" id="description">We'll ask you a few questions about your interests and streams to build your personalized career roadmap.</p>
+
+        <div class="step-indicator" id="step-indicator">Step 1 to 10</div>
+
+        <button class="btn-start" id="btn-start">Start Questionnaire</button>
+        
+        <div style="margin-top: auto; padding-top: 40px; text-align: center; padding-bottom: 10px;">
+            <p style="font-size: 13px; color: var(--text-secondary); margin: 0;">Powered by <strong style="color: var(--indigo);">SIMATS Engineering</strong></p>
+        </div>
+    </div>
+
+    <script>
+        const urlParams = new URLSearchParams(window.location.search);
+        const role = urlParams.get('role') || localStorage.getItem('mentivex_role') || 'ug';
+
+        const content = {
+            'twelfth': {
+                badge: 'FOR 12TH GRADUATES',
+                title: "Let's Understand Your Goals",
+                desc: "We'll ask you a few questions about your interests and streams to build your personalized career roadmap.",
+                step: "Step 1 to 10",
+                btn: "Start Questionnaire",
+                emoji: "🎓"
+            },
+            'ug': {
+                badge: 'FOR UG GRADUATES',
+                title: 'Shape Your Career Path',
+                desc: "Tell us about your degree and career aspirations to get a tailored professional roadmap.",
+                step: "Step 1 to 10",
+                btn: "Start Questionnaire",
+                emoji: "👨‍💻"
+            },
+            'startup': {
+                badge: 'FOR ENTREPRENEURS',
+                title: 'Launch Your Startup',
+                desc: "Let's map out your business idea, market fit, and growth strategy for a successful launch.",
+                step: "Step 1 to 10",
+                btn: "Start Questionnaire",
+                emoji: "🚀"
+            },
+            'mentor': {
+                badge: 'FOR MENTORS',
+                title: 'Become a Mentor',
+                desc: "Share your expertise to guide students and founders on their journey.",
+                step: "Step 1 of 5",
+                btn: "Start Intro",
+                emoji: "👨‍🏫"
+            }
+        };
+
+        const config = content[role] || content['ug'];
+
+        document.getElementById('role-badge').textContent = config.badge;
+        document.getElementById('title').textContent = config.title;
+        document.getElementById('description').textContent = config.desc;
+        document.getElementById('step-indicator').textContent = config.step;
+        document.getElementById('btn-start').textContent = config.btn;
+        document.getElementById('hero-img').textContent = config.emoji;
+
+        document.getElementById('btn-start').addEventListener('click', () => {
+            window.location.href = `questionnaire.html?role=${role}`;
+        });
+    </script>
+</body>
+</html>

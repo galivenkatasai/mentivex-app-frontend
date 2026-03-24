@@ -1,0 +1,43 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="200dp"
+    android:viewportWidth="200"
+    android:viewportHeight="200">
+  
+    <!-- Mountain Geometry -->
+    <path
+        android:fillColor="#E2E8F0"
+        android:pathData="M20,180 L100,40 L180,180 Z"/>
+    <path
+        android:fillColor="#CBD5E1"
+        android:pathData="M100,40 L180,180 L100,180 Z"/>
+
+    <!-- Path (Half Filled) -->
+    <path
+        android:pathData="M30,170 Q60,140 50,120 T90,90"
+        android:strokeColor="#06B6D4"
+        android:strokeWidth="3"
+        android:fillColor="#00000000"/>
+        
+    <path
+        android:pathData="M90,90 T100,40"
+        android:strokeColor="#94A3B8"
+        android:strokeWidth="2"
+        android:fillColor="#00000000"/>
+
+    <!-- Base Camp cx=30 cy=170 r=5 -->
+    <path
+        android:fillColor="#06B6D4"
+        android:pathData="M25,170 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0" />
+    
+    <!-- Camp 1 cx=50 cy=120 r=5 -->
+    <path
+        android:fillColor="#06B6D4"
+        android:pathData="M45,120 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0" />
+
+    <!-- Camp 2 (Reached) cx=90 cy=90 r=6 -->
+    <path
+        android:fillColor="#06B6D4"
+        android:pathData="M84,90 a6,6 0 1,0 12,0 a6,6 0 1,0 -12,0" />
+
+</vector>

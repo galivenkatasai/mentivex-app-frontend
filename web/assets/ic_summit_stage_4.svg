@@ -1,0 +1,7 @@
+<svg width="400" height="300" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+  <path d="M50 250 L200 50 L350 250 Z" fill="#E2E8F0" stroke="#06B6D4" stroke-width="4"/>
+  <path d="M80 200 L200 50 L320 200 Z" fill="#06B6D4" opacity="0.6"/>
+  <path d="M180 80 L200 50 L220 80 Z" fill="#FFD700"/>
+  <circle cx="200" cy="50" r="12" fill="#06B6D4"/>
+  <text x="185" y="40" font-family="Arial" font-size="12" font-weight="bold" fill="#06B6D4">SUMMIT</text>
+</svg>

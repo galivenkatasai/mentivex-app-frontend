@@ -1,0 +1,33 @@
+--- Startup ---
+activity_startup_question1.xml: Do you have a business idea?
+activity_startup_question2.xml: Business type?
+activity_startup_question3.xml: Industry?
+activity_startup_question4.xml: Startup budget range?
+activity_startup_question5.xml: Funding plan?
+activity_startup_question6.xml: Prior experience in this field?
+activity_startup_question7.xml: Risk tolerance?
+activity_startup_question8.xml: Do you have basic marketing knowledge?
+activity_startup_question9.xml: What is your 1-year goal?
+activity_startup_question10.xml: How soon do you want to launch?
+--- Twelfth ---
+activity_twelfth_question1.xml: What stream did you complete in 12th?
+activity_twelfth_question2.xml: What was your percentage range?
+activity_twelfth_question3.xml: Do you already have a career goal?
+activity_twelfth_question4.xml: Which field interests you most?
+activity_twelfth_question5.xml: What matters most to you?
+activity_twelfth_question6.xml: What are your strongest skills?
+activity_twelfth_question7.xml: Have you learned any extra skills?
+activity_twelfth_question8.xml: Budget for higher education?
+activity_twelfth_question9.xml: Are you willing to relocate?
+activity_twelfth_question10.xml: How many hours per day can you dedicate?
+--- UG ---
+activity_ug_question1.xml: Degree &amp; specialization?
+activity_ug_question2.xml: CGPA / Percentage?
+activity_ug_question3.xml: What is your main goal?
+activity_ug_question4.xml: Preferred domain?
+activity_ug_question5.xml: Do you need immediate income?
+activity_ug_question6.xml: Rate your current skill level
+activity_ug_question7.xml: Do you have internship or project experience?
+activity_ug_question8.xml: Do you have a portfolio or resume ready?
+activity_ug_question9.xml: Can you dedicate 6–12 months for preparation?
+activity_ug_question10.xml: Hours per week for upskilling?

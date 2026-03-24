@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Sky Gradient -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:startColor="#E0F2FE"
+                android:endColor="#F0F9FF"
+                android:angle="270"
+                android:type="linear"/>
+            <corners android:radius="18dp"/>
+        </shape>
+    </item>
+    
+    <!-- Ground/Hill shape at bottom -->
+    <item android:top="120dp">
+        <shape android:shape="rectangle">
+             <gradient
+                android:startColor="#DCFCE7"
+                android:endColor="#F0FDF4"
+                android:angle="90"
+                android:type="linear"/>
+            <corners 
+                android:bottomLeftRadius="18dp"
+                android:bottomRightRadius="18dp"/>
+        </shape>
+    </item>
+</layer-list>

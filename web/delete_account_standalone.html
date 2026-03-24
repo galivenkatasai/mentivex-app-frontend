@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Delete Account | Mentivex</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: #f8fafc; /* Lighter background matching Mentivex */
+        }
+
+        /* FORM PAGE */
+        .container {
+            max-width: 600px;
+            margin: 60px auto;
+            background: white;
+            padding: 40px;
+            border-radius: 12px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        h1 {
+            text-align: center;
+            color: #1e293b;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #64748b;
+            line-height: 1.5;
+            margin-bottom: 25px;
+        }
+
+        form {
+            display: flex;
+            flex-direction: column;
+        }
+
+        label {
+            margin-top: 15px;
+            font-weight: 600;
+            color: #334155;
+            font-size: 14px;
+        }
+
+        input, textarea {
+            padding: 12px;
+            margin-top: 8px;
+            border-radius: 8px;
+            border: 1px solid #cbd5e1;
+            font-family: inherit;
+            font-size: 15px;
+            transition: border-color 0.2s;
+        }
+
+        input:focus, textarea:focus {
+            outline: none;
+            border-color: #0284c7; /* Mentivex blue */
+            box-shadow: 0 0 0 3px rgba(2, 132, 199, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            height: 100px;
+        }
+
+        .delete-btn {
+            margin-top: 30px;
+            padding: 14px;
+            background: #ef4444; /* Clean red color */
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .delete-btn:hover {
+            background: #dc2626;
+        }
+
+        /* SUCCESS PAGE */
+        .success-page {
+            display: none;
+            height: 100vh;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            flex-direction: column;
+            padding: 20px;
+        }
+
+        .success-page h1 {
+            font-size: 28px;
+            color: #0284c7; /* Mentivex blue */
+            margin-bottom: 15px;
+        }
+        
+        .success-page p {
+            color: #475569;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body>
+
+<!-- FORM PAGE -->
+<div class="container" id="formPage">
+    <h1>Delete Your Mentivex Account</h1>
+    <p class="subtitle">We’re sorry to see you go. Please submit this form to request permanent deletion of your Mentivex account and associated roadmap data. 😔</p>
+
+    <form onsubmit="handleDelete(event)">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" required placeholder="Enter your full name">
+
+        <label for="email">Email Address</label>
+        <input type="email" id="email" required placeholder="Enter your registered email">
+
+        <label for="phone">Phone Number</label>
+        <input type="tel" id="phone" required placeholder="Enter your phone number">
+
+        <label for="reason">Reason for leaving (Optional)</label>
+        <textarea id="reason" placeholder="Help us improve by sharing why you are leaving..."></textarea>
+
+        <button type="submit" class="delete-btn">Request Account Deletion</button>
+    </form>
+</div>
+
+<!-- SUCCESS PAGE -->
+<div class="success-page" id="successPage">
+    <h1>Your Mentivex account deletion request has been received.</h1>
+    <p>Our team will process the permanent removal of your data within <strong>3–5 working days.</strong></p>
+</div>
+
+<script>
+function handleDelete(event) {
+    event.preventDefault();
+
+    // simple validation
+    let name = document.getElementById("name").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let phone = document.getElementById("phone").value.trim();
+
+    if(name === "" || email === "" || phone === "") {
+        alert("Please fill all required fields before submitting.");
+        return;
+    }
+
+    // Hide form and show success message
+    document.getElementById("formPage").style.display = "none";
+    document.getElementById("successPage").style.display = "flex";
+}
+</script>
+
+</body>
+</html>

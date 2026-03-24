@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="200dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+
+    <!-- Path connecting the nodes -->
+    <path
+        android:strokeColor="#1A237E"
+        android:strokeWidth="1"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M20,80 Q40,40 60,60 T80,20" />
+
+    <!-- Node 1 (Start) -->
+    <path
+        android:fillColor="#1A237E"
+        android:pathData="M20,80 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0" />
+
+    <!-- Node 2 (Midpoint - Hole) -->
+    <path
+        android:strokeColor="#00BCD4"
+        android:strokeWidth="2"
+        android:pathData="M60,60 m-5,0 a5,5 0 1,0 10,0 a5,5 0 1,0 -10,0" />
+
+    <!-- Node 3 (End - Target) -->
+    <path
+        android:fillColor="#0D47A1"
+        android:pathData="M80,20 m-6,0 a6,6 0 1,0 12,0 a6,6 0 1,0 -12,0" />
+
+
+    
+    <!-- Another decorative square -->
+    <path
+        android:fillColor="#E3F2FD"
+        android:fillAlpha="0.5"
+        android:pathData="M29,25 h7 a4,4 0 0 1 4,4 v7 a4,4 0 0 1 -4,4 h-7 a4,4 0 0 1 -4,-4 v-7 a4,4 0 0 1 4,-4 z"/>
+
+</vector>

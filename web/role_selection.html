@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Role Selection | Mentivex</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --indigo: #1A237E;
+            --indigo-light: rgba(26, 35, 126, 0.08);
+            --cyan: #06B6D4;
+            --bg: #F9FAFB;
+            --text-primary: #101828;
+            --text-secondary: #667085;
+            --white: #FFFFFF;
+            --border: #E5E7EB;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #F9FAFB;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(26, 35, 126, 0.05) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(6, 182, 212, 0.05) 0px, transparent 50%);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ─── TOP BAR ─── */
+        .top-bar {
+            padding: 20px 40px;
+            display: flex;
+            align-items: center;
+        }
+        .btn-back {
+            display: flex; align-items: center; gap: 8px;
+            background: var(--white); border: 1px solid var(--border);
+            border-radius: 12px; padding: 10px 20px;
+            cursor: pointer; font-size: 0.9rem; font-weight: 600;
+            color: var(--text-secondary); transition: all 0.2s;
+            font-family: inherit;
+        }
+        .btn-back:hover {
+            border-color: var(--indigo); color: var(--indigo);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+        .btn-back svg { width: 18px; height: 18px; }
+
+        /* ─── MAIN CONTENT ─── */
+        .main {
+            flex: 1;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            padding: 40px;
+        }
+
+        .heading { text-align: center; margin-bottom: 48px; }
+        .heading h1 {
+            font-size: clamp(1.5rem, 3vw, 2.2rem);
+            font-weight: 800; color: var(--text-primary);
+            margin-bottom: 10px;
+        }
+        .heading p {
+            font-size: 1.05rem; color: var(--text-secondary);
+            max-width: 500px; margin: 0 auto;
+        }
+
+        /* ─── CARDS GRID ─── */
+        .roles-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            max-width: 1000px;
+            width: 100%;
+            margin-bottom: 48px;
+        }
+
+        .role-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 32px 24px;
+            text-align: center;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+        }
+        .role-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 32px rgba(0,0,0,0.08);
+        }
+        .role-card.selected {
+            border-color: var(--indigo);
+            box-shadow: 0 8px 24px rgba(26, 35, 126, 0.15);
+            transform: translateY(-4px);
+        }
+        .role-card.selected::after {
+            content: '✓';
+            position: absolute; top: 12px; right: 14px;
+            width: 26px; height: 26px;
+            background: var(--indigo); color: white;
+            border-radius: 50%; font-size: 0.75rem; font-weight: 800;
+            display: flex; align-items: center; justify-content: center;
+        }
+
+        .role-icon {
+            width: 64px; height: 64px;
+            border-radius: 18px; margin: 0 auto 20px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 2rem;
+        }
+        .ri-blue { background: linear-gradient(135deg, rgba(26,35,126,0.1), rgba(26,35,126,0.04)); }
+        .ri-green { background: linear-gradient(135deg, rgba(16,185,129,0.1), rgba(16,185,129,0.04)); }
+        .ri-orange { background: linear-gradient(135deg, rgba(245,158,11,0.1), rgba(245,158,11,0.04)); }
+        .ri-purple { background: linear-gradient(135deg, rgba(139,92,246,0.1), rgba(139,92,246,0.04)); }
+
+        .role-card h3 {
+            font-size: 1.05rem; font-weight: 700;
+            margin-bottom: 8px; color: var(--text-primary);
+        }
+        .role-card p {
+            font-size: 0.85rem; color: var(--text-secondary);
+            line-height: 1.5;
+        }
+
+        /* ─── CONTINUE BUTTON ─── */
+        .btn-continue {
+            display: inline-flex; align-items: center; gap: 10px;
+            padding: 16px 48px;
+            background: var(--indigo); color: white;
+            border: none; border-radius: 16px;
+            font-size: 1.05rem; font-weight: 700;
+            cursor: pointer; font-family: inherit;
+            transition: all 0.3s;
+            box-shadow: 0 8px 24px rgba(26, 35, 126, 0.2);
+        }
+        .btn-continue:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 32px rgba(26, 35, 126, 0.3);
+            background: linear-gradient(135deg, var(--indigo), #312E81);
+        }
+        .btn-continue:disabled {
+            opacity: 0.4; cursor: not-allowed;
+            box-shadow: none;
+        }
+        .btn-continue svg { width: 20px; height: 20px; }
+
+        /* ─── RESPONSIVE ─── */
+        @media (max-width: 900px) {
+            .roles-grid { grid-template-columns: repeat(2, 1fr); max-width: 520px; }
+        }
+        @media (max-width: 500px) {
+            .roles-grid { grid-template-columns: 1fr; max-width: 340px; }
+            .main { padding: 24px 20px; }
+            .top-bar { padding: 16px 20px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TOP BAR with back button -->
+    <div class="top-bar">
+        <button id="btnBack" class="btn-back">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 18 9 12 15 6"/>
+            </svg>
+            Back
+        </button>
+    </div>
+
+    <!-- MAIN -->
+    <div class="main">
+        <div class="heading">
+            <h1>What describes you best?</h1>
+            <p>We'll customize your roadmap based on your current stage.</p>
+        </div>
+
+        <div class="roles-grid">
+            <!-- 12th Graduate -->
+            <div class="role-card" data-role="twelfth">
+                <div class="role-icon ri-blue">🎓</div>
+                <h3>12th Graduate</h3>
+                <p>Just completed 12th standard and exploring career paths</p>
+            </div>
+
+            <!-- UG Graduate -->
+            <div class="role-card" data-role="ug">
+                <div class="role-icon ri-green">👨‍💻</div>
+                <h3>UG Graduate</h3>
+                <p>Completed undergraduate degree, ready for the next step</p>
+            </div>
+
+            <!-- Start a Business -->
+            <div class="role-card" data-role="startup">
+                <div class="role-icon ri-orange">🚀</div>
+                <h3>Start a Business</h3>
+                <p>Want to launch a startup and build something new</p>
+            </div>
+
+            <!-- Mentor -->
+            <div class="role-card" data-role="mentor">
+                <div class="role-icon ri-purple">👨‍🏫</div>
+                <h3>Mentor</h3>
+                <p>Guide students and founders with your expertise</p>
+            </div>
+        </div>
+
+        <button id="btnContinue" class="btn-continue" disabled>
+            Continue
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="5" y1="12" x2="19" y2="12"/>
+                <polyline points="12 5 19 12 12 19"/>
+            </svg>
+        </button>
+        <div style="margin-top: 40px; text-align: center; padding-bottom: 10px;">
+            <p style="font-size: 13px; color: var(--text-secondary); margin: 0;">Powered by <strong style="color: var(--indigo);">SIMATS Engineering</strong></p>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE_URL = window.location.hostname ? `http://${window.location.hostname}:5000` : 'http://localhost:5000';
+
+        const cards = document.querySelectorAll('.role-card');
+        const btnContinue = document.getElementById('btnContinue');
+        const btnBack = document.getElementById('btnBack');
+        let selectedRole = null;
+
+        localStorage.removeItem('mentivex_quiz_results');
+
+        cards.forEach(card => {
+            card.addEventListener('click', () => {
+                cards.forEach(c => c.classList.remove('selected'));
+                card.classList.add('selected');
+                selectedRole = card.getAttribute('data-role');
+                btnContinue.disabled = false;
+            });
+        });
+
+        btnContinue.addEventListener('click', async () => {
+            if (!selectedRole) return;
+            localStorage.setItem('mentivex_role', selectedRole);
+
+            const email = localStorage.getItem('mentivex_email');
+            btnContinue.disabled = true;
+            btnContinue.innerHTML = 'Updating...';
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/update-role`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email, role: selectedRole })
+                });
+
+                if (response.ok) {
+                    window.location.href = `role_overview.html?role=${selectedRole}`;
+                } else {
+                    window.location.href = `role_overview.html?role=${selectedRole}`;
+                }
+            } catch (error) {
+                window.location.href = `role_overview.html?role=${selectedRole}`;
+            }
+        });
+
+        btnBack.addEventListener('click', () => {
+            window.history.back();
+        });
+    </script>
+
+    
+</body>
+</html>

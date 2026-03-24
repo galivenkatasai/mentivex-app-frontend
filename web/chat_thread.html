@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chat | Mentivex</title>
+    <!-- Tailwind CSS v3 CDN -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Google Fonts: Inter & Roboto -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Material Symbols for Sidebar Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8FAFC;
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, #1e3a8a 0%, #312e81 100%);
+        }
+        #sidebar {
+            transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        #main-content {
+            transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .sidebar-collapsed {
+            width: 80px !important;
+        }
+        .sidebar-collapsed .nav-text, 
+        .sidebar-collapsed .logo-text,
+        .sidebar-collapsed .sidebar-footer-text {
+            display: none;
+        }
+        @media (max-width: 1024px) {
+            #sidebar {
+                transform: translateX(-100%);
+            }
+            #sidebar.mobile-open {
+                transform: translateX(0);
+                width: 280px !important;
+            }
+            #main-content {
+                margin-left: 0 !important;
+            }
+        }
+
+        /* Chat Specific Styles */
+        .msg-bubble-sent {
+            background-color: #1E3A8A;
+            color: white;
+            border-radius: 18px 18px 4px 18px;
+        }
+        .msg-bubble-received {
+            background-color: white;
+            color: #1E293B;
+            border-radius: 18px 18px 18px 4px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+        }
+        #recyclerChat::-webkit-scrollbar {
+            width: 4px;
+        }
+        #recyclerChat::-webkit-scrollbar-thumb {
+            background-color: #E2E8F0;
+            border-radius: 2px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex h-screen overflow-hidden">
+    <!-- BEGIN: Sidebar -->
+    <aside class="fixed inset-y-0 left-0 z-50 w-64 hero-gradient text-white flex flex-col transition-all duration-300" id="sidebar">
+        <div class="h-16 flex items-center px-6 border-b border-white/10 shrink-0">
+            <img src="assets/logo.png" alt="Mentivex Logo" class="w-8 h-8 object-contain shrink-0 filter brightness-0 invert">
+            <span class="ml-3 text-xl font-bold logo-text truncate">Mentivex</span>
+        </div>
+        <nav class="flex-1 px-4 py-6 space-y-2 overflow-y-auto" id="sidebarNav">
+            <!-- Dynamically populated based on role -->
+        </nav>
+        <div class="p-4 border-t border-white/10">
+            <button class="w-full flex items-center px-3 py-3 hover:bg-white/5 rounded-xl text-blue-100 hover:text-white transition-colors" id="sidebarToggle">
+                <span class="material-symbols-outlined text-white/70">menu_open</span>
+                <span class="ml-3 font-medium sidebar-footer-text">Collapse</span>
+            </button>
+        </div>
+    </aside>
+    <!-- END: Sidebar -->
+
+    <div class="flex-1 flex flex-col ml-64 transition-all duration-300 relative h-full bg-gray-50" id="main-content">
+        <!-- Chat Header -->
+        <header class="h-16 shrink-0 flex items-center justify-between px-6 bg-white border-b border-gray-100 sticky top-0 z-40">
+            <div class="flex items-center gap-4">
+                <button class="p-2 -ml-2 text-gray-400 hover:text-gray-600 lg:hidden" id="mobileMenuToggle">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+                </button>
+                <button class="p-1 rounded-full hover:bg-gray-100 text-gray-500" onclick="window.history.back()">
+                    <span class="material-symbols-outlined">arrow_back</span>
+                </button>
+                <div class="flex items-center gap-3">
+                    <img id="ivPartnerProfile" class="w-10 h-10 rounded-full object-cover border border-gray-100" src="assets/avatar_placeholder.png" alt="" onerror="this.src='assets/avatar_placeholder.png'">
+                    <div class="min-w-0">
+                        <p id="txtMentorName" class="text-gray-900 font-bold leading-tight truncate">Loading...</p>
+                        <div class="flex items-center gap-1">
+                            <div class="w-2 h-2 rounded-full bg-emerald-500"></div>
+                            <span class="text-[10px] text-gray-400 font-medium uppercase tracking-wider">Online</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="flex items-center gap-2">
+                <button id="btnVideoCall" class="hidden p-2 rounded-xl text-blue-600 hover:bg-blue-50 transition-colors">
+                    <span class="material-symbols-outlined">videocam</span>
+                </button>
+                <div class="relative">
+                    <button id="btnOptions" class="p-2 rounded-xl text-gray-400 hover:bg-gray-50">
+                        <span class="material-symbols-outlined">more_vert</span>
+                    </button>
+                    <!-- Dropdown Menu -->
+                    <div id="optionsMenu" class="hidden absolute right-0 mt-2 w-48 bg-white border border-gray-100 rounded-xl shadow-lg z-50 overflow-hidden">
+                        <button id="btnViewProfile" class="w-full text-left px-4 py-3 text-sm text-gray-700 hover:bg-gray-50 flex items-center gap-2">
+                            <span class="material-symbols-outlined text-gray-400" style="font-size: 18px;">badge</span>
+                            View Profile
+                        </button>
+                        <hr class="border-gray-100">
+                        <button id="btnEndChat" class="w-full text-left px-4 py-3 text-sm text-red-600 hover:bg-red-50 flex items-center gap-2">
+                            <span class="material-symbols-outlined text-red-500" style="font-size: 18px;">no_accounts</span>
+                            End Chat
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Message List Area -->
+        <div class="flex-1 overflow-y-auto p-6" id="recyclerChat">
+            <!-- 2. Request Status Section -->
+            <div id="cardStatus" class="hidden max-w-md mx-auto bg-white rounded-2xl p-6 text-center border border-gray-100 shadow-sm mb-8">
+                <p id="txtStatusTitle" class="text-gray-900 font-bold text-lg">Mentorship Request Sent</p>
+                <p id="txtStatusSubtitle" class="text-gray-500 text-sm mt-1">Waiting for mentor approval to start chatting.</p>
+                <div id="badgeStatus" class="inline-block mt-4 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-50 text-amber-600 border border-amber-100 italic">
+                    Pending Approval
+                </div>
+            </div>
+
+            <!-- Messages Container -->
+            <div id="messagesList" class="space-y-4">
+                <!-- Dynamically populated -->
+            </div>
+        </div>
+
+        <!-- Input Area Area -->
+        <footer class="p-4 bg-white border-t border-gray-100 shrink-0">
+            <div class="max-w-4xl mx-auto flex items-center gap-3">
+                <button class="p-3 text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded-xl transition-all" id="btnAttach">
+                    <span class="material-symbols-outlined">attach_file</span>
+                </button>
+                <div class="flex-1 relative">
+                    <input type="text" id="etMessage" 
+                           class="w-full h-12 px-5 bg-gray-50 border-none rounded-2xl text-gray-900 placeholder-gray-400 focus:ring-2 focus:ring-blue-100 transition-all disabled:opacity-50 disabled:cursor-not-allowed" 
+                           placeholder="Type your message..." disabled>
+                </div>
+                <button id="btnSend" class="w-12 h-12 flex items-center justify-center rounded-2xl bg-gray-100 text-gray-400 transition-all disabled:opacity-50" disabled>
+                    <span class="material-symbols-outlined">send</span>
+                </button>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Hidden File Input -->
+    <input type="file" id="fileInput" class="hidden" accept="image/*,application/pdf">
+
+    <!-- Incoming Call Poller -->
+    <script src="incoming_call.js"></script>
+
+    <!-- Profile Modal Overlay -->
+    <div id="profileModal" class="hidden fixed inset-0 z-[100] flex items-center justify-center bg-gray-900/50 backdrop-blur-sm transition-opacity">
+        <div class="bg-white max-w-sm w-full mx-4 rounded-3xl p-6 shadow-2xl transform scale-95 transition-transform text-center relative">
+            <button id="btnCloseProfile" class="absolute top-4 right-4 text-gray-400 hover:text-gray-900 bg-gray-50 hover:bg-gray-100 rounded-full p-1 transition-colors">
+                <span class="material-symbols-outlined">close</span>
+            </button>
+            <div class="avatar-dashed-border inline-block mb-4 mt-2">
+                <img id="modalProfileImg" src="assets/avatar_placeholder.png" alt="" class="w-24 h-24 rounded-full object-cover" onerror="this.src='assets/avatar_placeholder.png'">
+            </div>
+            <h2 id="modalName" class="text-xl font-bold text-gray-900">Loading...</h2>
+            <p id="modalSub1" class="text-sm text-blue-600 font-bold mt-1">Role</p>
+            <p id="modalSub2" class="text-xs text-gray-500 mt-2">Experience Context</p>
+            <p id="modalSub3" class="text-xs text-gray-500 mt-1 italic">Expertise Area</p>
+        </div>
+    </div>
+
+    <!-- Jitsi Meet API -->
+    <script src="https://meet.jit.si/external_api.js"></script>
+    <script>
+        // Sidebar Logic
+        const sidebar = document.getElementById('sidebar');
+        const mainContent = document.getElementById('main-content');
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+        const toggleIcon = sidebarToggle.querySelector('.material-symbols-outlined');
+        const toggleText = sidebarToggle.querySelector('.sidebar-footer-text');
+
+        sidebarToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('sidebar-collapsed');
+            if (sidebar.classList.contains('sidebar-collapsed')) {
+                mainContent.classList.remove('ml-64');
+                mainContent.classList.add('ml-20');
+                toggleIcon.innerText = 'menu';
+                toggleText.innerText = 'Expand';
+            } else {
+                mainContent.classList.remove('ml-20');
+                mainContent.classList.add('ml-64');
+                toggleIcon.innerText = 'menu_open';
+                toggleText.innerText = 'Collapse';
+            }
+        });
+
+        if (mobileMenuToggle) {
+            mobileMenuToggle.addEventListener('click', () => {
+                sidebar.classList.toggle('mobile-open');
+            });
+        }
+
+        // Dynamic Sidebar Population
+        function initDynamicSidebar() {
+            const nav = document.getElementById('sidebarNav');
+            const isMentor = role === 'mentor';
+            const currentPath = window.location.pathname.split('/').pop();
+
+            if (isMentor) {
+                nav.innerHTML = `
+                    <a class="flex items-center px-3 py-3 hover:bg-white/5 rounded-xl text-blue-100 hover:text-white group transition-colors" href="mentor_home.html" title="Dashboard">
+                        <span class="material-symbols-outlined text-white/70 group-hover:text-white">home</span>
+                        <span class="ml-3 font-medium nav-text">Dashboard</span>
+                    </a>
+                    <a class="flex items-center px-3 py-3 hover:bg-white/5 rounded-xl text-blue-100 hover:text-white group transition-colors" href="requests.html" title="Requests">
+                        <span class="material-symbols-outlined text-white/70 group-hover:text-white">inbox</span>
+                        <span class="ml-3 font-medium nav-text">Requests</span>
+                    </a>
+                    <a class="flex items-center px-3 py-3 bg-white/10 rounded-xl text-white group transition-colors" href="mentor_chat.html" title="Messages">
+                        <span class="material-symbols-outlined text-white/70 group-hover:text-white">chat_bubble</span>
+                        <span class="ml-3 font-medium nav-text">Messages</span>
+                    </a>
+                    <a class="flex items-center px-3 py-3 hover:bg-white/5 rounded-xl text-blue-100 hover:text-white group transition-colors" href="mentor_profile.html" title="Profile">
+                        <span class="material-symbols-outlined text-white/70 group-hover:text-white">person</span>
+                        <span class="ml-3 font-medium nav-text">Profile</span>
+                    </a>
+                `;
+            } else {
+                nav.innerHTML = `
+                    <a class="flex items-center px-3 py-3 hover:bg-white/5 rounded-xl text-blue-100 hover:text-white group transition-colors" href="home.html" title="Home">
+                        <span class="material-symbols-outlined text-white/70 group-hover:text-white">home</span>
+                        <span class="ml-3 font-medium nav-text">Home</span>
+                    </a>
+                    <a class="flex items-center px-3 py-3 hover:bg-white/5 rounded-xl text-blue-100 hover:text-white group transition-colors" href="roadmap.html" title="Roadmap">
+                        <span class="material-symbols-outlined text-white/70 group-hover:text-white">route</span>
+                        <span class="ml-3 font-medium nav-text">Roadmap</span>
+                    </a>
+                    <a class="flex items-center px-3 py-3 hover:bg-white/5 rounded-xl text-blue-100 hover:text-white group transition-colors" href="mentors.html" title="Mentors">
+                        <span class="material-symbols-outlined text-white/70 group-hover:text-white">groups</span>
+                        <span class="ml-3 font-medium nav-text">Mentors</span>
+                    </a>
+                    <a class="flex items-center px-3 py-3 bg-white/10 rounded-xl text-white group transition-colors" href="chat.html" title="Chat">
+                        <span class="material-symbols-outlined text-white/70 group-hover:text-white">chat_bubble</span>
+                        <span class="ml-3 font-medium nav-text">Chat</span>
+                    </a>
+                    <a class="flex items-center px-3 py-3 hover:bg-white/5 rounded-xl text-blue-100 hover:text-white group transition-colors" href="profile.html" title="Profile">
+                        <span class="material-symbols-outlined text-white/70 group-hover:text-white">person</span>
+                        <span class="ml-3 font-medium nav-text">Profile</span>
+                    </a>
+                `;
+            }
+        }
+        const API_BASE_URL = window.location.hostname ? `http://${window.location.hostname}:5000` : 'http://localhost:5000';
+        const userEmail = localStorage.getItem('mentivex_email');
+        if (!userEmail) window.location.href = 'signin.html';
+
+        const urlParams = new URLSearchParams(window.location.search);
+        let mentorId = urlParams.get('mentorId');
+        let requestId = urlParams.get('requestId');
+        let mentorName = urlParams.get('name') || "Mentor";
+        let initialStatus = urlParams.get('status');
+        const role = urlParams.get('role') || localStorage.getItem('mentivex_role') || 'student';
+
+        // Initialize UI
+        initDynamicSidebar();
+        document.getElementById('txtMentorName').textContent = mentorName;
+
+        const cardStatus = document.getElementById('cardStatus');
+        const badgeStatus = document.getElementById('badgeStatus');
+        const txtStatusTitle = document.getElementById('txtStatusTitle');
+        const txtStatusSubtitle = document.getElementById('txtStatusSubtitle');
+        const btnVideoCall = document.getElementById('btnVideoCall');
+        const etMessage = document.getElementById('etMessage');
+        const btnSend = document.getElementById('btnSend');
+        const btnAttach = document.getElementById('btnAttach');
+        const fileInput = document.getElementById('fileInput');
+        
+        let currentState = initialStatus || null;
+        if (currentState) updateStateUI(currentState);
+        
+        let messageIds = new Set();
+        let statusInterval = null;
+        let messagesInterval = null;
+        let currentRequestData = null;
+
+        // Fetch user and mentor data context
+        async function fetchRequestStatus() {
+            const isMentor = role === 'mentor';
+            const endpoint = isMentor 
+                ? `${API_BASE_URL}/get-requests?email=${encodeURIComponent(userEmail)}&role=mentor`
+                : `${API_BASE_URL}/get-student-request?student_email=${encodeURIComponent(userEmail)}&mentor_email=${encodeURIComponent(mentorId)}`;
+
+            try {
+                const res = await fetch(endpoint);
+                const data = await res.json();
+                
+                if (data.status === 'success') {
+                    let req = null;
+                    if (isMentor) {
+                        req = data.requests.find(r => r.id == requestId || r.student_email === mentorId);
+                    } else {
+                        req = data.request;
+                    }
+
+                    if (req) {
+                        currentRequestData = req;
+                        requestId = req.id;
+                        const newStatus = req.status;
+                        
+                        // Update Partner Name / Photo
+                        const partnerName = isMentor ? (req.student_name || req.student_email.split('@')[0]) : (req.mentor_name || mentorName);
+                        const partnerPhoto = isMentor ? req.student_photo : req.mentor_photo;
+
+                        document.getElementById('txtMentorName').textContent = partnerName;
+                        const imgEl = document.getElementById('ivPartnerProfile');
+                        if (partnerPhoto) {
+                            imgEl.src = partnerPhoto.startsWith('data:') ? partnerPhoto : `data:image/jpeg;base64,${partnerPhoto}`;
+                        } else {
+                            imgEl.src = 'assets/avatar_placeholder.png';
+                        }
+
+                        if (currentState !== newStatus) {
+                            currentState = newStatus;
+                            updateStateUI(currentState);
+                        }
+                    }
+                }
+            } catch (e) {
+                console.error("Error fetching status:", e);
+            }
+        }
+
+        function updateStateUI(status) {
+            const isApproved = status === "ACCEPTED";
+            const isRejected = status === "DECLINED" || status === "REJECTED";
+
+            if (isApproved) {
+                cardStatus.classList.add('hidden');
+                etMessage.disabled = false;
+                btnSend.disabled = false;
+                btnVideoCall.classList.remove('hidden');
+                
+                if (!messagesInterval) {
+                    fetchMessages();
+                    messagesInterval = setInterval(fetchMessages, 2000);
+                }
+            } else if (isRejected) {
+                cardStatus.classList.remove('hidden');
+                badgeStatus.textContent = "Declined";
+                badgeStatus.className = "inline-block mt-4 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-red-50 text-red-600 border border-red-100 italic";
+                txtStatusTitle.textContent = "Request Declined";
+                txtStatusSubtitle.textContent = "This mentor is not available right now.";
+                etMessage.disabled = true;
+                btnSend.disabled = true;
+                btnVideoCall.classList.add('hidden');
+                clearInterval(messagesInterval);
+                messagesInterval = null;
+            } else {
+                cardStatus.classList.remove('hidden');
+                badgeStatus.textContent = "Pending Approval";
+                badgeStatus.className = "inline-block mt-4 px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider bg-amber-50 text-amber-600 border border-amber-100 italic";
+                txtStatusTitle.textContent = "Mentorship Request Sent";
+                txtStatusSubtitle.textContent = "Waiting for mentor approval to start chatting.";
+                etMessage.disabled = true;
+                btnSend.disabled = true;
+                btnVideoCall.classList.add('hidden');
+            }
+        }
+
+        async function fetchMessages() {
+            if (!requestId) return;
+            try {
+                const res = await fetch(`${API_BASE_URL}/get-messages?request_id=${requestId}&user_email=${encodeURIComponent(userEmail)}`);
+                const data = await res.json();
+                
+                if (data.status === 'success' && data.messages) {
+                    const listContainer = document.getElementById('messagesList');
+                    
+                    // Always re-render everything to easily flush temp optimistic messages
+                    listContainer.innerHTML = ''; 
+                    messageIds.clear();
+
+                    data.messages.forEach(msg => {
+                        messageIds.add(msg.id);
+                        const isSent = msg.sender_email === userEmail;
+                        addMessageUI(msg, isSent);
+                    });
+                    
+                    if (data.messages.length > 0) {
+                        const container = document.getElementById('recyclerChat');
+                        container.scrollTop = container.scrollHeight;
+                    }
+                }
+            } catch (err) {
+                console.error("Error fetching messages:", err);
+            }
+        }
+
+        // Setup Options Menu
+        const btnOptions = document.getElementById('btnOptions');
+        const optionsMenu = document.getElementById('optionsMenu');
+        
+        btnOptions.onclick = () => {
+            optionsMenu.classList.toggle('hidden');
+        };
+
+        document.addEventListener('click', (e) => {
+            if (!btnOptions.contains(e.target) && !optionsMenu.contains(e.target)) {
+                optionsMenu.classList.add('hidden');
+            }
+        });
+
+        // Profile Modal Logic
+        const profileModal = document.getElementById('profileModal');
+        const btnCloseProfile = document.getElementById('btnCloseProfile');
+        const modalContainer = profileModal.querySelector('div');
+
+        document.getElementById('btnViewProfile').onclick = () => {
+            optionsMenu.classList.add('hidden');
+            const req = currentRequestData;
+            if (!req) return;
+
+            const isMentorSession = role === 'mentor';
+            
+            if (isMentorSession) {
+                document.getElementById('modalName').innerText = req.student_name || "Student";
+                document.getElementById('modalSub1').innerText = "Current Status: " + (req.student_role || "Student");
+                
+                const rawGoal = req.student_goal || "Learning";
+                const cleanGoal = rawGoal.replace(/^(Goal:\s*|Primary Goal:\s*)/i, "").trim();
+                document.getElementById('modalSub2').innerText = "Primary Goal: " + cleanGoal;
+                
+                document.getElementById('modalSub3').style.display = 'none';
+                
+                const imgEl = document.getElementById('modalProfileImg');
+                imgEl.src = req.student_photo ? (req.student_photo.startsWith('data:') ? req.student_photo : `data:image/jpeg;base64,${req.student_photo}`) : "assets/avatar_placeholder.png";
+            } else {
+                document.getElementById('modalName').innerText = req.mentor_name || "Mentor";
+                document.getElementById('modalSub1').innerText = req.mentor_job_role || "Mentor";
+                const cleanedExp = (req.mentor_experience || "").replace(/^Experience:\s*/i, "").trim() || "Not specified";
+                document.getElementById('modalSub2').innerText = "Experience: " + cleanedExp;
+                
+                document.getElementById('modalSub3').style.display = 'block';
+                document.getElementById('modalSub3').innerText = "Expertise: " + (req.mentor_expertise || "Not specified");
+                
+                const imgEl = document.getElementById('modalProfileImg');
+                imgEl.src = req.mentor_photo ? `data:image/jpeg;base64,${req.mentor_photo}` : "assets/avatar_placeholder.png";
+            }
+            
+            profileModal.classList.remove('hidden');
+            setTimeout(() => {
+                modalContainer.classList.remove('scale-95');
+                modalContainer.classList.add('scale-100');
+            }, 10);
+        };
+
+        btnCloseProfile.onclick = hideProfile;
+        profileModal.onclick = (e) => {
+            if (e.target === profileModal) hideProfile();
+        };
+
+        function hideProfile() {
+            modalContainer.classList.remove('scale-100');
+            modalContainer.classList.add('scale-95');
+            setTimeout(() => {
+                profileModal.classList.add('hidden');
+            }, 100);
+        }
+
+        // End Chat Logic
+        document.getElementById('btnEndChat').onclick = async () => {
+            optionsMenu.classList.add('hidden');
+            if (!requestId) return;
+            
+            if (confirm("End Chat?\\nThis will remove your connection and delete all messages. This action cannot be undone.")) {
+                try {
+                    const res = await fetch(`${API_BASE_URL}/end-chat`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ request_id: requestId })
+                    });
+                    const data = await res.json();
+                    
+                    if (data.status === 'success') {
+                        alert("Chat ended successfully.");
+                        window.location.href = "home.html";
+                    } else {
+                        alert("Failed to end chat.");
+                    }
+                } catch (err) {
+                    alert("Network Error");
+                }
+            }
+        };
+
+        // Setup Send button states
+        etMessage.addEventListener('input', () => {
+            if (etMessage.value.trim().length > 0) {
+                btnSend.classList.remove('bg-gray-100', 'text-gray-400');
+                btnSend.classList.add('bg-blue-600', 'text-white', 'shadow-lg', 'shadow-blue-200');
+            } else {
+                btnSend.classList.add('bg-gray-100', 'text-gray-400');
+                btnSend.classList.remove('bg-blue-600', 'text-white', 'shadow-lg', 'shadow-blue-200');
+            }
+        });
+
+        // Handle Send Key Enter
+        etMessage.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                btnSend.click();
+            }
+        });
+
+        btnSend.onclick = async () => {
+            const text = etMessage.value.trim();
+            if(!text || !requestId) return;
+            
+            // Optimistic UI update
+            const tempMsg = {
+                id: 'temp_' + Date.now(),
+                message: text,
+                msg_type: 'text',
+                created_at: new Date().toISOString()
+            };
+            messageIds.add(tempMsg.id);
+            addMessageUI(tempMsg, true);
+            
+            etMessage.value = '';
+            btnSend.classList.add('bg-gray-100', 'text-gray-400');
+            btnSend.classList.remove('bg-blue-600', 'text-white', 'shadow-lg', 'shadow-blue-200');
+            
+            const container = document.getElementById('recyclerChat');
+            container.scrollTop = container.scrollHeight;
+
+            try {
+                await fetch(`${API_BASE_URL}/send-message`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        request_id: requestId,
+                        sender_email: userEmail,
+                        receiver_email: mentorId,
+                        message: text,
+                        msg_type: 'text'
+                    })
+                });
+                // Real msg will be pulled on next poll
+            } catch (err) {
+                console.error("Send failed:", err);
+            }
+        };
+
+        btnAttach.onclick = () => !etMessage.disabled && fileInput.click();
+
+        fileInput.onchange = async (e) => {
+            const file = e.target.files[0];
+            if (!file || !requestId) return;
+            
+            // Upload File via FormData
+            const formData = new FormData();
+            formData.append('file', file);
+
+            // Show optimistic loading
+            const tempId = 'temp_' + Date.now();
+            messageIds.add(tempId);
+            const list = document.getElementById('messagesList');
+            const placeholder = document.createElement('div');
+            placeholder.id = tempId;
+            placeholder.className = `flex justify-end`;
+            placeholder.innerHTML = `
+                <div class="max-w-[80%]">
+                    <div class="px-4 py-3 text-sm msg-bubble-sent ml-auto flex items-center gap-2 opacity-70">
+                        <span class="material-symbols-outlined animate-spin text-sm">progress_activity</span>
+                        Uploading ${file.name}...
+                    </div>
+                </div>
+            `;
+            list.appendChild(placeholder);
+            const container = document.getElementById('recyclerChat');
+            container.scrollTop = container.scrollHeight;
+
+            try {
+                const res = await fetch(`${API_BASE_URL}/upload-file`, {
+                    method: 'POST',
+                    body: formData
+                });
+                const data = await res.json();
+                
+                if (data.status === 'success') {
+                    // Send message reference
+                    await fetch(`${API_BASE_URL}/send-message`, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            request_id: requestId,
+                            sender_email: userEmail,
+                            receiver_email: mentorId,
+                            message: `[FILE]${file.name}`,
+                            msg_type: 'file',
+                            file_name: file.name,
+                            file_path: data.filename
+                        })
+                    });
+                } else {
+                    alert("File upload failed!");
+                }
+            } catch (err) {
+                console.error("Upload error:", err);
+                alert("Network error during file upload.");
+            } finally {
+                // Remove placeholder, real message will come in next poll
+                document.getElementById(tempId)?.remove();
+                messageIds.delete(tempId);
+                fetchMessages();
+            }
+            
+            fileInput.value = ''; // clear input
+        };
+
+        function addMessageUI(msg, isSent) {
+            const list = document.getElementById('messagesList');
+            
+            let timeStr = "";
+            try {
+                let dateStr = msg.created_at;
+                if (!dateStr) {
+                    timeStr = "Now";
+                } else {
+                    // Replace space with T to make it ISO-like if needed
+                    if (!dateStr.includes('T') && dateStr.includes(' ')) {
+                        dateStr = dateStr.replace(' ', 'T');
+                    }
+                    // If no timezone info, treat as UTC
+                    if (!dateStr.includes('Z') && !dateStr.includes('+')) {
+                        dateStr += 'Z'; 
+                    }
+                    const date = new Date(dateStr);
+                    if (isNaN(date.getTime())) {
+                        timeStr = "Now";
+                    } else {
+                        timeStr = date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+                    }
+                }
+            } catch (e) {
+                timeStr = "Now";
+            }
+
+            const bubbleClass = isSent ? 'msg-bubble-sent ml-auto' : 'msg-bubble-received mr-auto';
+            const flexClass = isSent ? 'justify-end' : 'justify-start';
+
+            let contentHtml = "";
+            if (msg.msg_type === 'file' && msg.file_path) {
+                const fileUrl = `${API_BASE_URL}/download-file/${msg.file_path}`;
+                const ext = msg.file_name ? msg.file_name.split('.').pop().toLowerCase() : '';
+                if (['png', 'jpg', 'jpeg', 'gif', 'webp'].includes(ext)) {
+                    contentHtml = `<a href="${fileUrl}" target="_blank"><img src="${fileUrl}" class="max-w-[200px] rounded-lg border flex-shrink-0 bg-white" alt="Attachment" /></a>`;
+                } else {
+                    contentHtml = `
+                    <a href="${fileUrl}" target="_blank" class="flex items-center gap-2 hover:underline">
+                        <span class="material-symbols-outlined text-xl">description</span> 
+                        <span class="truncate max-w-[150px] inline-block font-medium">${msg.file_name || 'Document'}</span>
+                    </a>`;
+                }
+            } else {
+                contentHtml = (msg.message || "").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+            }
+
+            const div = document.createElement('div');
+            div.className = `flex ${flexClass}`;
+            div.id = `msg-${msg.id}`; 
+            div.innerHTML = `
+                <div class="max-w-[80%] min-w-[60px]">
+                    <div class="px-3.5 py-2.5 text-[15px] ${bubbleClass} break-words ${isSent ? 'cursor-pointer' : ''}" id="bubble-${msg.id}">
+                        ${contentHtml}
+                    </div>
+                    <p class="text-[10px] text-gray-400 mt-0.5 ${isSent ? 'text-right' : 'text-left'} pl-1 pr-1">${timeStr}</p>
+                </div>
+            `;
+            
+            if (isSent && msg.id && !msg.id.toString().startsWith('temp_')) {
+                let pressTimer;
+                const bubble = div.querySelector(`#bubble-${msg.id}`);
+                const startPress = () => {
+                    pressTimer = window.setTimeout(async () => {
+                        if(confirm("Delete this message? This action cannot be undone.")) {
+                            try {
+                                const res = await fetch(`${API_BASE_URL}/delete-message`, {
+                                    method: 'POST',
+                                    headers: { 'Content-Type': 'application/json' },
+                                    body: JSON.stringify({ message_id: msg.id, user_email: userEmail })
+                                });
+                                const data = await res.json();
+                                if(data.status === 'success') {
+                                    div.remove();
+                                    messageIds.delete(msg.id);
+                                } else {
+                                    alert("Failed to delete message.");
+                                }
+                            } catch (err) {
+                                alert("Network Error");
+                            }
+                        }
+                    }, 2000);
+                };
+                const cancelPress = () => {
+                    if (pressTimer) clearTimeout(pressTimer);
+                };
+                
+                bubble.addEventListener('mousedown', startPress);
+                bubble.addEventListener('touchstart', startPress, {passive: true});
+                bubble.addEventListener('mouseup', cancelPress);
+                bubble.addEventListener('mouseleave', cancelPress);
+                bubble.addEventListener('touchend', cancelPress);
+                bubble.addEventListener('touchmove', cancelPress, {passive: true});
+            }
+
+            list.appendChild(div);
+        }
+
+        btnVideoCall.onclick = async () => {
+            if (!mentorId) return;
+            try {
+                const response = await fetch(`${API_BASE_URL}/start-call`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        caller_email: userEmail,
+                        receiver_email: mentorId
+                    })
+                });
+                const data = await response.json();
+                if (data.status === 'success' && data.room_name) {
+                    // Navigate to our local video_call HTML
+                    window.location.href = `video_call.html?roomName=${encodeURIComponent(data.room_name)}`;
+                } else {
+                    alert("Failed to initiate video call.");
+                }
+            } catch (err) {
+                console.error("Video Call Error:", err);
+            }
+        };
+
+        // Initialize status poll and initial fetch
+        fetchRequestStatus();
+        statusInterval = setInterval(fetchRequestStatus, 2000);
+        
+        // Immediate fetch if we already have the ID and know it's accepted
+        if (requestId && currentState === 'ACCEPTED') {
+            fetchMessages();
+            if (!messagesInterval) {
+                messagesInterval = setInterval(fetchMessages, 2000);
+            }
+        }
+
+    </script>
+</body>
+</html>
+>

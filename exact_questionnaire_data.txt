@@ -1,0 +1,192 @@
+
+=== ROLE: STARTUP ===
+Q1: Unknown Question
+  - Yes
+  - No
+  - [Input Hint: Describe your idea briefly...]
+
+Q2: Unknown Question
+  - Online
+  - Offline
+  - Hybrid
+
+Q3: Unknown Question
+  - Technology
+  - Education
+  - Food
+  - Retail
+  - Services
+  - Healthcare
+  - Finance
+  - Other
+  - [Input Hint: Specify industry]
+
+Q4: Unknown Question
+  - Below ₹1 Lakh
+  - ₹1–5 Lakhs
+  - ₹5–20 Lakhs
+  - ₹20 Lakhs and above
+
+Q5: Unknown Question
+  - Self-funded
+  - Investors
+  - Loan
+  - Crowdfunding
+  - Not decided
+
+Q6: Unknown Question
+  - Yes
+  - No
+
+Q7: Unknown Question
+  - Low
+  - Medium
+  - High
+
+Q8: Unknown Question
+  - Yes
+  - No
+
+Q9: Unknown Question
+  - Revenue generation
+  - Launch product/service
+  - Build team
+  - Market validation
+  - Break-even
+  - Other
+  - [Input Hint: Specify goal]
+
+Q10: Unknown Question
+  - 1–3 months
+  - 3–6 months
+  - 6+ months
+
+
+=== ROLE: TWELFTH ===
+Q1: Unknown Question
+  - MPC
+  - BiPC
+  - Commerce
+  - Arts
+  - Other
+
+Q2: Unknown Question
+  - Below 60%
+  - 60–75%
+  - 75–90%
+  - 90% and above
+
+Q3: Unknown Question
+  - Yes – I have a specific goal
+  - No – I need suggestions
+  - [Input Hint: Enter your career goal]
+
+Q4: Unknown Question
+  - Technology
+  - Medicine
+  - Government Jobs
+  - Business
+  - Creative Fields
+  - Finance
+  - Law
+  - Undecided
+  - Other
+  - [Input Hint: Enter your field of interest]
+
+Q5: Unknown Question
+  - High salary
+  - Job security
+  - Passion-based career
+  - Work-life balance
+
+Q6: Unknown Question
+  - Problem solving
+  - Communication
+  - Creativity
+  - Leadership
+  - Analytical thinking
+  - Technical skills
+  - Teamwork
+  - Other
+  - [Input Hint: Specify your strongest skill]
+
+Q7: Unknown Question
+  - Yes
+  - No
+  - [Input Hint: List your extra skills]
+
+Q8: Unknown Question
+  - Low
+  - Medium
+  - High
+
+Q9: Unknown Question
+  - Yes
+  - No
+  - Maybe
+
+Q10: Unknown Question
+  - Less than 2 hours
+  - 2–4 hours
+  - More than 4 hours
+
+
+=== ROLE: UG ===
+Q1: Unknown Question
+  - [Input Hint: e.g. B.Tech in CSE]
+
+Q2: Unknown Question
+  - Below 60%
+  - 60–75%
+  - 75–90%
+  - 90% and above
+
+Q3: Unknown Question
+  - Get a job
+  - Higher studies
+  - Government exams
+  - Switch domain
+  - Start a business
+
+Q4: Unknown Question
+  - Software Development
+  - Data Science
+  - AI / Machine Learning
+  - Government Jobs
+  - MBA
+  - Finance
+  - Marketing
+  - Entrepreneurship
+  - Other
+  - [Input Hint: Specify your domain]
+
+Q5: Unknown Question
+  - Yes
+  - No
+
+Q6: Unknown Question
+  - Beginner (1)
+  - Basic (2)
+  - Intermediate (3)
+  - Advanced (4)
+  - Expert (5)
+
+Q7: Unknown Question
+  - Yes
+  - No
+
+Q8: Unknown Question
+  - Yes
+  - No
+
+Q9: Unknown Question
+  - Yes
+  - No
+  - Limited
+
+Q10: Unknown Question
+  - &lt;10 hours
+  - 10–20 hours
+  - 20–30 hours
+  - &gt;30 hours
+

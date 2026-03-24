@@ -1,0 +1,45 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="200dp"
+    android:height="200dp"
+    android:viewportWidth="100"
+    android:viewportHeight="100">
+
+    <!-- Orbital Path (Dashed) - Represents connection/network -->
+    <path
+        android:strokeColor="#E0E0E0"
+        android:strokeWidth="1"
+        android:pathData="M20,30 A40,40 0 1,1 80,70"
+        android:strokeLineCap="round"/>
+
+    <!-- Central Node (Main Hub/Progress) -->
+    <!-- Dark Blue Rounded Rect -->
+    <path
+        android:fillColor="#1A237E"
+        android:pathData="M35,35 h30 a10,10 0 0 1 10,10 v30 a10,10 0 0 1 -10,10 h-30 a10,10 0 0 1 -10,-10 v-30 a10,10 0 0 1 10,-10 z"/>
+    
+    <!-- Central Inner Detail (Circle) -->
+    <path
+        android:fillColor="#3F51B5"
+        android:pathData="M50,60 m-12,0 a12,12 0 1,1 24,0 a12,12 0 1,1 -24,0"
+        android:fillAlpha="0.6"/>
+
+    <!-- Orbiting Node 1 (Top Left - Mentor) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:strokeColor="#00BCD4"
+        android:strokeWidth="2"
+        android:pathData="M25,25 m-12,0 a12,12 0 1,0 24,0 a12,12 0 1,0 -24,0"/>
+
+    <!-- Orbiting Node 2 (Top Right - Insight) -->
+    <path
+        android:fillColor="#00BCD4"
+        android:pathData="M85,30 m-8,0 a8,8 0 1,0 16,0 a8,8 0 1,0 -16,0"/>
+    
+    <!-- Orbiting Node 3 (Bottom Right - Goal) -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:strokeColor="#00BCD4"
+        android:strokeWidth="2"
+        android:pathData="M75,75 m-10,0 a10,10 0 1,0 20,0 a10,10 0 1,0 -20,0"/>
+
+</vector>

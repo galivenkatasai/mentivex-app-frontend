@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Questionnaire | Mentivex</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --indigo: #1A237E;
+            --bg: #F9FAFB;
+            --text-primary: #101828;
+            --text-secondary: #667085;
+            --white: #FFFFFF;
+            --border: #E5E7EB;
+            --selected-bg: rgba(26, 35, 126, 0.05);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #F9FAFB;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(26, 35, 126, 0.05) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(6, 182, 212, 0.05) 0px, transparent 50%);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ─── TOP BAR ─── */
+        .top-bar {
+            padding: 20px 40px;
+            display: flex;
+            align-items: center;
+        }
+        .btn-back {
+            display: flex; align-items: center; gap: 8px;
+            background: var(--white); border: 1px solid var(--border);
+            border-radius: 12px; padding: 10px 20px;
+            cursor: pointer; font-size: 0.9rem; font-weight: 600;
+            color: var(--text-secondary); transition: all 0.2s;
+            font-family: inherit;
+        }
+        .btn-back:hover {
+            border-color: var(--indigo); color: var(--indigo);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+        .btn-back svg { width: 18px; height: 18px; }
+        .header-title { font-size: 1.1rem; font-weight: 700; text-align: center; flex: 1; margin-right: 100px; }
+
+        /* ─── MAIN CONTENT ─── */
+        .main {
+            flex: 1;
+            display: flex; flex-direction: column;
+            align-items: center; justify-content: center;
+            padding: 20px;
+        }
+
+        /* ─── QUESTION CARD ─── */
+        .q-card {
+            background: var(--white);
+            width: 100%;
+            max-width: 550px;
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: 0 12px 32px rgba(0,0,0,0.05);
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ─── PROGRESS ─── */
+        .progress-container { margin-bottom: 32px; }
+        .progress-bar {
+            height: 8px; background: #F2F4F7; border-radius: 4px;
+            overflow: hidden; margin-bottom: 12px;
+        }
+        .progress-fill {
+            height: 100%; background: var(--indigo);
+            width: 10%; transition: width 0.3s ease;
+        }
+        .step-label { font-size: 14px; font-weight: 600; color: var(--text-secondary); text-align: center; }
+
+        /* ─── QUESTION ─── */
+        .question-text {
+            font-size: clamp(1.2rem, 2.5vw, 1.4rem);
+            font-weight: 800; margin-bottom: 12px;
+            line-height: 1.3; color: var(--text-primary);
+        }
+        .question-subtext {
+            font-size: 14px; color: var(--text-secondary); margin-bottom: 24px;
+        }
+
+        /* ─── OPTIONS ─── */
+        .options-list { display: flex; flex-direction: column; gap: 12px; }
+        .option-item {
+            display: flex; align-items: center;
+            padding: 16px; border: 1.5px solid var(--border);
+            border-radius: 14px; cursor: pointer;
+            transition: all 0.2s;
+        }
+        .option-item:hover { background: var(--selected-bg); border-color: var(--indigo); }
+        .option-item.selected { border-width: 2px; border-color: var(--indigo); background: var(--selected-bg); }
+        
+        .circle-check {
+            width: 20px; height: 20px; border: 2px solid var(--border);
+            border-radius: 50%; margin-right: 12px;
+            position: relative; flex-shrink: 0;
+        }
+        .option-item.selected .circle-check { border-color: var(--indigo); }
+        .option-item.selected .circle-check::after {
+            content: ''; position: absolute; top: 3px; left: 3px;
+            width: 10px; height: 10px; background: var(--indigo); border-radius: 50%;
+        }
+
+        .sq-check {
+            width: 20px; height: 20px; border: 2px solid var(--border);
+            border-radius: 4px; margin-right: 12px;
+            position: relative; flex-shrink: 0;
+        }
+        .option-item.selected .sq-check { border-color: var(--indigo); background: var(--indigo); }
+        .option-item.selected .sq-check::after {
+            content: '✓'; color: white; font-size: 12px;
+            position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+        }
+
+        .option-text { font-size: 15px; font-weight: 600; }
+
+        /* CHIPS */
+        .chips-container { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+        .chip {
+            padding: 10px 20px; border: 1.5px solid var(--border);
+            border-radius: 12px; font-size: 14px; font-weight: 600;
+            cursor: pointer; transition: all 0.2s; background: white;
+        }
+        .chip:hover { border-color: var(--indigo); color: var(--indigo); }
+        .chip.selected { background: var(--indigo); color: white; border-color: var(--indigo); }
+
+        /* INPUTS */
+        .input-text {
+            width: 100%; padding: 16px; border: 1.5px solid var(--border);
+            border-radius: 14px; font-size: 15px; outline: none;
+            font-family: inherit; margin-bottom: 16px;
+        }
+        .input-text:focus { border-color: var(--indigo); }
+        
+        .textarea-box {
+            width: 100%; height: 120px; padding: 16px; border: 1.5px solid var(--border);
+            border-radius: 14px; font-size: 15px; outline: none;
+            font-family: inherit; resize: none; margin-bottom: 16px;
+        }
+        .textarea-box:focus { border-color: var(--indigo); }
+
+        /* ─── FOOTER ─── */
+        .footer { margin-top: 24px; }
+        .btn-continue {
+            width: 100%; background: var(--indigo); color: white;
+            border: none; border-radius: 16px; padding: 16px;
+            font-size: 16px; font-weight: 700; cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 8px 24px rgba(26, 35, 126, 0.2);
+        }
+        .btn-continue:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 32px rgba(26, 35, 126, 0.3);
+            background: linear-gradient(135deg, var(--indigo), #312E81);
+        }
+        .btn-continue:disabled { opacity: 0.4; cursor: not-allowed; box-shadow: none; }
+
+        @media (max-width: 600px) {
+            .q-card { padding: 30px 20px; border-radius: 0; max-width: 100%; min-height: 100vh; justify-content: flex-start; }
+            .main { padding: 0; }
+            .top-bar { padding: 16px 20px; }
+            .header-title { margin-right: 0; display: none; }
+        }
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <button class="btn-back" id="btn-back">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 18 9 12 15 6"/>
+            </svg>
+            Back
+        </button>
+        <div class="header-title" id="header-title">Tell us about you</div>
+    </div>
+
+    <div class="main">
+        <div class="q-card">
+            <!-- PROGRESS -->
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="progress-fill"></div>
+                </div>
+                <div class="step-label" id="step-label">Step 1 of 10</div>
+            </div>
+
+            <!-- CONTENT -->
+            <div id="question-area">
+                <h1 class="question-text" id="question-text">Question Loading...</h1>
+                <p class="question-subtext" id="question-subtext"></p>
+                
+                <div id="options-area">
+                    <!-- Options injected here -->
+                </div>
+            </div>
+
+            <!-- FOOTER inside card -->
+            <div class="footer">
+                <button class="btn-continue" id="btn-continue" disabled>Continue</button>
+            </div>
+        </div>
+    </div>
+
+    <script id="questions-data">
+        const QUESTIONS = {
+            'twelfth': [
+                { id: 1, text: "What stream did you complete in 12th?", type: "radio", options: ["MPC", "BiPC", "Commerce", "Arts", "Other"], title: "Tell us about you" },
+                { id: 2, text: "What was your percentage range?", type: "radio", options: ["Below 60%", "60–75%", "75–90%", "90% and above"], title: "Tell us about you" },
+                { id: 3, text: "Tell us your career goal", sub: "Select all that apply", type: "chips_multi", options: ["Software Developer", "Doctor", "Chartered Accountant", "Data Scientist", "Graphic Designer", "Lawyer", "Pilot", "Digital Marketer", "Entrepreneur"], hasOther: true, title: "Tell us about you" },
+                { id: 4, text: "Which field interests you most?", sub: "Select up to 3", type: "chips_limit", limit: 3, options: ["Technology", "Medicine", "Government Jobs", "Business", "Creative Fields", "Finance", "Law"], hasOther: true, title: "Tell us about you" },
+                { id: 5, text: "What matters most to you?", type: "radio", options: ["High salary", "Job security", "Passion-based career", "Work-life balance"], title: "Tell us about you" },
+                { id: 6, text: "What are your strongest skills?", sub: "Select all that apply", type: "checkbox", options: ["Problem solving", "Communication", "Creativity", "Leadership", "Analytical thinking", "Technical skills", "Teamwork"], hasOther: true, title: "Tell us about you" },
+                { id: 7, text: "Have you learned any extra skills?", type: "radio_conditional", options: ["Yes", "No"], conditionalLabel: "Tell us about it", title: "Tell us about you" },
+                { id: 8, text: "Preferred location?", type: "text", placeholder: "Enter preferred location", title: "Tell us about you" },
+                { id: 9, text: "How clear are you about your career goal?", type: "radio", options: ["Very clear", "Somewhat clear", "Not sure yet"], title: "Tell us about you" },
+                { id: 10, text: "How many hours per day can you dedicate?", type: "radio", options: ["Less than 2 hours", "2–4 hours", "More than 4 hours"], title: "Tell us about you", btn: "Preview Answers" }
+            ],
+            'ug': [
+                { id: 1, text: "Degree & specialization?", type: "text", placeholder: "e.g. B.Tech Computer Science", title: "Your Background" },
+                { id: 2, text: "CGPA / Percentage?", type: "radio", options: ["Below 60%", "60–75%", "75–90%", "90% and above"], title: "Your Background" },
+                { id: 3, text: "What is your main goal?", type: "radio", options: ["Get a job", "Higher studies", "Government exams", "Switch domain", "Start a business"], title: "Your Background" },
+                { id: 4, text: "Preferred domain?", sub: "Select up to 2", type: "chips_limit", limit: 2, options: ["Software Development", "Data Science", "AI / Machine Learning", "Government Jobs", "MBA", "Finance", "Marketing", "Entrepreneurship"], hasOther: true, title: "Your Background" },
+                { id: 5, text: "Do you need immediate income?", type: "radio", options: ["Yes", "No"], title: "Your Background" },
+                { id: 6, text: "Rate your current skill level", type: "radio", options: ["Beginner (1)", "Basic (2)", "Intermediate (3)", "Advanced (4)", "Expert (5)"], title: "Your Background" },
+                { id: 7, text: "Do you have internship or project experience?", type: "radio", options: ["Yes", "No"], title: "Your Background" },
+                { id: 8, text: "Do you have a portfolio or resume ready?", type: "radio", options: ["Yes", "No"], title: "Your Background" },
+                { id: 9, text: "How long can you dedicate for the preparation?", type: "radio", options: ["1 - 3 months", "3 - 6 months", "6 - 12 months"], title: "Your Background" },
+                { id: 10, text: "Hours per week for upskilling?", type: "radio", options: ["<10 hours", "10–20 hours", "20–30 hours", ">30 hours"], title: "Your Background", btn: "Preview Answers" }
+            ],
+            'startup': [
+                { id: 1, text: "What's your business idea?", type: "textarea", placeholder: "Briefly describe your idea...", title: "Your Business Idea" },
+                { id: 2, text: "Business type?", type: "radio", options: ["Online", "Offline", "Hybrid"], title: "Your Business Idea" },
+                { id: 3, text: "Industry?", sub: "Multi-select - max 3", type: "chips_limit", limit: 3, options: ["Technology", "Education", "Food", "Retail", "Services", "Healthcare", "Finance"], hasOther: true, title: "Your Business Idea" },
+                { id: 4, text: "Startup budget range?", type: "radio", options: ["Below ₹1 Lakh", "₹1–5 Lakhs", "₹5–20 Lakhs", "₹20 Lakhs and above"], title: "Your Business Idea" },
+                { id: 5, text: "Funding plan?", sub: "Multi-select", type: "chips_multi", options: ["Self-funded", "Investors", "Loan", "Crowdfunding", "Not decided"], title: "Your Business Idea" },
+                { id: 6, text: "Prior experience in this field?", type: "radio", options: ["Yes", "No"], title: "Your Business Idea" },
+                { id: 7, text: "Risk tolerance?", type: "radio", options: ["Low", "Medium", "High"], title: "Your Business Idea" },
+                { id: 8, text: "Do you have basic marketing knowledge?", type: "radio", options: ["Yes", "No"], title: "Your Business Idea" },
+                { id: 9, text: "What is your 1-year goal?", sub: "Multi-select - max 2", type: "chips_limit", limit: 2, options: ["Revenue generation", "Launch product/service", "Build team", "Market validation", "Break-even"], hasOther: true, title: "Your Business Idea" },
+                { id: 10, text: "How soon do you want to launch?", type: "radio", options: ["1–3 months", "3–6 months", "6+ months"], title: "Your Business Idea", btn: "Preview Answers" }
+            ],
+            'mentor': [
+                { id: 1, text: "What is your current job role?", type: "text", placeholder: "e.g. Senior Software Engineer", title: "FOR MENTORS" },
+                { id: 2, text: "What are your core skills?", sub: "Select up to 5", type: "chips_limit", limit: 5, options: ["Python", "Java", "Web Development", "UI/UX Design", "Business Strategy", "Digital Marketing", "Public Speaking", "Data Science", "Project Management", "Leadership"], hasOther: true, title: "FOR MENTORS" },
+                { id: 3, text: "Years of professional experience?", type: "radio", options: ["1–3 Years", "3–7 Years", "7–12 Years", "12+ Years"], title: "FOR MENTORS" },
+                { id: 4, text: "Target mentee groups?", sub: "Select all that apply", type: "checkbox", options: ["12th Graduates", "UG Graduates", "Startup Founders"], title: "FOR MENTORS" },
+                { id: 5, text: "Prior mentoring experience?", type: "radio", options: ["Never", "Occasionally", "Pro / Formal Mentoring"], title: "FOR MENTORS", btn: "Finish" }
+            ]
+        };
+    </script>
+
+    <script>
+        const API_BASE_URL = window.location.hostname ? `http://${window.location.hostname}:5000` : 'http://localhost:5000';
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const role = urlParams.get('role') || localStorage.getItem('mentivex_role') || 'ug';
+        const questions = QUESTIONS[role] || QUESTIONS['ug'];
+        
+        let currentStep = 0;
+        let answers = {};
+
+        const btnBack = document.getElementById('btn-back');
+        const btnContinue = document.getElementById('btn-continue');
+        const headerTitle = document.getElementById('header-title');
+        const progressFill = document.getElementById('progress-fill');
+        const stepLabel = document.getElementById('step-label');
+        const questionText = document.getElementById('question-text');
+        const questionSubtext = document.getElementById('question-subtext');
+        const optionsArea = document.getElementById('options-area');
+
+        function renderQuestion() {
+            const q = questions[currentStep];
+            headerTitle.textContent = q.title;
+            const progress = ((currentStep + 1) / questions.length) * 100;
+            progressFill.style.width = `${progress}%`;
+            stepLabel.textContent = `Step ${currentStep + 1} of ${questions.length}`;
+            questionText.textContent = q.text;
+            questionSubtext.textContent = q.sub || "";
+            btnContinue.textContent = q.btn || "Continue";
+            optionsArea.innerHTML = "";
+            btnContinue.disabled = true;
+
+            const prevAnswer = answers[q.id];
+
+            if (q.type === 'radio' || q.type === 'checkbox' || q.type === 'radio_conditional') {
+                const list = document.createElement('div');
+                list.className = 'options-list';
+                q.options.forEach(opt => {
+                    const item = document.createElement('div');
+                    item.className = 'option-item';
+                    const check = document.createElement('div');
+                    check.className = (q.type === 'checkbox') ? 'sq-check' : 'circle-check';
+                    const text = document.createElement('span');
+                    text.className = 'option-text';
+                    text.textContent = opt;
+                    item.appendChild(check);
+                    item.appendChild(text);
+
+                    if (q.type === 'radio' || q.type === 'radio_conditional') {
+                        if (prevAnswer === opt) { item.classList.add('selected'); btnContinue.disabled = false; }
+                        item.onclick = () => {
+                            list.querySelectorAll('.option-item').forEach(i => i.classList.remove('selected'));
+                            item.classList.add('selected');
+                            answers[q.id] = opt;
+                            btnContinue.disabled = false;
+                            if (q.type === 'radio_conditional') {
+                                removeConditionalUI();
+                                if (opt === 'Yes') renderConditionalUI(q.conditionalLabel);
+                            }
+                        };
+                    } else if (q.type === 'checkbox') {
+                        let selectedOps = Array.isArray(prevAnswer) ? prevAnswer : [];
+                        if (selectedOps.includes(opt)) item.classList.add('selected');
+                        item.onclick = () => {
+                            item.classList.toggle('selected');
+                            const ops = Array.from(list.querySelectorAll('.option-item.selected')).map(i => i.querySelector('.option-text').textContent);
+                            answers[q.id] = ops;
+                            btnContinue.disabled = (ops.length === 0);
+                        };
+                    }
+                    list.appendChild(item);
+                });
+
+                if (q.hasOther) {
+                    const otherItem = document.createElement('div');
+                    otherItem.className = 'option-item';
+                    otherItem.innerHTML = `<div class="${(q.type === 'checkbox') ? 'sq-check' : 'circle-check'}"></div><span class="option-text">Other</span>`;
+                    const otherInput = document.createElement('input');
+                    otherInput.type = 'text';
+                    otherInput.className = 'input-text';
+                    otherInput.placeholder = "Please specify";
+                    otherInput.style.marginTop = "12px";
+                    otherInput.style.display = "none";
+                    otherItem.onclick = () => {
+                        if (q.type === 'radio') {
+                            list.querySelectorAll('.option-item').forEach(i => i.classList.remove('selected'));
+                            otherItem.classList.add('selected');
+                            otherInput.style.display = "block";
+                            otherInput.focus();
+                            answers[q.id] = otherInput.value;
+                            btnContinue.disabled = !otherInput.value;
+                        } else {
+                            otherItem.classList.toggle('selected');
+                            otherInput.style.display = otherItem.classList.contains('selected') ? "block" : "none";
+                            const ops = getLabelAnswers(list);
+                            answers[q.id] = ops;
+                            btnContinue.disabled = (ops.length === 0);
+                        }
+                    };
+                    otherInput.oninput = () => {
+                        if (q.type === 'radio') answers[q.id] = otherInput.value;
+                        else answers[q.id] = getLabelAnswers(list);
+                        btnContinue.disabled = !answers[q.id] || (Array.isArray(answers[q.id]) && answers[q.id].length === 0);
+                    };
+                    list.appendChild(otherItem);
+                    list.appendChild(otherInput);
+                }
+                optionsArea.appendChild(list);
+                if (q.type === 'radio_conditional' && prevAnswer === 'Yes') renderConditionalUI(q.conditionalLabel, answers[q.id + "_detail"]);
+            } else if (q.type === 'chips_multi' || q.type === 'chips_limit') {
+                const container = document.createElement('div');
+                container.className = 'chips-container';
+                let selectedOps = Array.isArray(prevAnswer) ? prevAnswer : [];
+                q.options.forEach(opt => {
+                    const chip = document.createElement('div');
+                    chip.className = 'chip';
+                    if (selectedOps.includes(opt)) chip.classList.add('selected');
+                    chip.textContent = opt;
+                    chip.onclick = () => {
+                        if (q.type === 'chips_limit' && !chip.classList.contains('selected')) {
+                            const count = container.querySelectorAll('.chip.selected').length;
+                            if (count >= q.limit) return;
+                        }
+                        chip.classList.toggle('selected');
+                        syncChipsAndInput();
+                    };
+                    container.appendChild(chip);
+                });
+
+                let otherInput = null;
+                if (q.hasOther) {
+                    const chip = document.createElement('div');
+                    chip.className = 'chip';
+                    chip.textContent = "Other";
+                    otherInput = document.createElement('input');
+                    otherInput.type = 'text';
+                    otherInput.className = 'input-text';
+                    otherInput.placeholder = "Please specify";
+                    otherInput.style.display = "none";
+                    if (selectedOps.some(o => !q.options.includes(o) && o !== "Other")) {
+                        chip.classList.add('selected');
+                        otherInput.style.display = "block";
+                        otherInput.value = selectedOps.find(o => !q.options.includes(o) && o !== "Other") || "";
+                    }
+                    chip.onclick = () => {
+                        chip.classList.toggle('selected');
+                        otherInput.style.display = chip.classList.contains('selected') ? "block" : "none";
+                        if (chip.classList.contains('selected')) otherInput.focus();
+                        syncChipsAndInput();
+                    };
+                    otherInput.oninput = syncChipsAndInput;
+                    container.appendChild(chip);
+                }
+
+                function syncChipsAndInput() {
+                    let ops = Array.from(container.querySelectorAll('.chip.selected')).filter(c => c.textContent !== "Other").map(c => c.textContent);
+                    if (q.hasOther && otherInput.style.display === "block" && otherInput.value) ops.push(otherInput.value);
+                    answers[q.id] = ops;
+                    btnContinue.disabled = (ops.length === 0);
+                }
+                optionsArea.appendChild(container);
+                if (otherInput) optionsArea.appendChild(otherInput);
+                btnContinue.disabled = (selectedOps.length === 0);
+            } else if (q.type === 'text') {
+                const input = document.createElement('input');
+                input.className = 'input-text';
+                input.placeholder = q.placeholder;
+                input.value = prevAnswer || "";
+                input.oninput = () => { answers[q.id] = input.value; btnContinue.disabled = !input.value.trim(); };
+                optionsArea.appendChild(input);
+                if (prevAnswer) btnContinue.disabled = false;
+            } else if (q.type === 'textarea') {
+                const area = document.createElement('textarea');
+                area.className = 'textarea-box';
+                area.placeholder = q.placeholder;
+                area.value = prevAnswer || "";
+                area.oninput = () => { answers[q.id] = area.value; btnContinue.disabled = !area.value.trim(); };
+                optionsArea.appendChild(area);
+                if (prevAnswer) btnContinue.disabled = false;
+            }
+        }
+
+        function getLabelAnswers(parent) {
+            let ops = Array.from(parent.querySelectorAll('.option-item.selected')).map(i => i.querySelector('.option-text').textContent);
+            const otherIdx = ops.indexOf('Other');
+            if (otherIdx !== -1) {
+                const val = parent.querySelector('.input-text').value;
+                if (val) ops[otherIdx] = val; else ops.splice(otherIdx, 1);
+            }
+            return ops;
+        }
+
+        function renderConditionalUI(label, val = "") {
+            const container = document.createElement('div');
+            container.id = 'conditional-ui';
+            container.style.marginTop = "20px";
+            const p = document.createElement('p');
+            p.style.fontSize = "14px"; p.style.fontWeight = "700"; p.style.marginBottom = "8px";
+            p.textContent = label;
+            const input = document.createElement('input');
+            input.type = "text"; input.className = "input-text"; input.value = val;
+            input.oninput = () => { answers[questions[currentStep].id + "_detail"] = input.value; };
+            container.appendChild(p); container.appendChild(input); optionsArea.appendChild(container);
+        }
+
+        function removeConditionalUI() {
+            const el = document.getElementById('conditional-ui');
+            if (el) el.remove();
+            delete answers[questions[currentStep].id + "_detail"];
+        }
+
+        async function submitMentorAnswers() {
+            const btn = document.getElementById('btn-continue');
+            const originalText = btn.textContent;
+            btn.innerHTML = '<span class="loading-spinner"></span> Submitting...';
+            btn.disabled = true;
+
+            const email = localStorage.getItem('mentivex_email');
+            
+            // Format answers for backend (list of strings matching Android)
+            const formattedAnswers = [
+                answers[1] || "",
+                (answers[2] || []).join(", "),
+                answers[3] || "",
+                (answers[4] || []).join(", "),
+                answers[5] || ""
+            ];
+
+            const payload = {
+                email: email,
+                answers: formattedAnswers,
+                questions: [
+                    "Job Role",
+                    "Top Skills",
+                    "Years of Experience",
+                    "Target Mentees",
+                    "Mentoring Experience"
+                ]
+            };
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/submit-mentor`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (response.ok) {
+                    // Update profile data in localStorage matching Android app
+                    localStorage.setItem('mentivex_mentor_job_role', answers[1] || "");
+                    localStorage.setItem('mentivex_mentor_experience', (answers[3] || "").replace(/^Experience:\s*/i, ""));
+                    localStorage.setItem('mentivex_mentor_target_mentees', (answers[4] || []).join(", "));
+                    localStorage.setItem('mentivex_questionnaire_completed', 'true');
+                    
+                    window.location.href = 'mentor_home.html';
+                } else {
+                    alert('Failed to submit profile. Please try again.');
+                    btn.textContent = originalText;
+                    btn.disabled = false;
+                }
+            } catch (error) {
+                console.error('Submission error:', error);
+                alert('Network error. Please check your connection.');
+                btn.textContent = originalText;
+                btn.disabled = false;
+            }
+        }
+
+        btnContinue.onclick = () => {
+            if (currentStep < questions.length - 1) { 
+                currentStep++; 
+                renderQuestion(); 
+            } else { 
+                localStorage.setItem('mentivex_quiz_results', JSON.stringify(answers)); 
+                if (role === 'mentor') {
+                    submitMentorAnswers();
+                } else {
+                    window.location.href = `review.html?role=${role}`; 
+                }
+            }
+        };
+
+        btnBack.onclick = () => {
+            if (currentStep > 0) { currentStep--; renderQuestion(); }
+            else { window.history.back(); }
+        };
+
+        renderQuestion();
+    </script>
+    <style>
+        .loading-spinner {
+            display: inline-block;
+            width: 18px; height: 18px;
+            border: 3px solid rgba(255,255,255,0.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+            margin-right: 8px;
+            vertical-align: middle;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
+    
+</body>
+</html>

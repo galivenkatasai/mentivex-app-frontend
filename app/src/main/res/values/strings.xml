@@ -1,0 +1,30 @@
+<resources>
+    <string name="app_name">Mentivex</string>
+    <string name="signin_welcome">Welcome back</string>
+    <string name="signin_subtitle">Sign in to continue your growth journey.</string>
+    <string name="signin_label_email">Email</string>
+    <string name="signin_hint_email">Enter your email</string>
+    <string name="signin_label_password">Password</string>
+    <string name="signin_hint_password">Enter your password</string>
+    <string name="signin_btn_forgot_password">Forgot password?</string>
+    <string name="signin_btn_login">Log In</string>
+    <string name="signin_text_no_account">Don\'t have an account? </string>
+    <string name="signin_btn_signup">Sign Up</string>
+    <string name="signup_title">Create Account</string>
+    <string name="signup_subtitle">Start building your personalized roadmap.</string>
+    <string name="signup_label_name">Full Name</string>
+    <string name="signup_hint_name">Enter Your Name</string>
+    <string name="signup_label_email">Email Address</string>
+    <string name="signup_hint_email">you@example.com</string>
+    <string name="signup_label_password">Password</string>
+    <string name="signup_hint_password">........</string>
+    <string name="signup_btn_signup">Sign Up</string>
+    <string name="signup_text_has_account">Already have an account? </string>
+    <string name="signup_btn_signin">Sign In</string>
+    <string name="overview_title_1">AI-Powered Career Roadmap</string>
+    <string name="overview_desc_1">Get a personalized step-by-step roadmap tailored to your goals, skills, and timeline.</string>
+    <string name="btn_next">Next</string>
+    <string name="overview_title_2">Expert Mentorship &amp;\nProgress</string>
+    <string name="overview_desc_2">Connect with experienced mentors and \ntrack your progress with real-time \nanalytics.</string>
+    <string name="btn_get_started">Get Started</string>
+</resources>

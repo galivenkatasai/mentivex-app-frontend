@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Overview | Mentivex</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Exact match for Android OverviewActivity layout */
+        :root {
+            --signin-text-primary: #101828;
+            --signin-text-secondary: #667085;
+            --signin-btn-bg: #1A237E;
+            --signin-btn-text: #FFFFFF;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #FFFFFF;
+            font-family: 'Roboto', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .constraint-layout {
+            width: 100%;
+            max-width: 450px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding: 24px;
+            box-sizing: border-box;
+            background-color: #FFFFFF;
+            position: relative;
+        }
+
+        .img-hero-container {
+            width: 80%;
+            margin: 64px auto 0 auto;
+            position: relative;
+            /* 1:1 aspect ratio trick */
+            padding-bottom: 80%; 
+        }
+
+        .img-hero {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            transition: opacity 0.3s ease;
+        }
+
+        .tv-title {
+            color: var(--signin-text-primary);
+            font-size: 24px;
+            font-weight: 700;
+            text-align: center;
+            margin: 48px 0 0 0;
+            line-height: 1.2;
+            white-space: pre-wrap;
+        }
+
+        .tv-description {
+            color: var(--signin-text-secondary);
+            font-size: 16px;
+            text-align: center;
+            margin: 16px 0 0 0;
+            line-height: 1.4;
+            white-space: pre-wrap;
+        }
+
+        /* Layout Dots */
+        .layout-dots {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            align-items: center;
+            margin-top: 32px;
+            gap: 8px;
+        }
+
+        .dot {
+            height: 8px;
+            border-radius: 4px; /* Pill shape for active, circle for inactive */
+            transition: all 0.3s ease;
+        }
+
+        .dot-active {
+            width: 24px;
+            background: linear-gradient(to right, #1E3A8A, #06B6D4); /* Approximate indicator_active */
+        }
+
+        .dot-inactive {
+            width: 8px;
+            background-color: #E2E8F0; /* Approximate indicator_inactive */
+        }
+
+        .btn-next {
+            width: 100%;
+            background-color: var(--signin-btn-bg);
+            color: var(--signin-btn-text);
+            border: none;
+            border-radius: 12px;
+            padding: 14px 0;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            font-family: 'Roboto', sans-serif;
+            text-transform: none;
+            margin-top: auto; /* Push to bottom */
+            margin-bottom: 32px;
+        }
+    </style>
+</head>
+<body>
+    <div class="constraint-layout">
+        
+        <div class="img-hero-container">
+            <!-- Using standard assets to represent ic_roadmap and ic_mentorship -->
+            <img id="imgHero1" src="assets/roadmap_hero_premium.png" alt="Roadmap" class="img-hero" style="opacity: 1;">
+            <img id="imgHero2" src="assets/mentorship_analytics_premium.png" alt="Mentorship" class="img-hero" style="opacity: 0; pointer-events: none;">
+        </div>
+
+        <h1 id="tvTitle" class="tv-title">AI-Powered Career Roadmap</h1>
+        <p id="tvDescription" class="tv-description">Get a personalized step-by-step roadmap tailored to your goals, skills, and timeline.</p>
+
+        <div class="layout-dots">
+            <div id="dot1" class="dot dot-active"></div>
+            <div id="dot2" class="dot dot-inactive"></div>
+        </div>
+
+        <button id="btnNext" class="btn-next">Next</button>
+
+    </div>
+
+    <script>
+        // Simulate OverviewActivity logic (switching between page 1 and 2)
+        const btnNext = document.getElementById('btnNext');
+        const tvTitle = document.getElementById('tvTitle');
+        const tvDescription = document.getElementById('tvDescription');
+        const dot1 = document.getElementById('dot1');
+        const dot2 = document.getElementById('dot2');
+        const imgHero1 = document.getElementById('imgHero1');
+        const imgHero2 = document.getElementById('imgHero2');
+
+        let currentPage = 1;
+
+        btnNext.addEventListener('click', () => {
+            if (currentPage === 1) {
+                // Switch to page 2
+                currentPage = 2;
+                
+                // Update text exactly as in strings.xml
+                tvTitle.innerHTML = "Expert Mentorship &amp;\nProgress";
+                tvDescription.innerHTML = "Connect with experienced mentors and \ntrack your progress with real-time \nanalytics.";
+                btnNext.textContent = "Get Started";
+
+                // Update dots
+                dot1.className = 'dot dot-inactive';
+                dot2.className = 'dot dot-active';
+
+                // Update images
+                imgHero1.style.opacity = '0';
+                imgHero2.style.opacity = '1';
+
+            } else {
+                // Navigate to Role Selection
+                window.location.href = 'role_selection.html';
+            }
+        });
+    </script>
+
+    
+</body>
+</html>

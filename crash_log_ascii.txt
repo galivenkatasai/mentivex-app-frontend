@@ -1,0 +1,261 @@
+--------- beginning of crash
+02-23 13:31:40.743 11041 11041 E AndroidRuntime: FATAL EXCEPTION: main
+02-23 13:31:40.743 11041 11041 E AndroidRuntime: Process: com.simats.mentivex, PID: 11041
+02-23 13:31:40.743 11041 11041 E AndroidRuntime: java.lang.NullPointerException: Parameter specified as non-null is null: method com.simats.mentivex.Mentor.copy, parameter requestStatus
+02-23 13:31:40.743 11041 11041 E AndroidRuntime: 	at com.simats.mentivex.Mentor.copy(Unknown Source:29)
+02-23 13:31:40.743 11041 11041 E AndroidRuntime: 	at com.simats.mentivex.Mentor.copy$default(Unknown Source:57)
+02-23 13:31:40.743 11041 11041 E AndroidRuntime: 	at com.simats.mentivex.MentorsActivity.calculateScoresAndPopulate(MentorsActivity.kt:125)
+02-23 13:31:40.743 11041 11041 E AndroidRuntime: 	at com.simats.mentivex.MentorsActivity.access$calculateScoresAndPopulate(MentorsActivity.kt:44)
+02-23 13:31:40.743 11041 11041 E AndroidRuntime: 	at com.simats.mentivex.MentorsActivity$fetchMentors$1.onResponse(MentorsActivity.kt:75)
+02-23 13:31:40.743 11041 11041 E AndroidRuntime: 	at retrofit2.DefaultCallAdapterFactory$ExecutorCallbackCall$1.lambda$onResponse$0$retrofit2-DefaultCallAdapterFactory$ExecutorCallbackCall$1(DefaultCallAdapterFactory.java:89)
+02-23 13:31:40.743 11041 11041 E AndroidRuntime: 	at retrofit2.DefaultCallAdapterFactory$ExecutorCallbackCall$1$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+02-23 13:31:40.743 11041 11041 E AndroidRuntime: 	at android.os.Handler.handleCallback(Handler.java:995)
+02-23 13:31:40.743 11041 11041 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:103)
+02-23 13:31:40.743 11041 11041 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:273)
+02-23 13:31:40.743 11041 11041 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:363)
+02-23 13:31:40.743 11041 11041 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:10060)
+02-23 13:31:40.743 11041 11041 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+02-23 13:31:40.743 11041 11041 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:632)
+02-23 13:31:40.743 11041 11041 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:975)
+02-24 08:32:22.340 17927 17927 E AndroidRuntime: FATAL EXCEPTION: main
+02-24 08:32:22.340 17927 17927 E AndroidRuntime: Process: com.simats.mentivex, PID: 17927
+02-24 08:32:22.340 17927 17927 E AndroidRuntime: java.lang.RuntimeException: Unable to start activity ComponentInfo{com.simats.mentivex/com.simats.mentivex.ChatActivity}: java.lang.NullPointerException
+02-24 08:32:22.340 17927 17927 E AndroidRuntime: 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4710)
+02-24 08:32:22.340 17927 17927 E AndroidRuntime: 	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4941)
+02-24 08:32:22.340 17927 17927 E AndroidRuntime: 	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:222)
+02-24 08:32:22.340 17927 17927 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.executeNonLifecycleItem(TransactionExecutor.java:133)
+02-24 08:32:22.340 17927 17927 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.executeTransactionItems(TransactionExecutor.java:103)
+02-24 08:32:22.340 17927 17927 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:80)
+02-24 08:32:22.340 17927 17927 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:3150)
+02-24 08:32:22.340 17927 17927 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:110)
+02-24 08:32:22.340 17927 17927 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:273)
+02-24 08:32:22.340 17927 17927 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:363)
+02-24 08:32:22.340 17927 17927 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:10060)
+02-24 08:32:22.340 17927 17927 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+02-24 08:32:22.340 17927 17927 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:632)
+02-24 08:32:22.340 17927 17927 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:975)
+02-24 08:32:22.340 17927 17927 E AndroidRuntime: Caused by: java.lang.NullPointerException
+02-24 08:32:22.340 17927 17927 E AndroidRuntime: 	at com.simats.mentivex.ChatActivity.loadConnectionStatus(ChatActivity.kt:64)
+02-24 08:32:22.340 17927 17927 E AndroidRuntime: 	at com.simats.mentivex.ChatActivity.onCreate(ChatActivity.kt:57)
+02-24 08:32:22.340 17927 17927 E AndroidRuntime: 	at android.app.Activity.performCreate(Activity.java:9519)
+02-24 08:32:22.340 17927 17927 E AndroidRuntime: 	at android.app.Activity.performCreate(Activity.java:9488)
+02-24 08:32:22.340 17927 17927 E AndroidRuntime: 	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1524)
+02-24 08:32:22.340 17927 17927 E AndroidRuntime: 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4692)
+02-24 08:32:22.340 17927 17927 E AndroidRuntime: 	... 13 more
+02-24 08:32:23.896 19909 19909 E AndroidRuntime: FATAL EXCEPTION: main
+02-24 08:32:23.896 19909 19909 E AndroidRuntime: Process: com.simats.mentivex, PID: 19909
+02-24 08:32:23.896 19909 19909 E AndroidRuntime: java.lang.RuntimeException: Unable to start activity ComponentInfo{com.simats.mentivex/com.simats.mentivex.ChatActivity}: java.lang.NullPointerException
+02-24 08:32:23.896 19909 19909 E AndroidRuntime: 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4710)
+02-24 08:32:23.896 19909 19909 E AndroidRuntime: 	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4941)
+02-24 08:32:23.896 19909 19909 E AndroidRuntime: 	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:222)
+02-24 08:32:23.896 19909 19909 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.executeNonLifecycleItem(TransactionExecutor.java:133)
+02-24 08:32:23.896 19909 19909 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.executeTransactionItems(TransactionExecutor.java:103)
+02-24 08:32:23.896 19909 19909 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:80)
+02-24 08:32:23.896 19909 19909 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:3150)
+02-24 08:32:23.896 19909 19909 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:110)
+02-24 08:32:23.896 19909 19909 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:273)
+02-24 08:32:23.896 19909 19909 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:363)
+02-24 08:32:23.896 19909 19909 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:10060)
+02-24 08:32:23.896 19909 19909 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+02-24 08:32:23.896 19909 19909 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:632)
+02-24 08:32:23.896 19909 19909 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:975)
+02-24 08:32:23.896 19909 19909 E AndroidRuntime: Caused by: java.lang.NullPointerException
+02-24 08:32:23.896 19909 19909 E AndroidRuntime: 	at com.simats.mentivex.ChatActivity.loadConnectionStatus(ChatActivity.kt:64)
+02-24 08:32:23.896 19909 19909 E AndroidRuntime: 	at com.simats.mentivex.ChatActivity.onCreate(ChatActivity.kt:57)
+02-24 08:32:23.896 19909 19909 E AndroidRuntime: 	at android.app.Activity.performCreate(Activity.java:9519)
+02-24 08:32:23.896 19909 19909 E AndroidRuntime: 	at android.app.Activity.performCreate(Activity.java:9488)
+02-24 08:32:23.896 19909 19909 E AndroidRuntime: 	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1524)
+02-24 08:32:23.896 19909 19909 E AndroidRuntime: 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4692)
+02-24 08:32:23.896 19909 19909 E AndroidRuntime: 	... 13 more
+02-24 08:40:14.766 23313 23313 E AndroidRuntime: FATAL EXCEPTION: main
+02-24 08:40:14.766 23313 23313 E AndroidRuntime: Process: com.simats.mentivex, PID: 23313
+02-24 08:40:14.766 23313 23313 E AndroidRuntime: java.lang.RuntimeException: Unable to start activity ComponentInfo{com.simats.mentivex/com.simats.mentivex.ChatActivity}: java.lang.NullPointerException
+02-24 08:40:14.766 23313 23313 E AndroidRuntime: 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4710)
+02-24 08:40:14.766 23313 23313 E AndroidRuntime: 	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4941)
+02-24 08:40:14.766 23313 23313 E AndroidRuntime: 	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:222)
+02-24 08:40:14.766 23313 23313 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.executeNonLifecycleItem(TransactionExecutor.java:133)
+02-24 08:40:14.766 23313 23313 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.executeTransactionItems(TransactionExecutor.java:103)
+02-24 08:40:14.766 23313 23313 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:80)
+02-24 08:40:14.766 23313 23313 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:3150)
+02-24 08:40:14.766 23313 23313 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:110)
+02-24 08:40:14.766 23313 23313 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:273)
+02-24 08:40:14.766 23313 23313 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:363)
+02-24 08:40:14.766 23313 23313 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:10060)
+02-24 08:40:14.766 23313 23313 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+02-24 08:40:14.766 23313 23313 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:632)
+02-24 08:40:14.766 23313 23313 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:975)
+02-24 08:40:14.766 23313 23313 E AndroidRuntime: Caused by: java.lang.NullPointerException
+02-24 08:40:14.766 23313 23313 E AndroidRuntime: 	at com.simats.mentivex.ChatActivity.loadConnectionStatus(ChatActivity.kt:63)
+02-24 08:40:14.766 23313 23313 E AndroidRuntime: 	at com.simats.mentivex.ChatActivity.onCreate(ChatActivity.kt:57)
+02-24 08:40:14.766 23313 23313 E AndroidRuntime: 	at android.app.Activity.performCreate(Activity.java:9519)
+02-24 08:40:14.766 23313 23313 E AndroidRuntime: 	at android.app.Activity.performCreate(Activity.java:9488)
+02-24 08:40:14.766 23313 23313 E AndroidRuntime: 	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1524)
+02-24 08:40:14.766 23313 23313 E AndroidRuntime: 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4692)
+02-24 08:40:14.766 23313 23313 E AndroidRuntime: 	... 13 more
+02-24 08:41:16.991 24489 24489 E AndroidRuntime: FATAL EXCEPTION: main
+02-24 08:41:16.991 24489 24489 E AndroidRuntime: Process: com.simats.mentivex, PID: 24489
+02-24 08:41:16.991 24489 24489 E AndroidRuntime: java.lang.RuntimeException: Unable to start activity ComponentInfo{com.simats.mentivex/com.simats.mentivex.ChatActivity}: java.lang.NullPointerException
+02-24 08:41:16.991 24489 24489 E AndroidRuntime: 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4710)
+02-24 08:41:16.991 24489 24489 E AndroidRuntime: 	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4941)
+02-24 08:41:16.991 24489 24489 E AndroidRuntime: 	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:222)
+02-24 08:41:16.991 24489 24489 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.executeNonLifecycleItem(TransactionExecutor.java:133)
+02-24 08:41:16.991 24489 24489 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.executeTransactionItems(TransactionExecutor.java:103)
+02-24 08:41:16.991 24489 24489 E AndroidRuntime: 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:80)
+02-24 08:41:16.991 24489 24489 E AndroidRuntime: 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:3150)
+02-24 08:41:16.991 24489 24489 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:110)
+02-24 08:41:16.991 24489 24489 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:273)
+02-24 08:41:16.991 24489 24489 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:363)
+02-24 08:41:16.991 24489 24489 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:10060)
+02-24 08:41:16.991 24489 24489 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+02-24 08:41:16.991 24489 24489 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:632)
+02-24 08:41:16.991 24489 24489 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:975)
+02-24 08:41:16.991 24489 24489 E AndroidRuntime: Caused by: java.lang.NullPointerException
+02-24 08:41:16.991 24489 24489 E AndroidRuntime: 	at com.simats.mentivex.ChatActivity.loadConnectionStatus(ChatActivity.kt:64)
+02-24 08:41:16.991 24489 24489 E AndroidRuntime: 	at com.simats.mentivex.ChatActivity.onCreate(ChatActivity.kt:57)
+02-24 08:41:16.991 24489 24489 E AndroidRuntime: 	at android.app.Activity.performCreate(Activity.java:9519)
+02-24 08:41:16.991 24489 24489 E AndroidRuntime: 	at android.app.Activity.performCreate(Activity.java:9488)
+02-24 08:41:16.991 24489 24489 E AndroidRuntime: 	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1524)
+02-24 08:41:16.991 24489 24489 E AndroidRuntime: 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4692)
+02-24 08:41:16.991 24489 24489 E AndroidRuntime: 	... 13 more
+02-24 09:10:50.912 10581 10581 F libc    : Fatal signal 31 (SIGSYS), code 1 (SYS_SECCOMP), syscall 116 in tid 10581 (dmesg), pid 10581 (dmesg)
+02-24 09:10:51.016 10592 10592 F DEBUG   : *** *** *** *** *** *** *** *** *** *** *** *** *** *** *** ***
+02-24 09:10:51.016 10592 10592 F DEBUG   : Build fingerprint: 'samsung/e3qxins/e3q:16/BP2A.250605.031.A3/S928BXXS4CZA1:user/release-keys'
+02-24 09:10:51.016 10592 10592 F DEBUG   : Revision: '13'
+02-24 09:10:51.016 10592 10592 F DEBUG   : ABI: 'arm64'
+02-24 09:10:51.016 10592 10592 F DEBUG   : Processor: '1'
+02-24 09:10:51.016 10592 10592 F DEBUG   : Timestamp: 2026-02-24 09:10:50.978475572+0530
+02-24 09:10:51.016 10592 10592 F DEBUG   : Process uptime: 1s
+02-24 09:10:51.016 10592 10592 F DEBUG   : Cmdline: dmesg
+02-24 09:10:51.016 10592 10592 F DEBUG   : pid: 10581, tid: 10581, name: dmesg  >>> dmesg <<<
+02-24 09:10:51.016 10592 10592 F DEBUG   : uid: 10379
+02-24 09:10:51.016 10592 10592 F DEBUG   : tagged_addr_ctrl: 0000000000000001 (PR_TAGGED_ADDR_ENABLE)
+02-24 09:10:51.016 10592 10592 F DEBUG   : pac_enabled_keys: 000000000000000f (PR_PAC_APIAKEY, PR_PAC_APIBKEY, PR_PAC_APDAKEY, PR_PAC_APDBKEY)
+02-24 09:10:51.016 10592 10592 F DEBUG   : signal 31 (SIGSYS), code 1 (SYS_SECCOMP), fault addr --------
+02-24 09:10:51.016 10592 10592 F DEBUG   : Cause: seccomp prevented call to disallowed arm64 system call 116
+02-24 09:10:51.016 10592 10592 F DEBUG   :     x0  000000000000000a  x1  0000000000000000  x2  0000000000000000  x3  0000000000000000
+02-24 09:10:51.016 10592 10592 F DEBUG   :     x4  0000007fc3cb43e1  x5  0000000000000004  x6  0000000000000101  x7  2d796c6e6f280067
+02-24 09:10:51.016 10592 10592 F DEBUG   :     x8  0000000000000074  x9  0ab872e41226245d  x10 ffffff80ffffffd0  x11 02000074eb010020
+02-24 09:10:51.016 10592 10592 F DEBUG   :     x12 0000000000000000  x13 0000000000000000  x14 0000000000000000  x15 0000000000000202
+02-24 09:10:51.016 10592 10592 F DEBUG   :     x16 00000056a9994170  x17 00000075eb5b2cc0  x18 00000075f018c000  x19 0000000000000000
+02-24 09:10:51.016 10592 10592 F DEBUG   :     x20 0000000000000000  x21 00000075ef679fc0  x22 00000056a999a000  x23 00000075ef679fc0
+02-24 09:10:51.016 10592 10592 F DEBUG   :     x24 00000056a999a000  x25 00000056a999a000  x26 00000056a9998018  x27 0000007fc3cb4550
+02-24 09:10:51.016 10592 10592 F DEBUG   :     x28 00000056a999a000  x29 0000007fc3cb43f0
+02-24 09:10:51.016 10592 10592 F DEBUG   :     lr  00000056a996bb10  sp  0000007fc3cb23e0  pc  00000075eb5b2ccc  pst 0000000060001000
+02-24 09:10:51.016 10592 10592 F DEBUG   : 5 total frames
+02-24 09:10:51.016 10592 10592 F DEBUG   : backtrace:
+02-24 09:10:51.016 10592 10592 F DEBUG   :       #00 pc 00000000000d8ccc  /apex/com.android.runtime/lib64/bionic/libc.so (klogctl+12) (BuildId: 6a50862a1672da0b4251317f62857e71)
+02-24 09:10:51.016 10592 10592 F DEBUG   :       #01 pc 000000000005fb0c  /system/bin/toybox (dmesg_main+460) (BuildId: 11e9e294823a826f282460bffa963b8a)
+02-24 09:10:51.016 10592 10592 F DEBUG   :       #02 pc 0000000000039af8  /system/bin/toybox (toybox_main+644) (BuildId: 11e9e294823a826f282460bffa963b8a)
+02-24 09:10:51.016 10592 10592 F DEBUG   :       #03 pc 000000000003a220  /system/bin/toybox (main+96) (BuildId: 11e9e294823a826f282460bffa963b8a)
+02-24 09:10:51.016 10592 10592 F DEBUG   :       #04 pc 000000000006a5e4  /apex/com.android.runtime/lib64/bionic/libc.so (__libc_init+124) (BuildId: 6a50862a1672da0b4251317f62857e71)
+02-24 10:31:57.275 26137 26137 E AndroidRuntime: FATAL EXCEPTION: main
+02-24 10:31:57.275 26137 26137 E AndroidRuntime: Process: com.simats.mentivex, PID: 26137
+02-24 10:31:57.275 26137 26137 E AndroidRuntime: android.view.InflateException: Binary XML file line #108 in com.simats.mentivex:layout/item_mentor_request: Binary XML file line #108 in com.simats.mentivex:layout/item_mentor_request: Error inflating class <unknown>
+02-24 10:31:57.275 26137 26137 E AndroidRuntime: Caused by: android.view.InflateException: Binary XML file line #108 in com.simats.mentivex:layout/item_mentor_request: Error inflating class <unknown>
+02-24 10:31:57.275 26137 26137 E AndroidRuntime: Caused by: java.lang.reflect.InvocationTargetException
+02-24 10:31:57.275 26137 26137 E AndroidRuntime: 	at java.lang.reflect.Constructor.newInstance0(Native Method)
+02-24 10:31:57.275 26137 26137 E AndroidRuntime: 	at java.lang.reflect.Constructor.newInstance(Constructor.java:343)
+02-24 10:31:57.275 26137 26137 E AndroidRuntime: 	at android.view.LayoutInflater.createView(LayoutInflater.java:759)
+02-24 10:31:57.275 26137 26137 E AndroidRuntime: 	at android.view.LayoutInflater.createViewFromTag(LayoutInflater.java:911)
+02-24 10:31:57.275 26137 26137 E AndroidRuntime: 	at android.view.LayoutInflater.createViewFromTag(LayoutInflater.java:866)
+02-24 10:31:57.275 26137 26137 E AndroidRuntime: 	at android.view.LayoutInflater.rInflate(LayoutInflater.java:1028)
+02-24 10:31:57.275 26137 26137 E AndroidRuntime: 	at android.view.LayoutInflater.rInflateChildren(LayoutInflater.java:989)
+02-24 10:31:57.275 26137 26137 E AndroidRuntime: 	at android.view.LayoutInflater.rInflate(LayoutInflater.java:1031)
+02-24 10:31:57.275 26137 26137 E AndroidRuntime: 	at android.view.LayoutInflater.rInflateChildren(LayoutInflater.java:989)
+02-24 10:31:57.275 26137 26137 E AndroidRuntime: 	at android.view.LayoutInflater.rInflate(LayoutInflater.java:1031)
+02-24 10:31:57.275 26137 26137 E AndroidRuntime: 	at android.view.LayoutInflater.rInflateChildren(LayoutInflater.java:989)
+02-24 10:31:57.275 26137 26137 E AndroidRuntime: 	at android.view.LayoutInflater.inflate(LayoutInflater.java:577)
+02-24 10:31:57.275 26137 26137 E AndroidRuntime: 	at android.view.LayoutInflater.inflate(LayoutInflater.java:468)
+02-24 10:31:57.275 26137 26137 E AndroidRuntime: 	at com.simats.mentivex.MentorRequestsActivity$fetchPendingRequests$1.onResponse(MentorRequestsActivity.kt:54)
+02-24 10:31:57.275 26137 26137 E AndroidRuntime: 	at retrofit2.DefaultCallAdapterFactory$ExecutorCallbackCall$1.lambda$onResponse$0$retrofit2-DefaultCallAdapterFactory$ExecutorCallbackCall$1(DefaultCallAdapterFactory.java:89)
+02-24 10:31:57.275 26137 26137 E AndroidRuntime: 	at retrofit2.DefaultCallAdapterFactory$ExecutorCallbackCall$1$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+02-24 10:31:57.275 26137 26137 E AndroidRuntime: 	at android.os.Handler.handleCallback(Handler.java:995)
+02-24 10:31:57.275 26137 26137 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:103)
+02-24 10:31:57.275 26137 26137 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:273)
+02-24 10:31:57.275 26137 26137 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:363)
+02-24 10:31:57.275 26137 26137 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:10060)
+02-24 10:31:57.275 26137 26137 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+02-24 10:31:57.275 26137 26137 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:632)
+02-24 10:31:57.275 26137 26137 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:975)
+02-24 10:31:57.275 26137 26137 E AndroidRuntime: Caused by: java.lang.IllegalArgumentException: The style on this component requires your app theme to be Theme.MaterialComponents (or a descendant).
+02-24 10:31:57.275 26137 26137 E AndroidRuntime: 	at com.google.android.material.internal.ThemeEnforcement.checkTheme(ThemeEnforcement.java:247)
+02-24 10:31:57.275 26137 26137 E AndroidRuntime: 	at com.google.android.material.internal.ThemeEnforcement.checkMaterialTheme(ThemeEnforcement.java:216)
+02-24 10:31:57.275 26137 26137 E AndroidRuntime: 	at com.google.android.material.internal.ThemeEnforcement.checkCompatibleTheme(ThemeEnforcement.java:144)
+02-24 10:31:57.275 26137 26137 E AndroidRuntime: 	at com.google.android.material.internal.ThemeEnforcement.obtainStyledAttributes(ThemeEnforcement.java:76)
+02-24 10:31:57.275 26137 26137 E AndroidRuntime: 	at com.google.android.material.button.MaterialButton.<init>(MaterialButton.java:239)
+02-24 10:31:57.275 26137 26137 E AndroidRuntime: 	at com.google.android.material.button.MaterialButton.<init>(MaterialButton.java:230)
+02-24 10:31:57.275 26137 26137 E AndroidRuntime: 	... 24 more
+02-24 10:35:32.819 27256 27256 E AndroidRuntime: FATAL EXCEPTION: main
+02-24 10:35:32.819 27256 27256 E AndroidRuntime: Process: com.simats.mentivex, PID: 27256
+02-24 10:35:32.819 27256 27256 E AndroidRuntime: android.view.InflateException: Binary XML file line #108 in com.simats.mentivex:layout/item_mentor_request: Binary XML file line #108 in com.simats.mentivex:layout/item_mentor_request: Error inflating class <unknown>
+02-24 10:35:32.819 27256 27256 E AndroidRuntime: Caused by: android.view.InflateException: Binary XML file line #108 in com.simats.mentivex:layout/item_mentor_request: Error inflating class <unknown>
+02-24 10:35:32.819 27256 27256 E AndroidRuntime: Caused by: java.lang.reflect.InvocationTargetException
+02-24 10:35:32.819 27256 27256 E AndroidRuntime: 	at java.lang.reflect.Constructor.newInstance0(Native Method)
+02-24 10:35:32.819 27256 27256 E AndroidRuntime: 	at java.lang.reflect.Constructor.newInstance(Constructor.java:343)
+02-24 10:35:32.819 27256 27256 E AndroidRuntime: 	at android.view.LayoutInflater.createView(LayoutInflater.java:759)
+02-24 10:35:32.819 27256 27256 E AndroidRuntime: 	at android.view.LayoutInflater.createViewFromTag(LayoutInflater.java:911)
+02-24 10:35:32.819 27256 27256 E AndroidRuntime: 	at android.view.LayoutInflater.createViewFromTag(LayoutInflater.java:866)
+02-24 10:35:32.819 27256 27256 E AndroidRuntime: 	at android.view.LayoutInflater.rInflate(LayoutInflater.java:1028)
+02-24 10:35:32.819 27256 27256 E AndroidRuntime: 	at android.view.LayoutInflater.rInflateChildren(LayoutInflater.java:989)
+02-24 10:35:32.819 27256 27256 E AndroidRuntime: 	at android.view.LayoutInflater.rInflate(LayoutInflater.java:1031)
+02-24 10:35:32.819 27256 27256 E AndroidRuntime: 	at android.view.LayoutInflater.rInflateChildren(LayoutInflater.java:989)
+02-24 10:35:32.819 27256 27256 E AndroidRuntime: 	at android.view.LayoutInflater.rInflate(LayoutInflater.java:1031)
+02-24 10:35:32.819 27256 27256 E AndroidRuntime: 	at android.view.LayoutInflater.rInflateChildren(LayoutInflater.java:989)
+02-24 10:35:32.819 27256 27256 E AndroidRuntime: 	at android.view.LayoutInflater.inflate(LayoutInflater.java:577)
+02-24 10:35:32.819 27256 27256 E AndroidRuntime: 	at android.view.LayoutInflater.inflate(LayoutInflater.java:468)
+02-24 10:35:32.819 27256 27256 E AndroidRuntime: 	at com.simats.mentivex.MentorRequestsActivity$fetchPendingRequests$1.onResponse(MentorRequestsActivity.kt:54)
+02-24 10:35:32.819 27256 27256 E AndroidRuntime: 	at retrofit2.DefaultCallAdapterFactory$ExecutorCallbackCall$1.lambda$onResponse$0$retrofit2-DefaultCallAdapterFactory$ExecutorCallbackCall$1(DefaultCallAdapterFactory.java:89)
+02-24 10:35:32.819 27256 27256 E AndroidRuntime: 	at retrofit2.DefaultCallAdapterFactory$ExecutorCallbackCall$1$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+02-24 10:35:32.819 27256 27256 E AndroidRuntime: 	at android.os.Handler.handleCallback(Handler.java:995)
+02-24 10:35:32.819 27256 27256 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:103)
+02-24 10:35:32.819 27256 27256 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:273)
+02-24 10:35:32.819 27256 27256 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:363)
+02-24 10:35:32.819 27256 27256 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:10060)
+02-24 10:35:32.819 27256 27256 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+02-24 10:35:32.819 27256 27256 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:632)
+02-24 10:35:32.819 27256 27256 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:975)
+02-24 10:35:32.819 27256 27256 E AndroidRuntime: Caused by: java.lang.IllegalArgumentException: The style on this component requires your app theme to be Theme.MaterialComponents (or a descendant).
+02-24 10:35:32.819 27256 27256 E AndroidRuntime: 	at com.google.android.material.internal.ThemeEnforcement.checkTheme(ThemeEnforcement.java:247)
+02-24 10:35:32.819 27256 27256 E AndroidRuntime: 	at com.google.android.material.internal.ThemeEnforcement.checkMaterialTheme(ThemeEnforcement.java:216)
+02-24 10:35:32.819 27256 27256 E AndroidRuntime: 	at com.google.android.material.internal.ThemeEnforcement.checkCompatibleTheme(ThemeEnforcement.java:144)
+02-24 10:35:32.819 27256 27256 E AndroidRuntime: 	at com.google.android.material.internal.ThemeEnforcement.obtainStyledAttributes(ThemeEnforcement.java:76)
+02-24 10:35:32.819 27256 27256 E AndroidRuntime: 	at com.google.android.material.button.MaterialButton.<init>(MaterialButton.java:239)
+02-24 10:35:32.819 27256 27256 E AndroidRuntime: 	at com.google.android.material.button.MaterialButton.<init>(MaterialButton.java:230)
+02-24 10:35:32.819 27256 27256 E AndroidRuntime: 	... 24 more
+02-24 10:35:51.259 27720 27720 E AndroidRuntime: FATAL EXCEPTION: main
+02-24 10:35:51.259 27720 27720 E AndroidRuntime: Process: com.simats.mentivex, PID: 27720
+02-24 10:35:51.259 27720 27720 E AndroidRuntime: android.view.InflateException: Binary XML file line #108 in com.simats.mentivex:layout/item_mentor_request: Binary XML file line #108 in com.simats.mentivex:layout/item_mentor_request: Error inflating class <unknown>
+02-24 10:35:51.259 27720 27720 E AndroidRuntime: Caused by: android.view.InflateException: Binary XML file line #108 in com.simats.mentivex:layout/item_mentor_request: Error inflating class <unknown>
+02-24 10:35:51.259 27720 27720 E AndroidRuntime: Caused by: java.lang.reflect.InvocationTargetException
+02-24 10:35:51.259 27720 27720 E AndroidRuntime: 	at java.lang.reflect.Constructor.newInstance0(Native Method)
+02-24 10:35:51.259 27720 27720 E AndroidRuntime: 	at java.lang.reflect.Constructor.newInstance(Constructor.java:343)
+02-24 10:35:51.259 27720 27720 E AndroidRuntime: 	at android.view.LayoutInflater.createView(LayoutInflater.java:759)
+02-24 10:35:51.259 27720 27720 E AndroidRuntime: 	at android.view.LayoutInflater.createViewFromTag(LayoutInflater.java:911)
+02-24 10:35:51.259 27720 27720 E AndroidRuntime: 	at android.view.LayoutInflater.createViewFromTag(LayoutInflater.java:866)
+02-24 10:35:51.259 27720 27720 E AndroidRuntime: 	at android.view.LayoutInflater.rInflate(LayoutInflater.java:1028)
+02-24 10:35:51.259 27720 27720 E AndroidRuntime: 	at android.view.LayoutInflater.rInflateChildren(LayoutInflater.java:989)
+02-24 10:35:51.259 27720 27720 E AndroidRuntime: 	at android.view.LayoutInflater.rInflate(LayoutInflater.java:1031)
+02-24 10:35:51.259 27720 27720 E AndroidRuntime: 	at android.view.LayoutInflater.rInflateChildren(LayoutInflater.java:989)
+02-24 10:35:51.259 27720 27720 E AndroidRuntime: 	at android.view.LayoutInflater.rInflate(LayoutInflater.java:1031)
+02-24 10:35:51.259 27720 27720 E AndroidRuntime: 	at android.view.LayoutInflater.rInflateChildren(LayoutInflater.java:989)
+02-24 10:35:51.259 27720 27720 E AndroidRuntime: 	at android.view.LayoutInflater.inflate(LayoutInflater.java:577)
+02-24 10:35:51.259 27720 27720 E AndroidRuntime: 	at android.view.LayoutInflater.inflate(LayoutInflater.java:468)
+02-24 10:35:51.259 27720 27720 E AndroidRuntime: 	at com.simats.mentivex.MentorRequestsActivity$fetchPendingRequests$1.onResponse(MentorRequestsActivity.kt:54)
+02-24 10:35:51.259 27720 27720 E AndroidRuntime: 	at retrofit2.DefaultCallAdapterFactory$ExecutorCallbackCall$1.lambda$onResponse$0$retrofit2-DefaultCallAdapterFactory$ExecutorCallbackCall$1(DefaultCallAdapterFactory.java:89)
+02-24 10:35:51.259 27720 27720 E AndroidRuntime: 	at retrofit2.DefaultCallAdapterFactory$ExecutorCallbackCall$1$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+02-24 10:35:51.259 27720 27720 E AndroidRuntime: 	at android.os.Handler.handleCallback(Handler.java:995)
+02-24 10:35:51.259 27720 27720 E AndroidRuntime: 	at android.os.Handler.dispatchMessage(Handler.java:103)
+02-24 10:35:51.259 27720 27720 E AndroidRuntime: 	at android.os.Looper.loopOnce(Looper.java:273)
+02-24 10:35:51.259 27720 27720 E AndroidRuntime: 	at android.os.Looper.loop(Looper.java:363)
+02-24 10:35:51.259 27720 27720 E AndroidRuntime: 	at android.app.ActivityThread.main(ActivityThread.java:10060)
+02-24 10:35:51.259 27720 27720 E AndroidRuntime: 	at java.lang.reflect.Method.invoke(Native Method)
+02-24 10:35:51.259 27720 27720 E AndroidRuntime: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:632)
+02-24 10:35:51.259 27720 27720 E AndroidRuntime: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:975)
+02-24 10:35:51.259 27720 27720 E AndroidRuntime: Caused by: java.lang.IllegalArgumentException: The style on this component requires your app theme to be Theme.MaterialComponents (or a descendant).
+02-24 10:35:51.259 27720 27720 E AndroidRuntime: 	at com.google.android.material.internal.ThemeEnforcement.checkTheme(ThemeEnforcement.java:247)
+02-24 10:35:51.259 27720 27720 E AndroidRuntime: 	at com.google.android.material.internal.ThemeEnforcement.checkMaterialTheme(ThemeEnforcement.java:216)
+02-24 10:35:51.259 27720 27720 E AndroidRuntime: 	at com.google.android.material.internal.ThemeEnforcement.checkCompatibleTheme(ThemeEnforcement.java:144)
+02-24 10:35:51.259 27720 27720 E AndroidRuntime: 	at com.google.android.material.internal.ThemeEnforcement.obtainStyledAttributes(ThemeEnforcement.java:76)
+02-24 10:35:51.259 27720 27720 E AndroidRuntime: 	at com.google.android.material.button.MaterialButton.<init>(MaterialButton.java:239)
+02-24 10:35:51.259 27720 27720 E AndroidRuntime: 	at com.google.android.material.button.MaterialButton.<init>(MaterialButton.java:230)
+02-24 10:35:51.259 27720 27720 E AndroidRuntime: 	... 24 more

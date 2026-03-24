@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html class="h-full bg-slate-50" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Connection Requests - LearnDash</title>
+    <!-- Google Fonts: Roboto -->
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&amp;display=swap" rel="stylesheet"/>
+    <!-- Tailwind CSS v3 CDN -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            deepBlue: '#1E3A8A',
+                            sidebarBlue: '#2D3482',
+                            cyanAccent: '#06B6D4',
+                            grayText: '#64748B',
+                            bgLight: '#F8FAFC',
+                            successGreen: '#10B981'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Roboto', 'sans-serif'],
+                    },
+                    borderRadius: {
+                        'card': '16px',
+                    }
+                }
+            }
+        }
+    </script>
+    <style data-purpose="custom-layouts">
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8FAFC;
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, #1e3a8a 0%, #312e81 100%);
+        }
+        .card-shadow {
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+        }
+        #sidebar {
+            transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        #main-content {
+            transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .sidebar-collapsed {
+            width: 80px !important;
+        }
+        .sidebar-collapsed .nav-text, 
+        .sidebar-collapsed .logo-text,
+        .sidebar-collapsed .sidebar-footer-text {
+            display: none;
+        }
+        @media (max-width: 1024px) {
+            #sidebar {
+                transform: translateX(-100%);
+            }
+            #sidebar.mobile-open {
+                transform: translateX(0);
+                width: 280px !important;
+            }
+            #main-content {
+                margin-left: 0 !important;
+            }
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+</head>
+<body class="h-full overflow-hidden flex">
+<!-- BEGIN: Sidebar -->
+<aside class="fixed inset-y-0 left-0 z-50 w-64 hero-gradient text-white flex flex-col transition-all duration-300" id="sidebar">
+    <div class="h-16 flex items-center px-6 border-b border-white/10 shrink-0">
+        <img src="assets/logo.png" alt="Mentivex Logo" class="w-8 h-8 object-contain shrink-0 filter brightness-0 invert">
+        <span class="ml-3 text-xl font-bold logo-text truncate">Mentivex</span>
+    </div>
+    <nav class="flex-1 px-4 py-6 space-y-2 overflow-y-auto" data-purpose="sidebar-nav">
+        <a class="flex items-center px-3 py-3 hover:bg-white/5 rounded-xl text-blue-100 hover:text-white group transition-colors" href="mentor_home.html" title="Dashboard">
+            <span class="material-symbols-outlined text-white/70 group-hover:text-white">home</span>
+            <span class="ml-3 font-medium nav-text">Dashboard</span>
+        </a>
+        <a class="flex items-center px-3 py-3 bg-white/10 rounded-xl text-white group transition-colors" href="requests.html" title="Requests">
+            <span class="material-symbols-outlined text-white/70 group-hover:text-white">inbox</span>
+            <span class="ml-3 font-medium nav-text">Requests</span>
+        </a>
+        <a class="flex items-center px-3 py-3 hover:bg-white/5 rounded-xl text-blue-100 hover:text-white group transition-colors" href="mentor_chat.html" title="Messages">
+            <span class="material-symbols-outlined text-white/70 group-hover:text-white">chat_bubble</span>
+            <span class="ml-3 font-medium nav-text">Messages</span>
+        </a>
+        <a class="flex items-center px-3 py-3 hover:bg-white/5 rounded-xl text-blue-100 hover:text-white group transition-colors" href="mentor_profile.html" title="Profile">
+            <span class="material-symbols-outlined text-white/70 group-hover:text-white">person</span>
+            <span class="ml-3 font-medium nav-text">Profile</span>
+        </a>
+    </nav>
+    <div class="p-4 border-t border-white/10">
+        <button class="w-full flex items-center px-3 py-3 hover:bg-white/5 rounded-xl text-blue-100 hover:text-white transition-colors" id="sidebarToggle">
+            <span class="material-symbols-outlined text-white/70">menu_open</span>
+            <span class="ml-3 font-medium sidebar-footer-text">Collapse</span>
+        </button>
+    </div>
+</aside>
+<!-- END: Sidebar -->
+<!-- BEGIN: Main Content Container -->
+<div class="flex-1 flex flex-col ml-64 transition-all duration-300" id="main-content">
+    <main class="flex-1 overflow-y-auto bg-brand-bgLight">
+        <!-- BEGIN: Header Section -->
+        <header class="hero-gradient text-white pt-16 pb-32 px-10 relative overflow-hidden" data-purpose="main-header">
+            <div class="max-w-6xl mx-auto flex justify-between items-start relative z-10">
+                <div>
+                    <h1 class="text-3xl font-bold">Connection Requests</h1>
+                    <p class="text-white/70 mt-2 text-lg">Review and accept new mentees</p>
+                </div>
+                <div class="flex items-center gap-4">
+                    <img id="imgMentorProfile" alt="Mentor Avatar" class="w-14 h-14 rounded-full border-2 border-white/20 object-cover" src="https://via.placeholder.com/150"/>
+                </div>
+            </div>
+        </header>
+        <!-- END: Header Section -->
+        <!-- BEGIN: Dashboard Body -->
+        <div class="max-w-6xl mx-auto w-full px-10 -mt-16 pb-12 space-y-8 relative z-20">
+            <!-- Requests Grid -->
+            <div id="connectionRequestsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Dynamic Request Cards will be injected here -->
+            </div>
+
+            <!-- Empty State -->
+            <div id="tvNoRequests" class="mt-12 border-2 border-dashed border-slate-300 rounded-xl p-12 text-center hidden">
+                <p class="text-slate-400 font-medium">No pending connection requests right now.</p>
+            </div>
+        </div>
+    </main>
+</div>
+<script>
+    const API_BASE_URL = window.location.hostname ? `http://${window.location.hostname}:5000` : 'http://localhost:5000';
+    const email = localStorage.getItem('mentivex_email');
+    const photo = localStorage.getItem('mentivex_photo');
+
+    document.addEventListener('DOMContentLoaded', () => {
+        if (!email) {
+            window.location.href = 'signin.html';
+            return;
+        }
+        initSidebarLogic();
+        if (photo && photo !== 'null' && photo !== 'undefined' && photo.trim() !== '') {
+            document.getElementById('imgMentorProfile').src = photo.startsWith('data:') ? photo : `data:image/png;base64,${photo}`;
+        } else {
+            document.getElementById('imgMentorProfile').src = "assets/avatar_placeholder.png";
+        }
+        fetchRequests();
+    });
+
+    function initSidebarLogic() {
+        const sidebar = document.getElementById('sidebar');
+        const mainContent = document.getElementById('main-content');
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        const toggleIcon = sidebarToggle.querySelector('.material-symbols-outlined');
+        const toggleText = sidebarToggle.querySelector('.sidebar-footer-text');
+
+        sidebarToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('sidebar-collapsed');
+            if (sidebar.classList.contains('sidebar-collapsed')) {
+                mainContent.classList.remove('ml-64');
+                mainContent.classList.add('ml-20');
+                toggleIcon.innerText = 'menu';
+                toggleText.innerText = 'Expand';
+            } else {
+                mainContent.classList.remove('ml-20');
+                mainContent.classList.add('ml-64');
+                toggleIcon.innerText = 'menu_open';
+                toggleText.innerText = 'Collapse';
+            }
+        });
+    }
+
+    async function fetchRequests() {
+        try {
+            const res = await fetch(`${API_BASE_URL}/get-requests?email=${email}&role=mentor`);
+            const data = await res.json();
+            if (data.status === 'success') {
+                const pending = (data.requests || []).filter(r => r.status === 'PENDING');
+                renderRequests(pending);
+            }
+        } catch (err) {
+            console.error("Fetch Requests Error:", err);
+        }
+    }
+
+    function renderRequests(requests) {
+        const container = document.getElementById('connectionRequestsGrid');
+        const emptyState = document.getElementById('tvNoRequests');
+        container.innerHTML = '';
+        
+        if (requests.length === 0) {
+            emptyState.classList.remove('hidden');
+            return;
+        }
+        
+        emptyState.classList.add('hidden');
+        requests.forEach(req => {
+            const rawGoal = req.student_goal || 'Learning';
+            const cleanGoal = rawGoal.replace('Goal: ', '').replace('Idea: ', '');
+            const status = req.student_role || 'Student';
+            
+            const card = document.createElement('div');
+            card.className = "bg-white rounded-xl card-shadow p-6 border border-gray-100 flex flex-col hover:border-brand-cyanAccent/20 transition-all";
+            card.innerHTML = `
+                <div class="flex items-start justify-between mb-4">
+                    <div class="flex items-center gap-4">
+                        <img alt="" class="w-16 h-16 rounded-full object-cover border-2 border-slate-50" 
+                             src="${req.student_photo ? (req.student_photo.startsWith('data:') ? req.student_photo : 'data:image/png;base64,'+req.student_photo) : 'assets/avatar_placeholder.png'}"
+                             onerror="this.src='assets/avatar_placeholder.png'"/>
+                        <div>
+                            <h3 class="font-bold text-gray-900 text-lg">${req.student_name || req.student_email.split('@')[0]}</h3>
+                            <span class="inline-block px-2.5 py-0.5 bg-blue-50 text-brand-sidebarBlue text-[11px] font-bold rounded-md uppercase tracking-wider">New Mentee</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="mb-6 flex-1 space-y-3">
+                    <div>
+                        <p class="text-[14px] text-slate-700 font-semibold leading-tight">Goal: ${cleanGoal}</p>
+                        <p class="text-[13px] text-slate-500 mt-1">Current Status: ${status}</p>
+                    </div>
+                    <p class="text-[13px] text-gray-500 italic leading-relaxed bg-slate-50/50 p-3 rounded-xl border border-slate-100/50">
+                        "Seeking guidance on mentorship and career transition."
+                    </p>
+                </div>
+                <div class="flex gap-3 pt-4 border-t border-gray-50 mt-auto">
+                    <button onclick="updateRequestStatus(${req.id}, 'DECLINED')" class="flex-1 py-2.5 px-4 bg-slate-100 text-slate-600 hover:bg-slate-200 font-bold rounded-xl transition-all">
+                        Decline
+                    </button>
+                    <button onclick="updateRequestStatus(${req.id}, 'ACCEPTED')" class="flex-1 py-2.5 px-4 bg-brand-deepBlue hover:bg-brand-sidebarBlue text-white font-bold rounded-xl transition-all shadow-md shadow-blue-100">
+                        Accept
+                    </button>
+                </div>
+            `;
+            container.appendChild(card);
+        });
+    }
+
+    async function updateRequestStatus(requestId, status) {
+        try {
+            const res = await fetch(`${API_BASE_URL}/update-request`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ request_id: requestId, status: status })
+            });
+            const data = await res.json();
+            if (data.status === 'success') {
+                fetchRequests();
+            } else {
+                alert("Failed to update status.");
+            }
+        } catch (err) {
+            console.error("Update Status Error:", err);
+        }
+    }
+
+</script>
+</body>
+</html>

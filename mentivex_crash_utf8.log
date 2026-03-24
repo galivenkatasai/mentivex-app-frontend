@@ -1,0 +1,119 @@
+﻿--------- beginning of crash
+E/AndroidRuntime(11041): FATAL EXCEPTION: main
+E/AndroidRuntime(11041): Process: com.simats.mentivex, PID: 11041
+E/AndroidRuntime(11041): java.lang.NullPointerException: Parameter specified as non-null is null: method com.simats.mentivex.Mentor.copy, parameter requestStatus
+E/AndroidRuntime(11041): 	at com.simats.mentivex.Mentor.copy(Unknown Source:29)
+E/AndroidRuntime(11041): 	at com.simats.mentivex.Mentor.copy$default(Unknown Source:57)
+E/AndroidRuntime(11041): 	at com.simats.mentivex.MentorsActivity.calculateScoresAndPopulate(MentorsActivity.kt:125)
+E/AndroidRuntime(11041): 	at com.simats.mentivex.MentorsActivity.access$calculateScoresAndPopulate(MentorsActivity.kt:44)
+E/AndroidRuntime(11041): 	at com.simats.mentivex.MentorsActivity$fetchMentors$1.onResponse(MentorsActivity.kt:75)
+E/AndroidRuntime(11041): 	at retrofit2.DefaultCallAdapterFactory$ExecutorCallbackCall$1.lambda$onResponse$0$retrofit2-DefaultCallAdapterFactory$ExecutorCallbackCall$1(DefaultCallAdapterFactory.java:89)
+E/AndroidRuntime(11041): 	at retrofit2.DefaultCallAdapterFactory$ExecutorCallbackCall$1$$ExternalSyntheticLambda0.run(D8$$SyntheticClass:0)
+E/AndroidRuntime(11041): 	at android.os.Handler.handleCallback(Handler.java:995)
+E/AndroidRuntime(11041): 	at android.os.Handler.dispatchMessage(Handler.java:103)
+E/AndroidRuntime(11041): 	at android.os.Looper.loopOnce(Looper.java:273)
+E/AndroidRuntime(11041): 	at android.os.Looper.loop(Looper.java:363)
+E/AndroidRuntime(11041): 	at android.app.ActivityThread.main(ActivityThread.java:10060)
+E/AndroidRuntime(11041): 	at java.lang.reflect.Method.invoke(Native Method)
+E/AndroidRuntime(11041): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:632)
+E/AndroidRuntime(11041): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:975)
+E/AndroidRuntime(17927): FATAL EXCEPTION: main
+E/AndroidRuntime(17927): Process: com.simats.mentivex, PID: 17927
+E/AndroidRuntime(17927): java.lang.RuntimeException: Unable to start activity ComponentInfo{com.simats.mentivex/com.simats.mentivex.ChatActivity}: java.lang.NullPointerException
+E/AndroidRuntime(17927): 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4710)
+E/AndroidRuntime(17927): 	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4941)
+E/AndroidRuntime(17927): 	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:222)
+E/AndroidRuntime(17927): 	at android.app.servertransaction.TransactionExecutor.executeNonLifecycleItem(TransactionExecutor.java:133)
+E/AndroidRuntime(17927): 	at android.app.servertransaction.TransactionExecutor.executeTransactionItems(TransactionExecutor.java:103)
+E/AndroidRuntime(17927): 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:80)
+E/AndroidRuntime(17927): 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:3150)
+E/AndroidRuntime(17927): 	at android.os.Handler.dispatchMessage(Handler.java:110)
+E/AndroidRuntime(17927): 	at android.os.Looper.loopOnce(Looper.java:273)
+E/AndroidRuntime(17927): 	at android.os.Looper.loop(Looper.java:363)
+E/AndroidRuntime(17927): 	at android.app.ActivityThread.main(ActivityThread.java:10060)
+E/AndroidRuntime(17927): 	at java.lang.reflect.Method.invoke(Native Method)
+E/AndroidRuntime(17927): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:632)
+E/AndroidRuntime(17927): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:975)
+E/AndroidRuntime(17927): Caused by: java.lang.NullPointerException
+E/AndroidRuntime(17927): 	at com.simats.mentivex.ChatActivity.loadConnectionStatus(ChatActivity.kt:64)
+E/AndroidRuntime(17927): 	at com.simats.mentivex.ChatActivity.onCreate(ChatActivity.kt:57)
+E/AndroidRuntime(17927): 	at android.app.Activity.performCreate(Activity.java:9519)
+E/AndroidRuntime(17927): 	at android.app.Activity.performCreate(Activity.java:9488)
+E/AndroidRuntime(17927): 	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1524)
+E/AndroidRuntime(17927): 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4692)
+E/AndroidRuntime(17927): 	... 13 more
+E/AndroidRuntime(19909): FATAL EXCEPTION: main
+E/AndroidRuntime(19909): Process: com.simats.mentivex, PID: 19909
+E/AndroidRuntime(19909): java.lang.RuntimeException: Unable to start activity ComponentInfo{com.simats.mentivex/com.simats.mentivex.ChatActivity}: java.lang.NullPointerException
+E/AndroidRuntime(19909): 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4710)
+E/AndroidRuntime(19909): 	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4941)
+E/AndroidRuntime(19909): 	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:222)
+E/AndroidRuntime(19909): 	at android.app.servertransaction.TransactionExecutor.executeNonLifecycleItem(TransactionExecutor.java:133)
+E/AndroidRuntime(19909): 	at android.app.servertransaction.TransactionExecutor.executeTransactionItems(TransactionExecutor.java:103)
+E/AndroidRuntime(19909): 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:80)
+E/AndroidRuntime(19909): 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:3150)
+E/AndroidRuntime(19909): 	at android.os.Handler.dispatchMessage(Handler.java:110)
+E/AndroidRuntime(19909): 	at android.os.Looper.loopOnce(Looper.java:273)
+E/AndroidRuntime(19909): 	at android.os.Looper.loop(Looper.java:363)
+E/AndroidRuntime(19909): 	at android.app.ActivityThread.main(ActivityThread.java:10060)
+E/AndroidRuntime(19909): 	at java.lang.reflect.Method.invoke(Native Method)
+E/AndroidRuntime(19909): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:632)
+E/AndroidRuntime(19909): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:975)
+E/AndroidRuntime(19909): Caused by: java.lang.NullPointerException
+E/AndroidRuntime(19909): 	at com.simats.mentivex.ChatActivity.loadConnectionStatus(ChatActivity.kt:64)
+E/AndroidRuntime(19909): 	at com.simats.mentivex.ChatActivity.onCreate(ChatActivity.kt:57)
+E/AndroidRuntime(19909): 	at android.app.Activity.performCreate(Activity.java:9519)
+E/AndroidRuntime(19909): 	at android.app.Activity.performCreate(Activity.java:9488)
+E/AndroidRuntime(19909): 	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1524)
+E/AndroidRuntime(19909): 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4692)
+E/AndroidRuntime(19909): 	... 13 more
+E/AndroidRuntime(23313): FATAL EXCEPTION: main
+E/AndroidRuntime(23313): Process: com.simats.mentivex, PID: 23313
+E/AndroidRuntime(23313): java.lang.RuntimeException: Unable to start activity ComponentInfo{com.simats.mentivex/com.simats.mentivex.ChatActivity}: java.lang.NullPointerException
+E/AndroidRuntime(23313): 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4710)
+E/AndroidRuntime(23313): 	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4941)
+E/AndroidRuntime(23313): 	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:222)
+E/AndroidRuntime(23313): 	at android.app.servertransaction.TransactionExecutor.executeNonLifecycleItem(TransactionExecutor.java:133)
+E/AndroidRuntime(23313): 	at android.app.servertransaction.TransactionExecutor.executeTransactionItems(TransactionExecutor.java:103)
+E/AndroidRuntime(23313): 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:80)
+E/AndroidRuntime(23313): 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:3150)
+E/AndroidRuntime(23313): 	at android.os.Handler.dispatchMessage(Handler.java:110)
+E/AndroidRuntime(23313): 	at android.os.Looper.loopOnce(Looper.java:273)
+E/AndroidRuntime(23313): 	at android.os.Looper.loop(Looper.java:363)
+E/AndroidRuntime(23313): 	at android.app.ActivityThread.main(ActivityThread.java:10060)
+E/AndroidRuntime(23313): 	at java.lang.reflect.Method.invoke(Native Method)
+E/AndroidRuntime(23313): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:632)
+E/AndroidRuntime(23313): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:975)
+E/AndroidRuntime(23313): Caused by: java.lang.NullPointerException
+E/AndroidRuntime(23313): 	at com.simats.mentivex.ChatActivity.loadConnectionStatus(ChatActivity.kt:63)
+E/AndroidRuntime(23313): 	at com.simats.mentivex.ChatActivity.onCreate(ChatActivity.kt:57)
+E/AndroidRuntime(23313): 	at android.app.Activity.performCreate(Activity.java:9519)
+E/AndroidRuntime(23313): 	at android.app.Activity.performCreate(Activity.java:9488)
+E/AndroidRuntime(23313): 	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1524)
+E/AndroidRuntime(23313): 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4692)
+E/AndroidRuntime(23313): 	... 13 more
+E/AndroidRuntime(24489): FATAL EXCEPTION: main
+E/AndroidRuntime(24489): Process: com.simats.mentivex, PID: 24489
+E/AndroidRuntime(24489): java.lang.RuntimeException: Unable to start activity ComponentInfo{com.simats.mentivex/com.simats.mentivex.ChatActivity}: java.lang.NullPointerException
+E/AndroidRuntime(24489): 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4710)
+E/AndroidRuntime(24489): 	at android.app.ActivityThread.handleLaunchActivity(ActivityThread.java:4941)
+E/AndroidRuntime(24489): 	at android.app.servertransaction.LaunchActivityItem.execute(LaunchActivityItem.java:222)
+E/AndroidRuntime(24489): 	at android.app.servertransaction.TransactionExecutor.executeNonLifecycleItem(TransactionExecutor.java:133)
+E/AndroidRuntime(24489): 	at android.app.servertransaction.TransactionExecutor.executeTransactionItems(TransactionExecutor.java:103)
+E/AndroidRuntime(24489): 	at android.app.servertransaction.TransactionExecutor.execute(TransactionExecutor.java:80)
+E/AndroidRuntime(24489): 	at android.app.ActivityThread$H.handleMessage(ActivityThread.java:3150)
+E/AndroidRuntime(24489): 	at android.os.Handler.dispatchMessage(Handler.java:110)
+E/AndroidRuntime(24489): 	at android.os.Looper.loopOnce(Looper.java:273)
+E/AndroidRuntime(24489): 	at android.os.Looper.loop(Looper.java:363)
+E/AndroidRuntime(24489): 	at android.app.ActivityThread.main(ActivityThread.java:10060)
+E/AndroidRuntime(24489): 	at java.lang.reflect.Method.invoke(Native Method)
+E/AndroidRuntime(24489): 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:632)
+E/AndroidRuntime(24489): 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:975)
+E/AndroidRuntime(24489): Caused by: java.lang.NullPointerException
+E/AndroidRuntime(24489): 	at com.simats.mentivex.ChatActivity.loadConnectionStatus(ChatActivity.kt:64)
+E/AndroidRuntime(24489): 	at com.simats.mentivex.ChatActivity.onCreate(ChatActivity.kt:57)
+E/AndroidRuntime(24489): 	at android.app.Activity.performCreate(Activity.java:9519)
+E/AndroidRuntime(24489): 	at android.app.Activity.performCreate(Activity.java:9488)
+E/AndroidRuntime(24489): 	at android.app.Instrumentation.callActivityOnCreate(Instrumentation.java:1524)
+E/AndroidRuntime(24489): 	at android.app.ActivityThread.performLaunchActivity(ActivityThread.java:4692)
+E/AndroidRuntime(24489): 	... 13 more

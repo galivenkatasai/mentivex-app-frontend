@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Messages | Mentivex</title>
+    <!-- Tailwind CSS v3 CDN -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Google Fonts: Inter & Roboto -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Material Symbols for Sidebar Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #F8FAFC;
+        }
+        .hero-gradient {
+            background: linear-gradient(135deg, #1e3a8a 0%, #312e81 100%);
+        }
+        .card-shadow {
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+        }
+        #sidebar {
+            transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        #main-content {
+            transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .sidebar-collapsed {
+            width: 80px !important;
+        }
+        .sidebar-collapsed .nav-text, 
+        .sidebar-collapsed .logo-text,
+        .sidebar-collapsed .sidebar-footer-text {
+            display: none;
+        }
+        @media (max-width: 1024px) {
+            #sidebar {
+                transform: translateX(-100%);
+            }
+            #sidebar.mobile-open {
+                transform: translateX(0);
+                width: 280px !important;
+            }
+            #main-content {
+                margin-left: 0 !important;
+            }
+        }
+
+        /* Android Parity Styles */
+        .chat-header-bg {
+            background-color: #1E3A8A;
+            padding: 40px 32px;
+        }
+        .avatar-dashed-border {
+            border: 2px dashed #93C5FD;
+            border-radius: 50%;
+            padding: 2px;
+        }
+    </style>
+</head>
+<body class="min-h-screen flex">
+    <!-- Sidebar -->
+    <aside class="fixed inset-y-0 left-0 z-50 w-64 hero-gradient text-white flex flex-col transition-all duration-300" id="sidebar">
+        <div class="h-16 flex items-center px-6 border-b border-white/10 shrink-0">
+            <img src="assets/logo.png" alt="Mentivex Logo" class="w-8 h-8 object-contain shrink-0 filter brightness-0 invert">
+            <span class="ml-3 text-xl font-bold logo-text truncate">Mentivex</span>
+        </div>
+        <nav class="flex-1 px-4 py-6 space-y-2 overflow-y-auto">
+            <a class="flex items-center px-3 py-3 hover:bg-white/5 rounded-xl text-blue-100 hover:text-white group transition-colors" href="home.html" title="Home">
+                <span class="material-symbols-outlined text-white/70 group-hover:text-white">home</span>
+                <span class="ml-3 font-medium nav-text">Home</span>
+            </a>
+            <a class="flex items-center px-3 py-3 hover:bg-white/5 rounded-xl text-blue-100 hover:text-white group transition-colors" href="roadmap.html" title="Roadmap">
+                <span class="material-symbols-outlined text-white/70 group-hover:text-white">route</span>
+                <span class="ml-3 font-medium nav-text">Roadmap</span>
+            </a>
+            <a class="flex items-center px-3 py-3 hover:bg-white/5 rounded-xl text-blue-100 hover:text-white group transition-colors" href="mentors.html" title="Mentors">
+                <span class="material-symbols-outlined text-white/70 group-hover:text-white">groups</span>
+                <span class="ml-3 font-medium nav-text">Mentors</span>
+            </a>
+            <a class="flex items-center px-3 py-3 bg-white/10 rounded-xl text-white group transition-colors" href="chat.html" title="Chat">
+                <span class="material-symbols-outlined text-white/70 group-hover:text-white">chat_bubble</span>
+                <span class="ml-3 font-medium nav-text">Chat</span>
+            </a>
+            <a class="flex items-center px-3 py-3 hover:bg-white/5 rounded-xl text-blue-100 hover:text-white group transition-colors" href="profile.html" title="Profile">
+                <span class="material-symbols-outlined text-white/70 group-hover:text-white">person</span>
+                <span class="ml-3 font-medium nav-text">Profile</span>
+            </a>
+        </nav>
+        <div class="p-4 border-t border-white/10">
+            <button class="w-full flex items-center px-3 py-3 hover:bg-white/5 rounded-xl text-blue-100 hover:text-white transition-colors" id="sidebarToggle">
+                <span class="material-symbols-outlined text-white/70">menu_open</span>
+                <span class="ml-3 font-medium sidebar-footer-text">Collapse</span>
+            </button>
+        </div>
+    </aside>
+
+    <div class="flex-1 flex flex-col ml-64 transition-all duration-300" id="main-content">
+        <!-- Dashboard Header (Mobile) -->
+        <header class="h-16 flex items-center justify-between px-8 bg-white border-b border-gray-100 sticky top-0 z-40 lg:hidden">
+            <button class="p-2 -ml-2 text-gray-400 hover:text-gray-600" id="mobileMenuToggle">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path></svg>
+            </button>
+            <div class="flex items-center">
+                <img src="assets/logo.png" alt="Logo" class="w-6 h-6 object-contain">
+                <span class="ml-2 font-bold text-blue-900">Mentivex</span>
+            </div>
+            <div class="w-10"></div>
+        </header>
+
+        <main class="flex-1 overflow-y-auto">
+            <!-- Android Style Header -->
+            <div class="chat-header-bg text-white">
+                <h1 class="text-3xl font-bold">Messages</h1>
+                <p class="text-blue-200 mt-2">Stay connected with your mentors</p>
+            </div>
+
+            <div class="max-w-3xl mx-auto px-6 py-8">
+                <div id="rvStudentRequests" class="space-y-4">
+                    <!-- Dynamically populated -->
+                    <div class="flex items-center justify-center py-20 animate-pulse">
+                        <p class="text-gray-400">Loading conversations...</p>
+                    </div>
+                </div>
+
+                <div id="layoutEmptyState" class="hidden flex-col items-center justify-center py-20 text-center">
+                    <span class="material-symbols-outlined text-6xl text-gray-200 mb-4"></span>
+                    <p class="text-gray-500 font-medium">No mentor requests yet.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Sidebar Logic
+        const sidebar = document.getElementById('sidebar');
+        const mainContent = document.getElementById('main-content');
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+        const toggleIcon = sidebarToggle.querySelector('.material-symbols-outlined');
+        const toggleText = sidebarToggle.querySelector('.sidebar-footer-text');
+
+        sidebarToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('sidebar-collapsed');
+            if (sidebar.classList.contains('sidebar-collapsed')) {
+                mainContent.classList.remove('ml-64');
+                mainContent.classList.add('ml-20');
+                toggleIcon.innerText = 'menu';
+                toggleText.innerText = 'Expand';
+            } else {
+                mainContent.classList.remove('ml-20');
+                mainContent.classList.add('ml-64');
+                toggleIcon.innerText = 'menu_open';
+                toggleText.innerText = 'Collapse';
+            }
+        });
+
+        if (mobileMenuToggle) {
+            mobileMenuToggle.addEventListener('click', () => {
+                sidebar.classList.toggle('mobile-open');
+            });
+        }
+
+        const API_BASE_URL = window.location.hostname ? `http://${window.location.hostname}:5000` : 'http://localhost:5000';
+        const email = localStorage.getItem('mentivex_email');
+        const listContainer = document.getElementById('rvStudentRequests');
+        const emptyState = document.getElementById('layoutEmptyState');
+
+        let isPolling = false;
+
+        async function fetchRequests() {
+            if (!email) {
+                window.location.href = 'signin.html';
+                return;
+            }
+
+            if (isPolling) return;
+            isPolling = true;
+
+            try {
+                // Determine if we should poll as a mentor or student based on role? The current web app expects user to be student.
+                // However, we should check `role` if we have proper sessions. For now, role='student' is used, 
+                // but Android sets it dynamically. Web will use student for parity.
+                const res = await fetch(`${API_BASE_URL}/get-requests?email=${encodeURIComponent(email)}&role=student`);
+                const data = await res.json();
+                
+                if (data.status === 'success' && data.requests) {
+                    renderRequests(data.requests);
+                }
+            } catch (err) {
+                console.error("Failed to fetch requests:", err);
+            } finally {
+                isPolling = false;
+            }
+        }
+
+        function renderRequests(requests) {
+            if (!requests || requests.length === 0) {
+                listContainer.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                emptyState.classList.add('flex');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            emptyState.classList.remove('flex');
+            let content = '';
+
+            requests.forEach(req => {
+                const partnerName = req.mentor_name || "Mentor";
+                const partnerEmail = req.mentor_email;
+                const status = req.status || "Pending";
+                const unreadCount = req.unread_count || 0;
+                
+                let avatar = "assets/avatar_placeholder.png";
+                if (req.mentor_photo) {
+                    avatar = `data:image/jpeg;base64,${req.mentor_photo}`;
+                }
+                
+                let displayStatus = "";
+                let statusColor = "text-gray-400";
+                if (status === 'PENDING') {
+                    displayStatus = "Waiting for approval";
+                    statusColor = "text-amber-500";
+                } else if (status === 'ACCEPTED') {
+                    displayStatus = "Mentorship in Progress";
+                    statusColor = "text-emerald-500";
+                } else {
+                    displayStatus = "Request Declined";
+                    statusColor = "text-red-400";
+                }
+
+                const unreadBadge = unreadCount > 0 
+                    ? `<span class="bg-red-500 text-white text-xs font-bold px-2 py-0.5 rounded-full ml-2">${unreadCount}</span>` 
+                    : '';
+
+                content += `
+                <a href="chat_thread.html?requestId=${req.id}&mentorId=${encodeURIComponent(partnerEmail)}&name=${encodeURIComponent(partnerName)}&role=student" 
+                   class="bg-white p-4 rounded-2xl flex items-center transition-all hover:shadow-md border border-gray-100 group mb-4">
+                    <div class="avatar-dashed-border shrink-0">
+                        <img src="${avatar}" alt="" class="w-14 h-14 rounded-full object-cover" onerror="this.src='assets/avatar_placeholder.png'">
+                    </div>
+                    <div class="ml-4 flex-1 min-w-0">
+                        <div class="flex items-center justify-between">
+                            <p class="text-gray-900 font-bold text-lg truncate group-hover:text-blue-600 transition-colors">${partnerName}</p>
+                            ${unreadBadge}
+                        </div>
+                        <p class="text-sm ${statusColor} truncate mt-0.5 font-medium">${displayStatus}</p>
+                    </div>
+                    <span class="material-symbols-outlined text-gray-300 group-hover:text-blue-400 group-hover:translate-x-1 transition-all ml-4">chevron_right</span>
+                </a>
+                `;
+            });
+            listContainer.innerHTML = content;
+        }
+
+        // Poll every 3 seconds for active updates like Android
+        fetchRequests();
+        setInterval(fetchRequests, 3000);
+    </script>
+    <script src="incoming_call.js"></script>
+</body>
+</html>

@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Review Answers | Mentivex</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --indigo: #1A237E;
+            --bg: #F9FAFB;
+            --text-primary: #101828;
+            --text-secondary: #667085;
+            --white: #FFFFFF;
+            --border: #E5E7EB;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: #F9FAFB;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(26, 35, 126, 0.05) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(6, 182, 212, 0.05) 0px, transparent 50%);
+            color: var(--text-primary);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* ─── TOP BAR ─── */
+        .top-bar {
+            padding: 20px 40px;
+            display: flex;
+            align-items: center;
+        }
+        .btn-back {
+            display: flex; align-items: center; gap: 8px;
+            background: var(--white); border: 1px solid var(--border);
+            border-radius: 12px; padding: 10px 20px;
+            cursor: pointer; font-size: 0.9rem; font-weight: 600;
+            color: var(--text-secondary); transition: all 0.2s;
+            font-family: inherit;
+        }
+        .btn-back:hover {
+            border-color: var(--indigo); color: var(--indigo);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+        }
+        .btn-back svg { width: 18px; height: 18px; }
+
+        .container {
+            width: 100%;
+            max-width: 550px;
+            margin: 0 auto;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            padding: 0 20px 40px;
+        }
+
+        .header h1 { font-size: 22px; font-weight: 800; letter-spacing: -0.02em; margin-bottom: 24px; text-align: center; }
+
+        .scroll-area {
+            flex: 1;
+            margin-bottom: 24px;
+        }
+
+        /* ─── ANSWER CARD ─── */
+        .answer-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 16px;
+            border: 1px solid var(--border);
+            box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+        }
+        .q-label {
+            font-size: 12px; font-weight: 700; color: var(--indigo);
+            text-transform: uppercase; letter-spacing: 0.05em;
+            margin-bottom: 8px;
+        }
+        .q-text { font-size: 15px; font-weight: 700; margin-bottom: 12px; line-height: 1.4; }
+        .ans-text {
+            font-size: 14px; color: var(--text-secondary);
+            padding-left: 12px; border-left: 2px solid #F2F4F7;
+            line-height: 1.5; font-weight: 500;
+        }
+
+        /* ─── FOOTER ─── */
+        .footer { margin-top: auto; padding-top: 16px; }
+        .btn-submit {
+            width: 100%; background: var(--indigo); color: white;
+            border: none; border-radius: 12px; padding: 16px;
+            font-size: 16px; font-weight: 700; cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 8px 20px rgba(26, 35, 126, 0.2);
+        }
+        .btn-submit:hover { transform: translateY(-2px); box-shadow: 0 12px 30px rgba(26, 35, 126, 0.3); }
+
+    </style>
+</head>
+<body>
+    <div class="top-bar">
+        <button class="btn-back" onclick="window.history.back()">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 18 9 12 15 6"/>
+            </svg>
+            Back
+        </button>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <h1>Review Answers</h1>
+        </div>
+
+        <div class="scroll-area" id="answers-list">
+            <!-- Answers injected here -->
+        </div>
+
+        <div class="footer">
+            <button class="btn-submit" id="btn-submit">Submit & Generate Roadmap</button>
+        </div>
+    </div>
+
+    <!-- Re-use the same structure from questionnaire.html to map IDs to text -->
+    <script>
+        const API_BASE_URL = window.location.hostname ? `http://${window.location.hostname}:5000` : 'http://localhost:5000';
+
+        const QUESTIONS = {
+            '12th': [
+                { id: 1, text: "What stream did you complete in 12th?" },
+                { id: 2, text: "What was your percentage range?" },
+                { id: 3, text: "Tell us your career goal" },
+                { id: 4, text: "Which field interests you most?" },
+                { id: 5, text: "What matters most to you?" },
+                { id: 6, text: "What are your strongest skills?" },
+                { id: 7, text: "Have you learned any extra skills?" },
+                { id: 8, text: "Preferred location?" },
+                { id: 9, text: "How clear are you about your career goal?" },
+                { id: 10, text: "How many hours per day can you dedicate?" }
+            ],
+            'ug': [
+                { id: 1, text: "Degree & specialization?" },
+                { id: 2, text: "CGPA / Percentage?" },
+                { id: 3, text: "What is your main goal?" },
+                { id: 4, text: "Preferred domain?" },
+                { id: 5, text: "Do you need immediate income?" },
+                { id: 6, text: "Rate your current skill level" },
+                { id: 7, text: "Do you have internship or project experience?" },
+                { id: 8, text: "Do you have a portfolio or resume ready?" },
+                { id: 9, text: "How long can you dedicate for the preparation?" },
+                { id: 10, text: "Hours per week for upskilling?" }
+            ],
+            'startup': [
+                { id: 1, text: "What's your business idea?" },
+                { id: 2, text: "Business type?" },
+                { id: 3, text: "Industry?" },
+                { id: 4, text: "Startup budget range?" },
+                { id: 5, text: "Funding plan?" },
+                { id: 6, text: "Prior experience in this field?" },
+                { id: 7, text: "Risk tolerance?" },
+                { id: 8, text: "Do you have basic marketing knowledge?" },
+                { id: 9, text: "What is your 1-year goal?" },
+                { id: 10, text: "How soon do you want to launch?" }
+            ],
+            'mentor': [
+                { id: 1, text: "What is your current job role?" },
+                { id: 2, text: "What are your core skills?" },
+                { id: 3, text: "Years of professional experience?" },
+                { id: 4, text: "Target mentee groups?" },
+                { id: 5, text: "Prior mentoring experience?" }
+            ]
+        };
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const role = urlParams.get('role') || localStorage.getItem('mentivex_role') || 'ug';
+        const rawAnswers = JSON.parse(localStorage.getItem('mentivex_quiz_results') || '{}');
+        const questionsList = QUESTIONS[role] || QUESTIONS['ug'];
+
+
+        const container = document.getElementById('answers-list');
+
+        questionsList.forEach((q, index) => {
+            let ans = rawAnswers[q.id];
+            if (Array.isArray(ans)) ans = ans.join(', ');
+            if (q.id === 7 && rawAnswers[7] === 'Yes' && rawAnswers[q.id + "_detail"]) {
+                ans += ` (${rawAnswers[q.id + "_detail"]})`;
+            }
+
+            const card = document.createElement('div');
+            card.className = 'answer-card';
+            card.innerHTML = `
+                <div class="q-label">Question ${index + 1}</div>
+                <div class="q-text">${q.text}</div>
+                <div class="ans-text">${ans || 'Not answered'}</div>
+            `;
+            container.appendChild(card);
+        });
+
+        document.getElementById('btn-submit').addEventListener('click', async () => {
+            const btn = document.getElementById('btn-submit');
+            btn.disabled = true;
+            btn.textContent = "Submitting...";
+
+            const email = localStorage.getItem('mentivex_email');
+            
+            // Format answers for backend (list of strings)
+            const questions = questionsList.map(q => q.text);
+            const formattedAnswers = questionsList.map((q, i) => {
+                let ans = rawAnswers[q.id];
+                if (Array.isArray(ans)) ans = ans.join(', ');
+                if (q.id === 7 && rawAnswers[7] === 'Yes' && rawAnswers[q.id + "_detail"]) {
+                    ans = `${ans} (${rawAnswers[q.id + "_detail"]})`;
+                }
+                
+                // Add prefixes to match Android and backend scrubbing logic
+                if (role === 'startup') {
+                    if (i === 0) return `Idea: ${ans}`;
+                } else if (role === 'ug') {
+                    // Q3 for UG is "What is your main goal?" at index 2
+                    if (i === 2) return `Goal: ${ans}`;
+                } else if (role === '12th') {
+                    // Q3 for 12th is "Tell us your career goal" at index 2
+                    if (i === 2) return `Goal: ${ans}`;
+                }
+                
+                return ans || "";
+            });
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/submit-responses`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ 
+                        email, 
+                        responses: formattedAnswers,
+                        role: role,
+                        questions: questions
+                    })
+                });
+
+                if (response.ok) {
+                    window.location.href = role === 'mentor' ? 'mentor_home.html' : `loading.html?role=${role}`;
+                } else {
+                    const data = await response.json();
+                    alert("Submission failed: " + (data.error || "Unknown error"));
+                    btn.disabled = false;
+                    btn.textContent = "Submit & Generate Roadmap";
+                }
+            } catch (err) {
+                console.error(err);
+                alert("Network error. Please try again.");
+                btn.disabled = false;
+                btn.textContent = "Submit & Generate Roadmap";
+            }
+
+        });
+    </script>
+</body>
+</html>

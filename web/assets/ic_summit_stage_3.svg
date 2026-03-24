@@ -1,0 +1,6 @@
+<svg width="400" height="300" viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+  <path d="M50 250 L200 50 L350 250 Z" fill="#E2E8F0" stroke="#06B6D4" stroke-width="4"/>
+  <path d="M100 120 L200 50 L300 120 Z" fill="#06B6D4" opacity="0.45"/>
+  <circle cx="190" cy="110" r="10" fill="#06B6D4"/>
+  <text x="175" y="135" font-family="Arial" font-size="12" fill="#06B6D4">Camp 3</text>
+</svg>

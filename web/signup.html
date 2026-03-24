@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign Up | Mentivex</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* CSS exact match for Android layout */
+        :root {
+            --signin-bg: #F9FAFB;
+            --signin-text-primary: #101828;
+            --signin-text-secondary: #667085;
+            --signin-input-bg: #FFFFFF;
+            --signin-input-stroke: #D0D5DD;
+            --signin-btn-bg: #1A237E;
+            --signin-btn-text: #FFFFFF;
+            --splash-bg-start: #1A237E;
+            --mentivex-cyan: #00BCD4;
+            --hint-color: #98A2B3;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--signin-bg);
+            font-family: 'Roboto', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center; 
+        }
+
+        .constraint-layout {
+            width: 100%;
+            max-width: 450px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            padding: 24px;
+            box-sizing: border-box;
+            background-color: var(--signin-bg);
+        }
+
+        .main-content {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .logo {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 24px auto;
+            display: block;
+            align-self: center;
+        }
+
+        .tv-welcome {
+            color: var(--signin-text-primary);
+            font-size: 28px;
+            font-weight: 700;
+            margin: 0;
+            line-height: 1.2;
+            text-align: center;
+        }
+
+        .tv-subtitle {
+            color: var(--signin-text-secondary);
+            font-size: 16px;
+            margin: 8px 0 0 0;
+            font-weight: 400;
+            text-align: center;
+        }
+
+        .card-view {
+            background-color: #FFFFFF;
+            border-radius: 24px;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.05);
+            margin-top: 24px;
+            margin-bottom: 16px;
+            overflow: hidden;
+            width: 100%;
+        }
+
+        /* Inner LinearLayout of Card */
+        .card-inner {
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .input-label {
+            color: var(--signin-text-primary);
+            font-size: 14px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            margin-top: 0;
+        }
+
+        .input-field {
+            width: 100%;
+            height: 56px;
+            background-color: var(--signin-input-bg);
+            border: 1px solid var(--signin-input-stroke);
+            border-radius: 12px;
+            padding: 0 16px;
+            box-sizing: border-box;
+            font-size: 16px;
+            color: var(--signin-text-primary);
+            font-family: 'Roboto', sans-serif;
+            outline: none;
+        }
+
+        .input-field::placeholder {
+            color: var(--hint-color);
+        }
+
+        .input-field:focus {
+            border-color: var(--signin-btn-bg);
+        }
+
+        /* Password Wrapper for Toggle */
+        .password-wrapper {
+            position: relative;
+            width: 100%;
+        }
+
+        .password-toggle {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .btn-login {
+            width: 100%;
+            background-color: var(--signin-btn-bg);
+            color: var(--signin-btn-text);
+            border: none;
+            border-radius: 12px;
+            padding: 14px 0;
+            font-size: 16px;
+            font-weight: 700;
+            margin-top: 24px;
+            cursor: pointer;
+            font-family: 'Roboto', sans-serif;
+            text-transform: none;
+        }
+        
+        .btn-login:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        /* Bottom Login Layout */
+        .layout-signup {
+            display: flex;
+            flex-direction: row;
+            justify-content: center;
+            margin-bottom: 32px;
+            margin-top: auto; 
+        }
+
+        .tv-no-account {
+            color: var(--signin-text-secondary);
+            font-size: 14px;
+            margin: 0;
+        }
+
+        .tv-signup {
+            color: var(--splash-bg-start);
+            font-size: 14px;
+            font-weight: 700;
+            margin: 0 0 0 4px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .alert {
+            padding: 12px;
+            border-radius: 8px;
+            margin-bottom: 16px;
+            font-size: 14px;
+            display: none;
+        }
+        .alert-error {
+            background-color: #fee2e2;
+            color: #b91c1c;
+            border: 1px solid #f87171;
+        }
+        .alert-success {
+            background-color: #dcfce7;
+            color: #15803d;
+            border: 1px solid #4ade80;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="constraint-layout">
+        
+        <div class="main-content">
+            <img id="imgLogoSignUp" src="assets/logo.png" alt="Mentivex" class="logo">
+
+            <p id="tvTitle" class="tv-welcome">Create Account</p>
+            <p id="tvSubtitle" class="tv-subtitle">Join us to get started</p>
+
+            <div class="card-view">
+                <form id="signup-form" class="card-inner">
+                    
+                    <div id="error-alert" class="alert alert-error"></div>
+                    <div id="success-alert" class="alert alert-success"></div>
+
+                    <p id="tvNameLabel" class="input-label">Full Name</p>
+                    <input type="text" id="etName" class="input-field" placeholder="Enter your name" required>
+
+                    <p id="tvEmailLabel" class="input-label" style="margin-top: 16px;">Email</p>
+                    <input type="email" id="etEmail" class="input-field" placeholder="Enter your email" required>
+
+                    <p id="tvPasswordLabel" class="input-label" style="margin-top: 16px;">Password</p>
+                    <div class="password-wrapper">
+                        <input type="password" id="etPassword" class="input-field" placeholder="Create a password" required>
+                        <button type="button" id="password-toggle" class="password-toggle">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#667085" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                                <circle cx="12" cy="12" r="3"></circle>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <button type="submit" id="btnSignUp" class="btn-login">Sign Up</button>
+                </form>
+            </div>
+        </div>
+
+        <div id="layoutSignIn" class="layout-signup">
+            <p class="tv-no-account">Already have an account?</p>
+            <a href="signin.html" id="tvSignIn" class="tv-signup">Sign in</a>
+        </div>
+
+        <div style="text-align: center; margin-bottom: 24px;">
+            <p style="font-size: 13px; color: var(--signin-text-secondary); margin: 0;">Powered by <strong style="color: var(--signin-btn-bg);">SIMATS Engineering</strong></p>
+        </div>
+
+    </div>
+
+    <script>
+        const API_BASE_URL = window.location.hostname ? `http://${window.location.hostname}:5000` : 'http://localhost:5000';
+
+        const passwordToggle = document.getElementById('password-toggle');
+        const passwordInput = document.getElementById('etPassword');
+
+        passwordToggle.addEventListener('click', () => {
+            const type = passwordInput.getAttribute('type') === 'password' ? 'text' : 'password';
+            passwordInput.setAttribute('type', type);
+        });
+
+        document.getElementById('signup-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const name = document.getElementById('etName').value.trim();
+            const email = document.getElementById('etEmail').value.trim().toLowerCase();
+            const password = document.getElementById('etPassword').value.trim();
+            const errorAlert = document.getElementById('error-alert');
+            const successAlert = document.getElementById('success-alert');
+            const submitBtn = document.getElementById('btnSignUp');
+
+            errorAlert.style.display = 'none';
+            successAlert.style.display = 'none';
+
+            // Email Validation
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailRegex.test(email)) {
+                errorAlert.textContent = 'Please enter a valid email address.';
+                errorAlert.style.display = 'block';
+                return;
+            }
+
+            // Password Validation (Android Parity)
+            const passwordRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@#\$%&*!])[A-Za-z\d@#\$%&*!]{8,16}$/;
+            if (!passwordRegex.test(password)) {
+                errorAlert.textContent = 'Password must be 8-16 chars with 1 uppercase, 1 lowercase, 1 number, and 1 special char.';
+                errorAlert.style.display = 'block';
+                return;
+            }
+
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'Creating account...';
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/signup`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ name, email, password })
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    localStorage.setItem('mentivex_email', email);
+                    localStorage.setItem('mentivex_name', name);
+                    
+                    successAlert.textContent = 'Account created successfully!';
+                    successAlert.style.display = 'block';
+                    
+                    // Android navigates to Overview immediately after signup
+                    setTimeout(() => {
+                        window.location.href = 'role_selection.html';
+                    }, 1500);
+                } else {
+                    errorAlert.textContent = data.error || 'Signup failed';
+                    errorAlert.style.display = 'block';
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Sign Up';
+                }
+            } catch (error) {
+                errorAlert.textContent = 'Network error. Please try again.';
+                errorAlert.style.display = 'block';
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Sign Up';
+            }
+        });
+    </script>
+</body>
+
+</html>

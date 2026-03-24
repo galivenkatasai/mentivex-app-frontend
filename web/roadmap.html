@@ -1,0 +1,691 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Roadmap | Mentivex</title>
+    <!-- Google Fonts: Inter & Roboto -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;family=Roboto:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+    <!-- Material Symbols for Sidebar Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/>
+    <!-- Tailwind CSS v3 CDN -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <style>
+        /* Premium Design Theme - Adapted for Desktop Dashboard */
+        :root {
+            --premium-header-start: #1E3A8A;
+            --premium-header-end: #312E81;
+            --premium-cyan-vibrant: #06B6D4;
+            --roadmap-text-secondary: #64748B;
+            --roadmap-text-primary: #1E293B;
+            --roadmap-accent: #06B6D4;
+            --roadmap-success: #22C55E;
+            --premium-card-shadow: rgba(30, 41, 59, 0.1);
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #F8FAFC;
+            font-family: 'Inter', 'Roboto', sans-serif;
+            min-height: 100vh;
+            display: flex;
+        }
+
+        /* Sidebar Styles */
+        .hero-gradient {
+            background: linear-gradient(135deg, var(--premium-header-start) 0%, var(--premium-header-end) 100%);
+        }
+
+        #sidebar {
+            transition: width 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .sidebar-collapsed {
+            width: 80px !important;
+        }
+
+        .sidebar-collapsed .nav-text,
+        .sidebar-collapsed .logo-text,
+        .sidebar-collapsed .sidebar-footer-text {
+            display: none;
+        }
+
+        /* Main Content Layout */
+        #main-content {
+            flex: 1;
+            margin-left: 256px;
+            transition: margin-left 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            min-width: 0;
+        }
+
+        .sidebar-collapsed + #main-content {
+            margin-left: 80px;
+        }
+
+        /* Header Background */
+        .header-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 300px;
+            background: linear-gradient(135deg, var(--premium-header-start), var(--premium-header-end));
+            border-bottom-left-radius: 40px;
+            border-bottom-right-radius: 40px;
+            z-index: 0;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+            padding: 48px 24px 80px 24px;
+        }
+
+        .top-bar {
+            margin-bottom: 32px;
+        }
+
+        .tv-header-title {
+            color: #FFFFFF;
+            font-size: 32px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .tv-subtitle-main {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 16px;
+            margin: 8px 0 0 0;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 24px;
+            margin-bottom: 40px;
+        }
+
+        .goal-card {
+            background-color: #FFFFFF;
+            border-radius: 28px;
+            box-shadow: 0 12px 24px var(--premium-card-shadow);
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .tv-goal-main-title {
+            color: #1E3A8A;
+            font-size: 24px;
+            font-weight: 800;
+            margin: 0 0 16px 0;
+            line-height: 1.3;
+        }
+
+        .focus-box {
+            background-color: var(--premium-cyan-vibrant);
+            padding: 20px;
+            border-radius: 16px;
+            color: #FFFFFF;
+        }
+
+        .tv-focus-text {
+            font-size: 14px;
+            line-height: 1.6;
+            margin: 0;
+            font-weight: 500;
+        }
+
+        .progress-card {
+            background-color: #FFFFFF;
+            border-radius: 28px;
+            box-shadow: 0 12px 24px var(--premium-card-shadow);
+            display: flex;
+            align-items: center;
+            padding: 32px;
+        }
+
+        .progress-ring-container {
+            position: relative;
+            width: 100px;
+            height: 100px;
+            margin-right: 24px;
+        }
+
+        .progress-ring {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: conic-gradient(var(--premium-cyan-vibrant) 0%, #F1F5F9 0%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transform: rotate(-90deg);
+        }
+        
+        .progress-ring-inner {
+            width: 80px;
+            height: 80px;
+            background-color: white;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transform: rotate(90deg);
+        }
+
+        .tv-progress-percent {
+            color: var(--premium-header-start);
+            font-size: 22px;
+            font-weight: 800;
+        }
+
+        .progress-details {
+            flex: 1;
+        }
+
+        .progress-title {
+            color: var(--premium-header-start);
+            font-size: 20px;
+            font-weight: 800;
+            margin: 0;
+        }
+
+        .progress-desc {
+            color: var(--roadmap-text-secondary);
+            font-size: 15px;
+            margin: 8px 0 0 0;
+            line-height: 1.4;
+        }
+
+        .milestones-container {
+            position: relative;
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 48px;
+            background: white;
+            padding: 32px;
+            border-radius: 24px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+            overflow: hidden;
+        }
+
+        .milestone-line {
+            position: absolute;
+            top: 54px;
+            left: 80px;
+            right: 80px;
+            height: 3px;
+            background-color: #E2E8F0;
+            z-index: 0;
+        }
+
+        .milestone-node {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            z-index: 1;
+            width: 100px;
+        }
+
+        .milestone-circle {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.3s ease;
+            background-color: #FFFFFF;
+            border: 2px solid #E2E8F0;
+        }
+
+        .milestone-completed {
+            background-color: #FFFFFF;
+            border-color: var(--premium-cyan-vibrant);
+            box-shadow: 0 0 0 4px rgba(6, 182, 212, 0.1);
+        }
+        
+        .milestone-text {
+            font-size: 14px;
+            font-weight: 800;
+            color: #64748B;
+        }
+
+        .milestone-completed .milestone-text {
+            color: var(--premium-header-start);
+        }
+
+        .milestone-label {
+            color: #1E3A8A;
+            font-size: 14px;
+            font-weight: 700;
+            margin-top: 12px;
+            text-align: center;
+        }
+
+        .section-title {
+            color: #64748B;
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: 0.1em;
+            margin: 0 0 24px 0;
+            text-transform: uppercase;
+        }
+
+        .phase-card {
+            background-color: #FFFFFF;
+            border-radius: 20px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid #F1F5F9;
+        }
+
+        .phase-card.locked {
+            border-left: 4px solid #CBD5E1;
+        }
+
+        .phase-header {
+            padding: 24px 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .tv-phase-title {
+            color: #1E3A8A;
+            font-size: 18px;
+            font-weight: 800;
+            margin: 0;
+        }
+
+        .tv-phase-duration {
+            color: var(--premium-cyan-vibrant);
+            font-size: 14px;
+            font-weight: 700;
+            margin: 6px 0 0 0;
+        }
+
+        .expand-icon {
+            width: 24px;
+            height: 24px;
+            fill: #64748B;
+            transition: transform 0.3s ease;
+        }
+
+        .phase-card.expanded .expand-icon {
+            transform: rotate(180deg);
+        }
+
+        .expanded-content {
+            display: none;
+            padding: 0 32px 32px 32px;
+            border-top: 1px solid #F1F5F9;
+        }
+
+        .phase-card.expanded .expanded-content {
+            display: block;
+        }
+
+        .tv-phase-description {
+            color: #64748B;
+            font-size: 15px;
+            line-height: 1.6;
+            margin: 24px 0;
+        }
+
+        .details-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+        }
+
+        .detail-label {
+            color: #1E3A8A;
+            font-size: 15px;
+            font-weight: 800;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .bullet-item {
+            position: relative;
+            padding-left: 20px;
+            font-size: 14px;
+            color: #334155;
+            line-height: 1.6;
+            margin-bottom: 8px;
+            list-style: none;
+        }
+
+        .bullet-item::before {
+            content: "•";
+            position: absolute;
+            left: 0;
+            color: var(--premium-cyan-vibrant);
+            font-weight: bold;
+            font-size: 18px;
+            top: -2px;
+        }
+
+        .btn-complete {
+            width: 100%;
+            background-color: #1E3A8A;
+            color: #FFFFFF;
+            border: none;
+            padding: 16px;
+            border-radius: 12px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            margin-top: 32px;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            transition: all 0.3s ease;
+        }
+
+        .btn-complete:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .btn-complete.done {
+            background-color: #10B981;
+            cursor: default;
+            opacity: 1;
+        }
+
+        @media (max-width: 1024px) {
+            #main-content { margin-left: 0; }
+            #sidebar { transform: translateX(-100%); }
+            .stats-grid { grid-template-columns: 1fr; }
+            .details-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <aside class="fixed inset-y-0 left-0 z-50 w-64 hero-gradient text-white flex flex-col transition-all duration-300" id="sidebar">
+        <div class="h-16 flex items-center px-6 border-b border-white/10 shrink-0">
+            <img src="assets/logo.png" alt="Mentivex Logo" class="w-8 h-8 object-contain shrink-0 filter brightness-0 invert">
+            <span class="ml-3 text-xl font-bold logo-text truncate">Mentivex</span>
+        </div>
+        <nav class="flex-1 px-4 py-6 space-y-2 overflow-y-auto">
+            <a class="flex items-center px-3 py-3 hover:bg-white/5 rounded-xl text-blue-100 hover:text-white group transition-colors" href="home.html">
+                <span class="material-symbols-outlined text-white/70 group-hover:text-white">home</span>
+                <span class="ml-3 font-medium nav-text">Home</span>
+            </a>
+            <a class="flex items-center px-3 py-3 bg-white/10 rounded-xl text-white group transition-colors" href="roadmap.html">
+                <span class="material-symbols-outlined text-white/70 group-hover:text-white">route</span>
+                <span class="ml-3 font-medium nav-text">Roadmap</span>
+            </a>
+            <a class="flex items-center px-3 py-3 hover:bg-white/5 rounded-xl text-blue-100 hover:text-white group transition-colors" href="mentors.html">
+                <span class="material-symbols-outlined text-white/70 group-hover:text-white">groups</span>
+                <span class="ml-3 font-medium nav-text">Mentors</span>
+            </a>
+            <a class="flex items-center px-3 py-3 hover:bg-white/5 rounded-xl text-blue-100 hover:text-white group transition-colors" href="chat.html">
+                <span class="material-symbols-outlined text-white/70 group-hover:text-white">chat_bubble</span>
+                <span class="ml-3 font-medium nav-text">Chat</span>
+            </a>
+            <a class="flex items-center px-3 py-3 hover:bg-white/5 rounded-xl text-blue-100 hover:text-white group transition-colors" href="profile.html">
+                <span class="material-symbols-outlined text-white/70 group-hover:text-white">person</span>
+                <span class="ml-3 font-medium nav-text">Profile</span>
+            </a>
+        </nav>
+        <div class="p-4 border-t border-white/10">
+            <button class="w-full flex items-center px-3 py-3 hover:bg-white/5 rounded-xl text-blue-100 hover:text-white transition-colors" id="sidebarToggle">
+                <span class="material-symbols-outlined text-white/70">menu_open</span>
+                <span class="ml-3 font-medium sidebar-footer-text">Collapse</span>
+            </button>
+        </div>
+    </aside>
+
+    <div id="main-content">
+        <div class="header-bg"></div>
+        <div class="container" id="roadmapContainer">
+            <div class="top-bar">
+                <h1 class="tv-header-title">Your Personalized Growth Plan</h1>
+                <p class="tv-subtitle-main">Every step brings you closer to your goal</p>
+            </div>
+
+            <div class="stats-grid">
+                <div class="goal-card">
+                    <p class="tv-goal-main-title" id="tvGoalValue">Loading Goal...</p>
+                    <div class="focus-box">
+                        <p class="tv-focus-text" id="tvInterestValue">Loading details about your personalized path.</p>
+                    </div>
+                </div>
+
+                <div class="progress-card">
+                    <div class="progress-ring-container">
+                        <div class="progress-ring" id="progressRing">
+                            <div class="progress-ring-inner">
+                                <span class="tv-progress-percent" id="tvProgressPercent">0%</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="progress-details">
+                        <p class="progress-title">Goal Progress</p>
+                        <p class="progress-desc">Consistency is the key to success.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="milestones-container">
+                <div class="milestone-line"></div>
+                <div class="milestone-node" id="node1">
+                    <div class="milestone-circle"><span class="milestone-text">25</span></div>
+                    <p class="milestone-label">Phase 1</p>
+                </div>
+                <div class="milestone-node" id="node2">
+                    <div class="milestone-circle"><span class="milestone-text">50</span></div>
+                    <p class="milestone-label">Phase 2</p>
+                </div>
+                <div class="milestone-node" id="node3">
+                    <div class="milestone-circle"><span class="milestone-text">75</span></div>
+                    <p class="milestone-label">Phase 3</p>
+                </div>
+                <div class="milestone-node" id="node4">
+                    <div class="milestone-circle"><span class="milestone-text">100</span></div>
+                    <p class="milestone-label">Phase 4</p>
+                </div>
+            </div>
+
+            <p class="section-title">YOUR JOURNEY</p>
+            <div id="containerPhases">
+                <!-- Phases populated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE_URL = window.location.hostname ? `http://${window.location.hostname}:5000` : 'http://localhost:5000';
+        const email = localStorage.getItem('mentivex_email');
+        let roadmapData = null;
+
+        // Sidebar Toggle
+        const sidebar = document.getElementById('sidebar');
+        const sidebarToggle = document.getElementById('sidebarToggle');
+        const toggleIcon = sidebarToggle.querySelector('.material-symbols-outlined');
+        const toggleText = sidebarToggle.querySelector('.sidebar-footer-text');
+
+        sidebarToggle.addEventListener('click', () => {
+            sidebar.classList.toggle('sidebar-collapsed');
+            if (sidebar.classList.contains('sidebar-collapsed')) {
+                toggleIcon.innerText = 'menu';
+                toggleText.innerText = 'Expand';
+            } else {
+                toggleIcon.innerText = 'menu_open';
+                toggleText.innerText = 'Collapse';
+            }
+        });
+
+        // Initialize Data
+        if (email) {
+            checkAndLoadRoadmap();
+        }
+
+        async function checkAndLoadRoadmap() {
+            try {
+                const r = await fetch(`${API_BASE_URL}/get-roadmap?email=${email}`);
+                const data = await r.json();
+                if (data.roadmap) {
+                    roadmapData = data.roadmap;
+                    renderRoadmap(roadmapData);
+                } else {
+                    // Try generating if none found
+                    generateRoadmap();
+                }
+            } catch (err) {
+                console.error("Fetch Roadmap Error:", err);
+                generateRoadmap(); // Fallback to generation attempt
+            }
+        }
+
+        async function generateRoadmap() {
+            document.getElementById('tvGoalValue').textContent = "Generating Your Plan...";
+            document.getElementById('tvInterestValue').textContent = "Consulting Mentivex AI to architect your personalized growth strategy. This usually takes 5-10 seconds.";
+            
+            try {
+                const res = await fetch(`${API_BASE_URL}/generate-roadmap`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email: email })
+                });
+                const data = await res.json();
+                if (data.status === 'success' && data.roadmap) {
+                    roadmapData = data.roadmap;
+                    renderRoadmap(roadmapData);
+                } else {
+                    document.getElementById('tvGoalValue').textContent = "Incomplete Profile";
+                    document.getElementById('tvInterestValue').textContent = "Please ensure you have completed the questionnaire in the profile section first.";
+                }
+            } catch (err) {
+                console.error("Generation Error:", err);
+                document.getElementById('tvGoalValue').textContent = "Connection Error";
+                document.getElementById('tvInterestValue').textContent = "Unable to reach the AI server. Please check your connection.";
+            }
+        }
+
+        function renderRoadmap(data) {
+            const meta = data.roadmap_meta || {};
+            const phases = data.phases || [];
+
+            document.getElementById('tvGoalValue').textContent = meta.goal_text || "Your Goal";
+            document.getElementById('tvInterestValue').textContent = meta.interest_text || meta.ai_insight || "Personalized insights for your growth.";
+
+            const container = document.getElementById('containerPhases');
+            container.innerHTML = '';
+
+            let currentPhaseIndex = -1;
+            // Find active phase (Android consistency)
+            for (let i = 0; i < phases.length; i++) {
+                const phase = phases[i];
+                const isComp = phase.tasks && phase.tasks.length > 0 && phase.tasks.every(t => t.isCompleted);
+                if (!isComp) {
+                    currentPhaseIndex = i;
+                    break;
+                }
+            }
+            if (currentPhaseIndex === -1 && phases.length > 0) currentPhaseIndex = phases.length;
+
+            phases.forEach((phase, index) => {
+                const isCompleted = phase.tasks && phase.tasks.length > 0 && phase.tasks.every(t => t.isCompleted);
+                const isLocked = index > currentPhaseIndex;
+                const isExpanded = phase.isExpanded || (index === currentPhaseIndex && !isCompleted);
+
+                const phaseHtml = `
+                    <div class="phase-card ${isExpanded ? 'expanded' : ''} ${isLocked ? 'locked' : ''}" id="card-${index}">
+                        <div class="phase-header" onclick="togglePhase(${index})">
+                            <div class="phase-info">
+                                <p class="tv-phase-title">Phase ${index + 1} - ${phase.title}</p>
+                                <p class="tv-phase-duration">${phase.duration || ''}</p>
+                            </div>
+                            <svg class="expand-icon" viewBox="0 0 24 24"><path d="M7.41 8.59L12 13.17l4.59-4.58L18 10l-6 6-6-6 1.41-1.41z"/></svg>
+                        </div>
+                        <div class="expanded-content">
+                            <p class="tv-phase-description">${phase.description || ''}</p>
+                            <div class="details-grid">
+                                <div>
+                                    <span class="detail-label">Objectives</span>
+                                    <ul class="bullet-list">
+                                        ${(phase.objectives || []).map(obj => `<li class="bullet-item">${obj}</li>`).join('')}
+                                    </ul>
+                                </div>
+                                <div>
+                                    <span class="detail-label">Tasks</span>
+                                    <ul class="bullet-list">
+                                        ${(phase.tasks || []).map(t => `<li class="bullet-item">${t.title || t}</li>`).join('')}
+                                    </ul>
+                                </div>
+                            </div>
+                            <button class="btn-complete ${isCompleted ? 'done' : ''}" 
+                                onclick="markPhaseComplete(${index})" 
+                                ${isCompleted || isLocked ? 'disabled' : ''}>
+                                ${isCompleted ? 'COMPLETED' : (isLocked ? 'LOCKED' : 'MARK AS COMPLETED')}
+                            </button>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += phaseHtml;
+            });
+
+            // Update Progress UI
+            const completedCount = phases.filter(p => p.tasks && p.tasks.length > 0 && p.tasks.every(t => t.isCompleted)).length;
+            const percent = phases.length > 0 ? Math.round((completedCount / phases.length) * 100) : 0;
+            
+            document.getElementById('tvProgressPercent').textContent = percent + '%';
+            document.getElementById('progressRing').style.background = `conic-gradient(var(--premium-cyan-vibrant) ${percent}%, #F1F5F9 0%)`;
+
+            // Update Milestones
+            for (let i = 1; i <= 4; i++) {
+                const node = document.getElementById(`node${i}`);
+                if (!node) continue;
+                const circle = node.querySelector('.milestone-circle');
+                if (percent >= (i * 25)) {
+                    circle.classList.add('milestone-completed');
+                } else {
+                    circle.classList.remove('milestone-completed');
+                }
+            }
+        }
+
+        function togglePhase(index) {
+            roadmapData.phases[index].isExpanded = !roadmapData.phases[index].isExpanded;
+            renderRoadmap(roadmapData);
+        }
+
+        async function markPhaseComplete(index) {
+            if (!roadmapData) return;
+
+            // Mark all tasks in phase as completed (Android Logic)
+            if (roadmapData.phases[index].tasks) {
+                roadmapData.phases[index].tasks.forEach(t => t.isCompleted = true);
+            }
+            roadmapData.phases[index].isExpanded = false;
+
+            renderRoadmap(roadmapData);
+
+            // Sync with backend
+            try {
+                await fetch(`${API_BASE_URL}/update-roadmap-progress`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email: email, roadmap: roadmapData })
+                });
+            } catch (err) {
+                console.error("Sync Error:", err);
+            }
+        }
+    </script>
+    <script src="incoming_call.js"></script>
+</body>
+</html>

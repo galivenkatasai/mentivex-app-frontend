@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loading | Mentivex</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #FFFFFF;
+            font-family: 'Inter', -apple-system, sans-serif;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .loading-wrapper {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            padding: 24px;
+        }
+
+        /* Modern Gradient Spinner - mirrors loader_modern_gradient.xml */
+        .spinner {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 6px solid #F1F5F9;
+            border-top: 6px solid #1A237E;
+            border-right: 6px solid #312E81;
+            animation: spin 1s linear infinite;
+            margin-bottom: 32px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .tv-main-loading {
+            font-size: 24px;
+            font-weight: 700;
+            color: #000000;
+            margin: 0 0 16px 0;
+        }
+
+        .tv-sub-loading {
+            font-size: 16px;
+            color: #757575;
+            margin: 0;
+            transition: opacity 0.3s ease;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="loading-wrapper">
+        <!-- Modern Loading Animation -->
+        <div class="spinner"></div>
+
+        <h1 id="tvMainLoading" class="tv-main-loading">Building Your Roadmap...</h1>
+        <p id="tvSubLoading" class="tv-sub-loading">Analyzing your skills...</p>
+    </div>
+
+    <script>
+        const API_BASE_URL = window.location.hostname ? `http://${window.location.hostname}:5000` : 'http://localhost:5000';
+
+        // Animated sub-text cycling (mirrors LoadingActivity.kt behavior)
+        const subtexts = [
+            "Analyzing your skills...",
+            "Mapping career paths...",
+            "Optimizing your roadmap...",
+            "Personalizing milestones...",
+            "Almost ready..."
+        ];
+
+        let subtextIndex = 0;
+        const tvSub = document.getElementById('tvSubLoading');
+
+        const subtextInterval = setInterval(() => {
+            subtextIndex++;
+            if (subtextIndex < subtexts.length) {
+                tvSub.style.opacity = 0;
+                setTimeout(() => {
+                    tvSub.textContent = subtexts[subtextIndex];
+                    tvSub.style.opacity = 1;
+                }, 300);
+            }
+        }, 2000);
+
+        // Backend: Generate Roadmap
+        const email = localStorage.getItem('mentivex_email');
+        const role = new URLSearchParams(window.location.search).get('role') || localStorage.getItem('mentivex_role') || '12th';
+
+        async function generateAndNavigate() {
+            try {
+                const res = await fetch(`${API_BASE_URL}/generate-roadmap`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email: email })
+                });
+
+                const data = await res.json();
+                if (data.status === 'success' || data.roadmap) {
+                    // Roadmap generated, wait minimum visual time then navigate
+                    clearInterval(subtextInterval);
+                    tvSub.textContent = "Roadmap ready!";
+                    setTimeout(() => {
+                        window.location.href = `roadmap.html?role=${role}`;
+                    }, 1500);
+                } else {
+                    // Still navigate after timeout
+                    setTimeout(() => {
+                        window.location.href = `roadmap.html?role=${role}`;
+                    }, 3000);
+                }
+
+            } catch (e) {
+                console.error("Roadmap generation error:", e);
+                // Fallback: navigate anyway after delay
+                setTimeout(() => {
+                    window.location.href = 'home.html';
+                }, 4000);
+            }
+        }
+
+        // Start generation after a brief visual delay
+        setTimeout(generateAndNavigate, 1500);
+    </script>
+
+</body>
+</html>
